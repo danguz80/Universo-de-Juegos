@@ -19,6 +19,7 @@ html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 <script src="movil.js"></script>
 <script src="comun.js"></script>
 <script src="records.js"></script>
+<script src="preguntas.js"></script>
 <script>
 (() => {
 /* =========================================================
@@ -150,229 +151,9 @@ function genFlag(lv) {
   return { q: `¿Cuál es la bandera de ${c[1]}?`, o: [c[0], ...others.map(x => x[0])], of: true };
 }
 
-/* ---------- preguntas escritas (la primera alternativa es la correcta; d: 0 fácil, 1 difícil) ---------- */
-const q = (d, text, ...o) => ({ d, q: text, o });
-const Q = {
-  paises: [
-    q(0, '¿Cuál es el país más grande del mundo?', 'Rusia', 'Canadá', 'China', 'Brasil'),
-    q(0, '¿En qué ciudad está la Torre Eiffel?', 'París', 'Londres', 'Roma', 'Madrid'),
-    q(0, '¿En qué ciudad está el Coliseo?', 'Roma', 'Atenas', 'París', 'Lisboa'),
-    q(0, '¿En qué país está Machu Picchu?', 'Perú', 'Bolivia', 'México', 'Chile'),
-    q(0, '¿Qué país tiene forma de bota?', 'Italia', 'España', 'Chile', 'Grecia'),
-    q(0, '¿En qué ciudad está la Estatua de la Libertad?', 'Nueva York', 'Los Ángeles', 'Londres', 'París'),
-    q(0, '¿Con qué países limita Chile?', 'Perú, Bolivia y Argentina', 'Perú y Brasil', 'Argentina y Uruguay', 'Bolivia y Paraguay'),
-    q(0, '¿Cuál es la ciudad más poblada de Chile?', 'Santiago', 'Valparaíso', 'Concepción', 'Antofagasta'),
-    q(0, '¿En qué ciudad está el Cristo Redentor?', 'Río de Janeiro', 'Buenos Aires', 'Lima', 'Bogotá'),
-    q(0, '¿Qué país de Sudamérica habla portugués?', 'Brasil', 'Argentina', 'Colombia', 'Venezuela'),
-    q(0, '¿En qué país viven los canguros en libertad?', 'Australia', 'Sudáfrica', 'Brasil', 'India'),
-    q(1, '¿Cuál es el país con más habitantes del mundo?', 'India', 'China', 'Estados Unidos', 'Indonesia'),
-    q(1, '¿Cuál es el país más pequeño del mundo?', 'El Vaticano', 'Mónaco', 'San Marino', 'Malta'),
-    q(1, '¿Qué ciudad está repartida entre Europa y Asia?', 'Estambul', 'El Cairo', 'Atenas', 'Viena'),
-    q(1, '¿En qué país están las pirámides de Guiza?', 'Egipto', 'México', 'Perú', 'Marruecos'),
-    q(1, '¿Cuál es la capital de Bolivia según su Constitución?', 'Sucre', 'La Paz', 'Cochabamba', 'Santa Cruz'),
-    q(1, '¿Qué río atraviesa Londres?', 'El Támesis', 'El Sena', 'El Danubio', 'El Rin'),
-    q(1, '¿Qué río atraviesa París?', 'El Sena', 'El Támesis', 'El Tíber', 'El Rin'),
-    q(1, '¿Cuál es la región más austral de Chile?', 'Magallanes', 'Aysén', 'Los Lagos', 'Biobío'),
-    q(1, '¿En qué país está la ciudad de Marrakech?', 'Marruecos', 'Egipto', 'Turquía', 'India'),
-  ],
-  banderas: [
-    q(0, '¿Cuántas estrellas tiene la bandera de Chile?', '1', '2', '3', '5'),
-    q(0, '¿Qué país tiene una hoja de arce roja en su bandera?', 'Canadá', 'Japón', 'Suiza', 'Perú'),
-    q(0, '¿Qué país tiene un sol en el centro de su bandera celeste y blanca?', 'Argentina', 'Uruguay', 'Grecia', 'Guatemala'),
-    q(0, '¿Qué colores tiene la bandera de Chile?', 'Blanco, azul y rojo', 'Rojo y amarillo', 'Verde, blanco y rojo', 'Azul y amarillo'),
-    q(0, 'La bandera de Japón tiene un círculo rojo. ¿Qué representa?', 'El sol', 'Una manzana', 'La luna', 'Una pelota'),
-    q(1, '¿Cuántas franjas tiene la bandera de Estados Unidos?', '13', '50', '7', '10'),
-    q(1, '¿Qué frase aparece en la bandera de Brasil?', 'Orden y progreso', 'Libertad o muerte', 'Unidos venceremos', 'Paz y amor'),
-    q(1, '¿Cuál de estos países NO tiene una cruz en su bandera?', 'Italia', 'Suecia', 'Suiza', 'Dinamarca'),
-    q(1, '¿Qué país tiene la única bandera nacional que no es rectangular?', 'Nepal', 'Suiza', 'Japón', 'Bután'),
-    q(1, '¿Qué animal aparece en la bandera de México?', 'Un águila', 'Un cóndor', 'Un jaguar', 'Un toro'),
-  ],
-  geo: [
-    q(0, '¿Cómo se llama una porción de tierra rodeada de agua por todos lados?', 'Isla', 'Península', 'Bahía', 'Istmo'),
-    q(0, '¿Cómo se llama la montaña que puede expulsar lava?', 'Volcán', 'Cerro', 'Meseta', 'Glaciar'),
-    q(0, 'Tierra rodeada de agua por todos lados menos por uno. ¿Qué es?', 'Península', 'Isla', 'Archipiélago', 'Cabo'),
-    q(0, '¿Cómo se llama un grupo de muchas islas juntas?', 'Archipiélago', 'Península', 'Continente', 'Golfo'),
-    q(0, '¿Cuál es el océano más grande?', 'Pacífico', 'Atlántico', 'Índico', 'Ártico'),
-    q(0, '¿Qué cordillera recorre Chile de norte a sur?', 'Los Andes', 'Los Alpes', 'El Himalaya', 'Los Pirineos'),
-    q(0, '¿Qué isla chilena es famosa por sus moáis?', 'Isla de Pascua', 'Chiloé', 'Robinson Crusoe', 'Isla Navarino'),
-    q(0, 'Gran masa de hielo que avanza muy lento por las montañas. ¿Qué es?', 'Glaciar', 'Iceberg', 'Volcán', 'Fiordo'),
-    q(0, '¿Cuál es la montaña más alta del mundo?', 'Everest', 'Aconcagua', 'Kilimanjaro', 'Mont Blanc'),
-    q(0, 'Entrada del mar en la costa, más pequeña que un golfo. ¿Qué es?', 'Bahía', 'Estrecho', 'Delta', 'Lago'),
-    q(1, 'Franja angosta de tierra que une dos territorios. ¿Qué es?', 'Istmo', 'Estrecho', 'Cabo', 'Delta'),
-    q(1, 'Paso angosto de mar entre dos tierras. ¿Qué es?', 'Estrecho', 'Istmo', 'Bahía', 'Meseta'),
-    q(1, '¿Qué estrecho está en el extremo sur de Chile?', 'Estrecho de Magallanes', 'Estrecho de Gibraltar', 'Estrecho de Bering', 'Canal de Panamá'),
-    q(1, 'Valle excavado por un glaciar e inundado por el mar. ¿Qué es?', 'Fiordo', 'Delta', 'Cañón', 'Oasis'),
-    q(1, 'Llanura extensa que está en altura. ¿Qué es?', 'Meseta', 'Valle', 'Depresión', 'Cañón'),
-    q(1, '¿Cuál es el desierto no polar más árido del mundo?', 'Atacama', 'Sahara', 'Gobi', 'Kalahari'),
-    q(1, '¿Cuál es la montaña más alta de América?', 'Aconcagua', 'Ojos del Salado', 'Chimborazo', 'Denali'),
-    q(1, '¿Qué canal une los océanos Atlántico y Pacífico en Centroamérica?', 'Canal de Panamá', 'Canal de Suez', 'Canal Beagle', 'Canal de la Mancha'),
-    q(1, 'Punta de tierra que entra en el mar, como la de Hornos. ¿Qué es?', 'Cabo', 'Golfo', 'Istmo', 'Bahía'),
-    q(1, '¿Cuál es el río más caudaloso del mundo?', 'Amazonas', 'Nilo', 'Misisipi', 'Yangtsé'),
-    q(1, 'Desembocadura de un río que se abre en varios brazos. ¿Qué es?', 'Delta', 'Afluente', 'Meandro', 'Cascada'),
-  ],
-  jug: [
-    q(0, '¿Quién es el máximo goleador de la historia de la selección chilena?', 'Alexis Sánchez', 'Iván Zamorano', 'Marcelo Salas', 'Arturo Vidal'),
-    q(0, '¿Con qué selección juega Lionel Messi?', 'Argentina', 'Uruguay', 'España', 'Brasil'),
-    q(0, '¿De qué país es Cristiano Ronaldo?', 'Portugal', 'España', 'Brasil', 'Italia'),
-    q(0, '¿Qué apodo tiene Gary Medel?', 'Pitbull', 'Matador', 'Bam Bam', 'Mago'),
-    q(0, '¿Qué apodo tenía Marcelo Salas?', 'El Matador', 'El Pitbull', 'El Mago', 'La Pulga'),
-    q(0, '¿Qué apodo tiene Lionel Messi?', 'La Pulga', 'El Pibe', 'El Fenómeno', 'El Rey'),
-    q(0, '¿De qué país es Kylian Mbappé?', 'Francia', 'Bélgica', 'Portugal', 'Brasil'),
-    q(0, '¿De qué país es Erling Haaland?', 'Noruega', 'Suecia', 'Dinamarca', 'Alemania'),
-    q(0, '¿Qué jugador chileno es apodado "el Rey Arturo"?', 'Arturo Vidal', 'Charles Aránguiz', 'Mauricio Isla', 'Jean Beausejour'),
-    q(0, '¿Qué apodo tenía Iván Zamorano?', 'Bam Bam', 'El Matador', 'El Mago', 'Pitbull'),
-    q(1, '¿Quién tiene más Balones de Oro en la historia?', 'Lionel Messi', 'Cristiano Ronaldo', 'Michel Platini', 'Johan Cruyff'),
-    q(1, '¿Quién hizo el gol conocido como "la mano de Dios" en 1986?', 'Diego Maradona', 'Pelé', 'Mario Kempes', 'Zico'),
-    q(1, 'Leyenda chilena apodada "Don Elías", uno de los mejores defensas de la historia:', 'Elías Figueroa', 'Carlos Caszely', 'Leonel Sánchez', 'Iván Zamorano'),
-    q(1, '¿Quién ganó el Balón de Oro 2018, cortando la racha de Messi y Cristiano?', 'Luka Modrić', 'Antoine Griezmann', 'Mohamed Salah', 'Kevin De Bruyne'),
-    q(1, '¿En qué club brasileño jugó Pelé casi toda su carrera?', 'Santos', 'Flamengo', 'Corinthians', 'São Paulo'),
-    q(1, '¿Con qué selección juega Mohamed Salah?', 'Egipto', 'Marruecos', 'Senegal', 'Argelia'),
-    q(1, '¿Quién marcó dos goles de cabeza en la final del Mundial 1998?', 'Zinedine Zidane', 'Thierry Henry', 'Ronaldo', 'Didier Deschamps'),
-    q(1, '¿En qué club juega Lamine Yamal?', 'Barcelona', 'Real Madrid', 'Atlético de Madrid', 'PSG'),
-    q(1, '¿Qué arquero fue capitán de Chile en las Copas América 2015 y 2016?', 'Claudio Bravo', 'Johnny Herrera', 'Nelson Tapia', 'Sergio Livingstone'),
-  ],
-  clubes: [
-    q(0, '¿De qué país es el club Boca Juniors?', 'Argentina', 'Uruguay', 'Brasil', 'España'),
-    q(0, '¿De qué colores es la camiseta del Barcelona?', 'Azul y grana', 'Blanca', 'Roja y blanca', 'Amarilla y negra'),
-    q(0, '¿De qué color es la camiseta titular del Real Madrid?', 'Blanca', 'Roja', 'Azul', 'Verde'),
-    q(0, '¿Qué figura aparece en la insignia de Colo-Colo?', 'Un cacique mapuche', 'Un león', 'Un águila', 'Un chuncho'),
-    q(0, '¿Qué ave aparece en el escudo de la Universidad de Chile?', 'Un chuncho', 'Un cóndor', 'Un águila', 'Un pingüino'),
-    q(0, '¿De qué país es la Juventus?', 'Italia', 'España', 'Francia', 'Alemania'),
-    q(0, '¿De qué país es el Bayern Múnich?', 'Alemania', 'Austria', 'Suiza', 'Países Bajos'),
-    q(1, '¿Qué monumento aparece en el escudo del PSG?', 'La Torre Eiffel', 'El Arco del Triunfo', 'Notre Dame', 'El Louvre'),
-    q(1, '¿Qué objeto aparece en el escudo del Arsenal?', 'Un cañón', 'Un barco', 'Una espada', 'Una corona'),
-    q(1, '¿Qué figura aparece en el escudo del Manchester United?', 'Un diablo', 'Un león', 'Un águila', 'Un barco'),
-    q(1, '¿Cómo se llama el estadio de Boca Juniors?', 'La Bombonera', 'El Monumental', 'El Cilindro', 'El Centenario'),
-    q(1, '¿Qué colores usa el AC Milan?', 'Rojo y negro', 'Azul y negro', 'Blanco y negro', 'Rojo y blanco'),
-    q(1, '¿Qué colores usa el Inter de Milán?', 'Azul y negro', 'Rojo y negro', 'Blanco y negro', 'Celeste y blanco'),
-    q(1, '¿Qué club inglés tiene como himno "You\'ll Never Walk Alone"?', 'Liverpool', 'Chelsea', 'Arsenal', 'Manchester City'),
-    q(1, '¿De qué país es el club Peñarol?', 'Uruguay', 'Paraguay', 'Argentina', 'Chile'),
-    q(1, '¿Cómo se apoda a la Juventus?', 'La Vecchia Signora', 'Los Colchoneros', 'Los Merengues', 'Los Diablos Rojos'),
-    q(1, '¿Qué tiene la camiseta de River Plate?', 'Una banda roja cruzada', 'Rayas verticales azules', 'Una estrella amarilla', 'Cuadros rojos y blancos'),
-    q(1, '¿De qué país es el Benfica?', 'Portugal', 'España', 'Brasil', 'Italia'),
-    q(1, '¿Qué animal aparece en el escudo del Chelsea?', 'Un león', 'Un águila', 'Un gallo', 'Un lobo'),
-  ],
-  sel: [
-    q(0, '¿Cómo se apoda a la selección de Chile?', 'La Roja', 'La Celeste', 'La Albiceleste', 'La Tri'),
-    q(0, '¿Qué selección es conocida como "la Albiceleste"?', 'Argentina', 'Uruguay', 'Chile', 'Perú'),
-    q(0, '¿Qué selección usa camiseta amarilla y se apoda "la Canarinha"?', 'Brasil', 'Colombia', 'Ecuador', 'Suecia'),
-    q(0, '¿Qué selección es "la Celeste"?', 'Uruguay', 'Argentina', 'Italia', 'Perú'),
-    q(0, '¿Qué tiene la camiseta de la selección de Perú?', 'Una franja roja diagonal', 'Rayas verticales', 'Cuadros', 'Una estrella grande'),
-    q(0, '¿En qué año ganó Argentina su tercer Mundial?', '2022', '1986', '2014', '2018'),
-    q(0, '¿En qué año ganó Brasil su quinto Mundial?', '2002', '1994', '1970', '2014'),
-    q(1, '¿Qué selección es apodada "la Naranja Mecánica"?', 'Países Bajos', 'Costa de Marfil', 'Irlanda', 'Bélgica'),
-    q(1, '¿Qué animales aparecen en el escudo de Inglaterra?', 'Tres leones', 'Un águila', 'Un gallo', 'Dos osos'),
-    q(1, '¿Qué ave aparece en el escudo de la selección de Francia?', 'Un gallo', 'Un águila', 'Un cóndor', 'Un búho'),
-    q(1, '¿Qué selección juega con camiseta a cuadros rojos y blancos?', 'Croacia', 'Polonia', 'Suiza', 'Dinamarca'),
-    q(1, '¿Cuál es la mejor ubicación de Chile en un Mundial?', 'Tercer lugar en 1962', 'Campeón en 1962', 'Cuarto lugar en 1998', 'Segundo lugar en 1930'),
-    q(1, '¿Qué país de la Conmebol nunca ha jugado un Mundial?', 'Venezuela', 'Ecuador', 'Bolivia', 'Perú'),
-    q(1, '¿Cómo se apoda a la selección de México?', 'El Tri', 'La Roja', 'La Verde', 'La Celeste'),
-    q(1, '¿Qué selección se apoda "la Vinotinto"?', 'Venezuela', 'Bolivia', 'Paraguay', 'Colombia'),
-    q(1, '¿En qué Mundial salió campeona España por primera vez?', 'Sudáfrica 2010', 'Alemania 2006', 'Brasil 2014', 'España 1982'),
-    q(1, '¿Qué selección africana es apodada "los Leones Indomables"?', 'Camerún', 'Senegal', 'Nigeria', 'Ghana'),
-  ],
-  mund: [
-    q(0, '¿Qué selección ganó el Mundial de Qatar 2022?', 'Argentina', 'Francia', 'Croacia', 'Brasil'),
-    q(0, '¿En qué país se jugó el primer Mundial, en 1930?', 'Uruguay', 'Brasil', 'Italia', 'Francia'),
-    q(0, '¿Qué países organizaron el Mundial 2026?', 'EE.UU., México y Canadá', 'Brasil y Argentina', 'España y Portugal', 'Qatar'),
-    q(0, '¿Qué país organizó el Mundial de 1962?', 'Chile', 'Argentina', 'Brasil', 'México'),
-    q(0, '¿Qué selección ganó el Mundial 2018 en Rusia?', 'Francia', 'Croacia', 'Bélgica', 'Alemania'),
-    q(0, '¿Qué selección ganó el Mundial 2010 en Sudáfrica?', 'España', 'Países Bajos', 'Alemania', 'Brasil'),
-    q(1, '¿Qué selección ganó el Mundial 2014 en Brasil?', 'Alemania', 'Argentina', 'Brasil', 'Países Bajos'),
-    q(1, '¿Cómo se llama el partido en que Uruguay le ganó a Brasil la final de 1950?', 'El Maracanazo', 'El Centenariazo', 'La Batalla de Santiago', 'El Milagro de Berna'),
-    q(1, '¿Cómo se conoce el partido Chile-Italia del Mundial 1962?', 'La Batalla de Santiago', 'El Maracanazo', 'La Mano de Dios', 'El Partido del Siglo'),
-    q(1, '¿Cuántas selecciones jugaron el Mundial 2026?', '48', '32', '40', '24'),
-    q(1, '¿Qué jugador ganó 3 Mundiales?', 'Pelé', 'Diego Maradona', 'Lionel Messi', 'Zinedine Zidane'),
-    q(1, '¿Quién fue elegido mejor jugador del Mundial 2022?', 'Lionel Messi', 'Kylian Mbappé', 'Luka Modrić', 'Emiliano Martínez'),
-    q(1, '¿Qué jugador hizo 13 goles en un solo Mundial, en 1958?', 'Just Fontaine', 'Pelé', 'Gerd Müller', 'Eusébio'),
-    q(1, '¿Qué tres países serán las sedes principales del Mundial 2030?', 'España, Portugal y Marruecos', 'Argentina, Uruguay y Chile', 'Inglaterra, Escocia y Gales', 'China, Japón y Corea'),
-    q(1, '¿Contra qué selección ganó Argentina la final de 2022?', 'Francia', 'Croacia', 'Brasil', 'Países Bajos'),
-    q(1, '¿Cómo se llamaba el primer trofeo de los Mundiales?', 'Copa Jules Rimet', 'Copa de Oro', 'Trofeo Pelé', 'Copa de las Naciones'),
-  ],
-  ca: [
-    q(0, '¿Qué selección ganó la Copa América 2015, jugada en Chile?', 'Chile', 'Argentina', 'Perú', 'Brasil'),
-    q(0, '¿Contra quién jugó Chile las finales de las Copas América 2015 y 2016?', 'Argentina', 'Brasil', 'Uruguay', 'Colombia'),
-    q(0, '¿Quién pateó el penal que le dio a Chile la Copa América 2015?', 'Alexis Sánchez', 'Arturo Vidal', 'Gary Medel', 'Charles Aránguiz'),
-    q(0, '¿Qué selección ganó la Copa América 2024?', 'Argentina', 'Colombia', 'Uruguay', 'Brasil'),
-    q(0, '¿Qué selección tiene más títulos de Copa América?', 'Argentina', 'Uruguay', 'Brasil', 'Chile'),
-    q(1, '¿En qué país se jugó la Copa América Centenario 2016?', 'Estados Unidos', 'Chile', 'Argentina', 'Brasil'),
-    q(1, '¿Quién convirtió el último penal de Chile en la final de 2016?', 'Francisco Silva', 'Alexis Sánchez', 'Arturo Vidal', 'Jean Beausejour'),
-    q(1, '¿Cuál es el torneo de selecciones más antiguo del mundo?', 'Copa América', 'Eurocopa', 'Mundial', 'Copa Asiática'),
-    q(1, '¿Contra qué selección ganó Argentina la final de 2024?', 'Colombia', 'Uruguay', 'Brasil', 'Canadá'),
-    q(1, '¿En qué estadio le ganó Argentina la final de 2021 a Brasil?', 'Maracaná', 'Monumental', 'Centenario', 'Estadio Nacional'),
-    q(1, '¿Quién fue el técnico de Chile campeón de la Copa América 2015?', 'Jorge Sampaoli', 'Juan Antonio Pizzi', 'Marcelo Bielsa', 'Reinaldo Rueda'),
-    q(1, '¿Quién fue el técnico de Chile campeón en 2016?', 'Juan Antonio Pizzi', 'Jorge Sampaoli', 'Marcelo Bielsa', 'Claudio Borghi'),
-    q(1, '¿Qué selección ganó la Copa América 2019?', 'Brasil', 'Perú', 'Argentina', 'Chile'),
-    q(1, '¿Quién fue el goleador de la Copa América Centenario 2016?', 'Eduardo Vargas', 'Lionel Messi', 'Alexis Sánchez', 'Gonzalo Higuaín'),
-    q(1, '¿En qué año se jugó la primera Copa América?', '1916', '1930', '1950', '1901'),
-  ],
-  euro: [
-    q(0, '¿Qué selección ganó la Eurocopa 2024?', 'España', 'Inglaterra', 'Francia', 'Alemania'),
-    q(0, '¿En qué país se jugó la Eurocopa 2024?', 'Alemania', 'Francia', 'Inglaterra', 'Italia'),
-    q(0, '¿Qué selección ganó la Eurocopa 2016?', 'Portugal', 'Francia', 'Alemania', 'Gales'),
-    q(0, '¿Qué selección ganó la Eurocopa 2020, jugada en 2021?', 'Italia', 'Inglaterra', 'España', 'Dinamarca'),
-    q(0, '¿En qué continente se juega la Eurocopa?', 'Europa', 'América', 'Asia', 'África'),
-    q(1, '¿Qué selección tiene más Eurocopas?', 'España', 'Alemania', 'Francia', 'Italia'),
-    q(1, '¿Qué selección sorprendió al ganar la Eurocopa 2004?', 'Grecia', 'Dinamarca', 'Portugal', 'Turquía'),
-    q(1, '¿Qué selección ganó la Euro 1992 tras entrar como reemplazo de Yugoslavia?', 'Dinamarca', 'Suecia', 'Países Bajos', 'Alemania'),
-    q(1, '¿Quién es el máximo goleador de la historia de la Eurocopa?', 'Cristiano Ronaldo', 'Michel Platini', 'Antoine Griezmann', 'Alan Shearer'),
-    q(1, '¿Contra quién ganó España la final de 2024?', 'Inglaterra', 'Francia', 'Italia', 'Croacia'),
-    q(1, '¿Quién marcó el gol del título de Portugal en la final de 2016?', 'Éder', 'Cristiano Ronaldo', 'Nani', 'Pepe'),
-    q(1, '¿En qué estadio se jugó la final de la Eurocopa 2020?', 'Wembley', 'Estadio Olímpico de Roma', 'Allianz Arena', 'Johan Cruyff Arena'),
-    q(1, '¿Quiénes organizarán la Eurocopa 2028?', 'Reino Unido e Irlanda', 'Francia y Bélgica', 'Italia y Turquía', 'España y Portugal'),
-    q(1, '¿Cuántas Eurocopas había ganado España antes de 2024?', '3', '2', '4', '1'),
-  ],
-  ucl: [
-    q(0, '¿Qué club tiene más Champions League?', 'Real Madrid', 'AC Milan', 'Barcelona', 'Bayern Múnich'),
-    q(0, '¿Cómo se le dice al trofeo de la Champions por sus grandes asas?', 'La Orejona', 'La Gloriosa', 'La Grandota', 'La Dorada'),
-    q(0, '¿Qué club ganó la Champions 2024?', 'Real Madrid', 'Borussia Dortmund', 'Manchester City', 'PSG'),
-    q(0, '¿Qué club ganó su primera Champions en 2025?', 'PSG', 'Arsenal', 'Inter de Milán', 'Newcastle'),
-    q(0, '¿En qué estadio juega el Real Madrid?', 'Santiago Bernabéu', 'Camp Nou', 'Metropolitano', 'San Siro'),
-    q(1, '¿Contra quién ganó el PSG la final de 2025?', 'Inter de Milán', 'Barcelona', 'Arsenal', 'Real Madrid'),
-    q(1, '¿Quién es el máximo goleador de la historia de la Champions?', 'Cristiano Ronaldo', 'Lionel Messi', 'Robert Lewandowski', 'Raúl'),
-    q(1, '¿Qué club ganó la final de 2005 en Estambul remontando un 0-3?', 'Liverpool', 'AC Milan', 'Chelsea', 'Manchester United'),
-    q(1, '¿Cuántas Champions tiene el AC Milan?', '7', '5', '6', '4'),
-    q(1, '¿En qué estadio se jugó la final de 2024?', 'Wembley', 'Estadio Atatürk', 'Stade de France', 'Allianz Arena'),
-    q(1, '¿Contra quién ganó el Real Madrid la final de 2024?', 'Borussia Dortmund', 'Liverpool', 'Bayern Múnich', 'Inter de Milán'),
-    q(1, '¿Qué club ganó la primera Copa de Europa, en 1956?', 'Real Madrid', 'Benfica', 'AC Milan', 'Ajax'),
-    q(1, '¿Qué club holandés ganó tres Copas de Europa seguidas en los años 70?', 'Ajax', 'PSV', 'Feyenoord', 'AZ'),
-    q(1, '¿Qué club le ganó la final de 2015 a la Juventus de Arturo Vidal?', 'Barcelona', 'Real Madrid', 'Bayern Múnich', 'Chelsea'),
-  ],
-  lib: [
-    q(0, '¿Qué club chileno ganó la Copa Libertadores?', 'Colo-Colo', 'Universidad de Chile', 'Universidad Católica', 'Cobreloa'),
-    q(0, '¿En qué año ganó Colo-Colo la Copa Libertadores?', '1991', '1973', '1981', '2011'),
-    q(0, '¿Qué club argentino es el "Rey de Copas", con 7 Libertadores?', 'Independiente', 'Boca Juniors', 'River Plate', 'Racing'),
-    q(0, '¿En qué ciudad se jugó la final River-Boca de 2018?', 'Madrid', 'Buenos Aires', 'Lima', 'Santiago'),
-    q(0, '¿De qué continente son los clubes que juegan la Libertadores?', 'América', 'Europa', 'Asia', 'África'),
-    q(1, '¿Contra quién ganó Colo-Colo la final de 1991?', 'Olimpia', 'Boca Juniors', 'Nacional', 'São Paulo'),
-    q(1, '¿Quién fue el técnico de Colo-Colo campeón en 1991?', 'Mirko Jozić', 'Arturo Salah', 'Claudio Borghi', 'Gustavo Benítez'),
-    q(1, '¿Qué club chileno jugó la final de 1993 contra São Paulo?', 'Universidad Católica', 'Colo-Colo', 'Cobreloa', 'Unión Española'),
-    q(1, '¿Qué club chileno jugó dos finales seguidas, en 1981 y 1982?', 'Cobreloa', 'Colo-Colo', 'Universidad de Chile', 'O\'Higgins'),
-    q(1, '¿Qué club ganó la Libertadores 2024?', 'Botafogo', 'Atlético Mineiro', 'Flamengo', 'River Plate'),
-    q(1, '¿Qué club chileno jugó la final de 1975?', 'Unión Española', 'Colo-Colo', 'Universidad de Chile', 'Palestino'),
-    q(1, '¿Qué club uruguayo ganó la Libertadores en 1960, 1961, 1966, 1982 y 1987?', 'Peñarol', 'Nacional', 'Defensor Sporting', 'Danubio'),
-    q(1, '¿De qué país es el club Olimpia?', 'Paraguay', 'Uruguay', 'Bolivia', 'Ecuador'),
-    q(1, '¿Cómo se conoce a la Copa Libertadores?', 'La Gloria Eterna', 'La Orejona', 'La Copa del Rey', 'La Gran Copa'),
-  ],
-  chi: [
-    q(0, '¿Qué club tiene más títulos del fútbol chileno?', 'Colo-Colo', 'Universidad de Chile', 'Universidad Católica', 'Cobreloa'),
-    q(0, '¿Cómo se llama el estadio de Colo-Colo?', 'Monumental David Arellano', 'Santa Laura', 'Estadio Nacional', 'El Teniente'),
-    q(0, '¿Qué partido es el Superclásico del fútbol chileno?', 'Colo-Colo vs U. de Chile', 'U. Católica vs Cobreloa', 'Everton vs Wanderers', 'Colo-Colo vs Palestino'),
-    q(0, '¿De qué ciudad es Everton?', 'Viña del Mar', 'Valparaíso', 'Concepción', 'La Serena'),
-    q(0, '¿De qué ciudad es Cobreloa?', 'Calama', 'Antofagasta', 'Iquique', 'Copiapó'),
-    q(0, '¿Cómo se apoda a la Universidad Católica?', 'Los Cruzados', 'Los Albos', 'Los Azules', 'Los Leones'),
-    q(0, '¿Qué apodo tiene Colo-Colo?', 'El Cacique', 'El Ballet Azul', 'Los Cruzados', 'Los Caturros'),
-    q(1, '¿Qué club es el más antiguo en actividad de Chile, fundado en 1892?', 'Santiago Wanderers', 'Colo-Colo', 'Everton', 'Unión Española'),
-    q(1, '¿Qué club de Talcahuano fue campeón en 2023?', 'Huachipato', 'Deportes Concepción', 'Fernández Vial', 'Naval'),
-    q(1, '¿Quién superó en 2019 el récord de goles de Chamaco Valdés en el torneo chileno?', 'Esteban Paredes', 'Héctor Tapia', 'Lucas Barrios', 'Humberto Suazo'),
-    q(1, '¿En qué año se fundó Colo-Colo?', '1925', '1927', '1937', '1950'),
-    q(1, '¿Qué club es apodado "los Dragones Celestes"?', 'Deportes Iquique', 'O\'Higgins', 'Huachipato', 'Audax Italiano'),
-    q(1, '¿Qué club de Rancagua ganó el torneo Apertura 2013?', 'O\'Higgins', 'Rangers', 'Cobresal', 'Unión La Calera'),
-    q(1, '¿Qué club es apodado "los Hispanos"?', 'Unión Española', 'Audax Italiano', 'Palestino', 'Santiago Morning'),
-    q(1, '¿Qué club usa los colores de la bandera palestina?', 'Palestino', 'Unión Española', 'Audax Italiano', 'Magallanes'),
-    q(1, '¿Qué club de la ciudad de El Salvador ganó el Clausura 2015?', 'Cobresal', 'Cobreloa', 'Deportes Copiapó', 'Coquimbo Unido'),
-  ],
-};
+/* ---------- preguntas escritas: vienen de preguntas.js (la primera alternativa es la correcta; d: 0 fácil, 1 difícil) ---------- */
+const Q = {};
+Object.keys(window.PREGUNTAS || {}).forEach(k => { Q[k] = PREGUNTAS[k].map(a => ({ d: a[0], q: a[1], o: a.slice(2) })); });
 
 /* ---------- temas ---------- */
 const TOPICS = [
@@ -413,7 +194,10 @@ const fresh = [1, 1];
 const MODES = ['Por turnos', 'Los dos a la vez', 'Un jugador'];
 const MODED = ['Juegan uno después del otro con el mismo control', 'Pantalla dividida: un control (o lado del teclado) para cada uno', 'Una sola persona elige temas y gana estrellas'];
 const LV = ['Fácil · 6 a 8 años', 'Difícil · 9 años o más'];
-const G = { hl: [], newRec: [], recFrom: 'title', mode: 0, sel: 0, topic: 0, turn: 0, chooser: 0, rounds: [], best: {}, lastWin: {}, cur: null, last: 0, rec: false, mg: null, endT: 0, used: new Set() };
+const G = { hl: [], newRec: [], recFrom: 'title', mode: 0, sel: 0, topic: 0, turn: 0, chooser: 0, rounds: [], best: {}, lastWin: {}, cur: null, last: 0, rec: false, mg: null, endT: 0, used: loadUsed() };
+/* preguntas ya vistas: se recuerdan entre visitas para no repetirlas hasta agotar el tema */
+function loadUsed() { try { return new Set(JSON.parse(localStorage.getItem('geo-usadas') || '[]')); } catch (e) { return new Set(); } }
+function saveUsed() { try { localStorage.setItem('geo-usadas', JSON.stringify([...G.used].slice(-3000))); } catch (e) { } }
 let scene = 'title', st = 0, sf = 0, paused = false, ps = 0;
 const solo = () => G.mode === 2, duo = () => G.mode === 1;
 const curP = () => solo() ? 0 : (G.chooser + G.turn) % 2;
@@ -431,6 +215,7 @@ function buildRound(T, lv) {
   const chosen = list.slice(0, need); chosen.forEach(x => G.used.add(x.q));
   const seen = new Set(); let tries = 0;
   while (chosen.length < NQ && tries++ < 200) { const g = T.gen(lv), key = g.q + g.o[0]; if (!seen.has(key) && !G.used.has(key)) { seen.add(key); G.used.add(key); chosen.push(g); } }
+  saveUsed();
   return shuffle(chosen).map(x => ({ ...x, ord: shuffle([0, 1, 2, 3]) }));
 }
 

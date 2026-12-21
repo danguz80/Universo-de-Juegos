@@ -17,4 +17,10 @@ Se juega en: https://danguz80.github.io/Universo-de-Juegos/
 cd herramientas && npm install && node build.js ../fuente ..
 ```
 
-Los puntajes se guardan solo en el navegador donde se juega.
+## Preguntas
+
+El banco de preguntas de la trivia está en `fuente/preguntas.js`, con más de 100 preguntas por tema. Cada fila es `[dificultad (0 fácil, 1 difícil), pregunta, respuesta correcta, incorrecta, incorrecta, incorrecta]`. Después de editarlo, copia el archivo a la raíz (o vuelve a correr `build.js`).
+
+Una tarea programada agrega preguntas nuevas una vez al mes.
+
+Los puntajes y las preguntas ya vistas se guardan solo en el navegador donde se juega.
