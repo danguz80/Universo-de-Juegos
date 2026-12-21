@@ -14,10 +14,12 @@ p{margin:4px 0;font-size:22px;color:#e5dcff}
 .box h2{margin:0 0 10px;font-size:26px}
 .line{font-size:22px;margin:5px 0;font-family:monospace}
 .ok{color:#2ec27e;font-weight:bold}.no{color:#ff6b81;font-weight:bold}
+#foco{z-index:-1}
 .big{font-size:34px;color:#ffd23f;font-weight:bold;margin:8px 0}
 </style>
 </head>
 <body>
+<div id="foco" tabindex="0" style="position:fixed;inset:0;outline:none"></div>
 <h1>Probar el control</h1>
 <p>Aprieta botones y mueve la cruz del control. Saca una foto de esta pantalla si el juego no responde.</p>
 <p>Para volver al Universo de Juegos: mantén OK del control remoto apretado 3 segundos.</p>
@@ -139,6 +141,21 @@ p{margin:4px 0;font-size:22px;color:#e5dcff}
       setTimeout(f, 33);
     })(tick);
   }
+  var f = document.getElementById('foco');
+  f.focus();
+  f.addEventListener('blur', function () {
+    setTimeout(function () {
+      f.focus();
+    }, 50);
+  });
+  document.addEventListener('mousedown', function (e) {
+    log.unshift('clic del puntero en ' + e.clientX + ', ' + e.clientY);
+    log = log.slice(0, 10);
+    document.getElementById('keys').innerHTML = log.map(function (l) {
+      return '<div class="line">' + l + '</div>';
+    }).join('');
+    f.focus();
+  });
   tick();
 })();</script>
 </body>
