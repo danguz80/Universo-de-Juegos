@@ -19,6 +19,7 @@ html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 <script src="compat.js"></script>
 <script src="movil.js"></script>
 <script src="records.js"></script>
+<script src="inicio.js"></script>
 <script>function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(r) { for (var t = 1; t < arguments.length; t++) { var o = null != arguments[t] ? arguments[t] : {}; t % 2 ? ownKeys(Object(o), !0).forEach(function (t) { _defineProperty(r, t, o[t]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(o)) : ownKeys(Object(o)).forEach(function (e) { Object.defineProperty(r, e, Object.getOwnPropertyDescriptor(o, e)); }); } return r; }
@@ -991,6 +992,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   function go(s) {
     scene = s;
     st = 0;
+    homeReset();
     if (s === 'stageEnd') {
       S.fan();
       burst(W / 2, PORT ? H * .3 : 260, 90);
@@ -3188,7 +3190,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
         G.recFrom = 'title';
         go('records');
       }, 6);
-      if (!MOBILE()) txt('Flechas: moverse · Enter: elegir · Esc: pausa o volver al Universo · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
+      if (!MOBILE()) txt('Flechas: moverse · OK: elegir · Mantén OK en el juego: pausa · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
     }
     backBtn(toUniverse);
   }
@@ -3444,8 +3446,8 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       return hero(cx - (solo() ? 27 : 58) + k * 62, cy - 96 - Math.abs(Math.sin(now * 4 + k)) * 14, 54, 66, P[k].ch, k ? -1 : 1, now * 4);
     });
     who.forEach(function (k) {
-      var bw = PORT ? solo() ? 360 : 300 : mob ? 340 : 380,
-        x = PORT ? solo() ? W - bw - 16 : k ? W - bw - 16 : 100 : k ? W - bw - 16 : mob ? 96 : 16;
+      var bw = PORT ? solo() ? 360 : 300 : mob ? 340 : 310,
+        x = PORT ? solo() ? W - bw - 16 : k ? W - bw - 16 : 100 : k ? W - bw - 16 : mob ? 96 : 216;
       box(x, 12, bw, 72, 24, 'rgba(10,20,40,.6)');
       hero(x + 14, 18, 40, 60, P[k].ch, 1);
       fitTxt(P[k].name, x + 66, 36, 28, bw - 80, '#fff', 'left');
@@ -3522,6 +3524,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       fitTxt(how, 760, 506, 28, 500, '#173b6c');
       txt(solo() ? '1 estrella con 100 puntos, 2 con 200 y 3 con 300' : G.turn ? 'Segundo turno de esta etapa' : 'Primer turno de esta etapa', 760, 580, 24, '#8a97a8', 'center', null, 600);
       prompt(K('Presiona OK cuando estés listo', 'Toca cuando estés listo'), 676);
+      if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
     }
     if (G.turn === 0) backBtn(function () {
       return go('map');
@@ -3575,6 +3578,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       });
       txt(mob ? HOWM[s.k] : s.k === 'plat' ? 'Saltar: ↑ / W, o el botón A' : s.k === 'simon' ? 'Cada uno repite la secuencia con su propio control' : 'Moverse y OK con el control de cada uno', W / 2, 596, 26, '#fff', 'center', null, 600);
       prompt(K('Presionen OK cuando estén listos', 'Toquen cuando estén listos'), 664);
+      if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
       if (!mob) txt(padsText(), W / 2, 704, 18, 'rgba(255,255,255,.85)');
     }
     if (G.turn === 0) backBtn(function () {
@@ -3594,7 +3598,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     var y0 = PORT ? H / 2 - 230 : 230,
       bw = PORT ? 560 : 480;
     txt('Pausa', W / 2, y0 - 80, 80, '#fff');
-    ['Continuar', duo() ? 'Reiniciar esta etapa' : 'Reiniciar este turno', 'Volver al mapa', 'Salir al Universo de Juegos'].forEach(function (s, i) {
+    ['Continuar', duo() ? 'Reiniciar esta etapa' : 'Reiniciar este turno', 'Volver al mapa', 'Ir al inicio (Universo de Juegos)'].forEach(function (s, i) {
       var f = i === ps && !MOBILE();
       button(W / 2 - bw / 2, y0 + i * (PORT ? 116 : 96), bw, PORT ? 92 : 78, s, function () {
         return pauseAct(i);
@@ -3775,7 +3779,33 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   }
 
   /* ---------- bucle ---------- */
+  var _makeHome = makeHome({
+      get ctx() {
+        return ctx;
+      },
+      get now() {
+        return now;
+      },
+      get W() {
+        return W;
+      },
+      get H() {
+        return H;
+      },
+      box: box,
+      txt: txt,
+      S: S,
+      MOBILE: MOBILE,
+      toUniverse: toUniverse
+    }),
+    HOME = _makeHome.HOME,
+    homeReset = _makeHome.homeReset,
+    homeUpd = _makeHome.homeUpd,
+    homeDraw = _makeHome.homeDraw,
+    holdToPause = _makeHome.holdToPause,
+    holdDraw = _makeHome.holdDraw;
   function update(dt, I, Is) {
+    if (scene !== 'play' && homeUpd(I, scene === 'setup' ? sf === setupRows()[0] : true)) return;
     if (scene === 'title') {
       if (I.pok) {
         S.ok();
@@ -3788,7 +3818,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       } else if (I.pback) toUniverse();
     } else if (scene === 'setup') updSetup(I);else if (scene === 'map') {
       if (solo()) {
-        var d = (I.pright || I.pdown ? 1 : 0) - (I.pleft || I.pup ? 1 : 0);
+        var d = (I.pright || I.pdown ? 1 : 0) - (I.pleft ? 1 : 0);
         if (d) {
           G.stage = (G.stage + d + STAGES.length) % STAGES.length;
           S.move();
@@ -3813,10 +3843,11 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
           ps = (ps + 3) % 4;
           S.move();
         }
+        HOME.hold = 0;
         if (I.pback) paused = false;else if (I.pok) pauseAct(ps);
         return;
       }
-      if (I.pback && !G.mg.done) {
+      if (!G.mg.done && (I.pback || holdToPause(dt, I))) {
         paused = true;
         ps = 0;
         S.move();
@@ -3905,8 +3936,9 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
         fitTxt(duo() ? "".concat(P[0].name, ": ").concat(G.mg.sc[0], "   \xB7   ").concat(P[1].name, ": ").concat(G.mg.sc[1]) : "".concat(G.mg.score, " puntos"), W / 2, cy + 39, 34, W - 40, '#fff');
       }
       pauseBtn();
-      if (paused) drawPause();
-    } else if (scene === 'result') drawResult();else if (scene === 'stageEnd') drawStageEnd();else if (scene === 'final') drawFinal();else if (scene === 'records') drawRecords('isla', 'Expedición Isla Chispa · puntaje total al terminar la expedición', G.recFrom === 'final' ? G.hl : null, G.recFrom === 'final' ? 'OK: seguir' : 'OK o Esc: volver');
+      if (paused) drawPause();else holdDraw();
+    } else if (scene === 'result') drawResult();else if (scene === 'stageEnd') drawStageEnd();else if (scene === 'final') drawFinal();else if (scene === 'records') drawRecords('isla', 'Expedición Isla Chispa · puntaje total al terminar la expedición', G.recFrom === 'final' ? G.hl : null, G.recFrom === 'final' ? 'OK: seguir' : 'OK: volver');
+    if (scene !== 'play') homeDraw();
     partsTick(lastDt);
     if (muted) txt('Sonido apagado (M)', W - 20, H - 20, 18, 'rgba(255,255,255,.8)', 'right');
   }
@@ -3967,6 +3999,14 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     requestAnimationFrame(frame);
   }
   var hot = window.claude && window.claude.hot;
+  window.__T = {
+    get scene() {
+      return scene;
+    },
+    get paused() {
+      return paused;
+    }
+  };
   if (hot && hot.snapshot) hot.snapshot(function () {
     return {
       P: P.map(function (p) {

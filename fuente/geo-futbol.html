@@ -19,6 +19,7 @@ html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 <script src="movil.js"></script>
 <script src="comun.js"></script>
 <script src="records.js"></script>
+<script src="inicio.js"></script>
 <script src="preguntas.js"></script>
 <script>
 (() => {
@@ -204,7 +205,7 @@ const curP = () => solo() ? 0 : (G.chooser + G.turn) % 2;
 const soloStars = v => v >= 350 ? 3 : v >= 250 ? 2 : v >= 150 ? 1 : 0;
 const tot = i => solo() ? Object.values(G.best).reduce((a, b) => a + b, 0) : G.rounds.reduce((s, r) => s + r.sc[i], 0);
 const stars = i => solo() ? Object.values(G.best).reduce((a, b) => a + soloStars(b), 0) : G.rounds.reduce((s, r) => s + (r.sc[i] >= r.sc[1 - i] ? 1 : 0), 0);
-function go(s) { scene = s; st = 0; if (s === 'roundEnd') { S.fan(); burst(W / 2, PORT ? H * .3 : 260, 90); } if (s === 'final') { S.fan(); rain(160); } }
+function go(s) { scene = s; st = 0; homeReset(); if (s === 'roundEnd') { S.fan(); burst(W / 2, PORT ? H * .3 : 260, 90); } if (s === 'final') { S.fan(); rain(160); } }
 
 function buildRound(T, lv) {
   const nGen = T.gen ? (T.id === 'banderas' ? 4 : 3) : 0, need = NQ - nGen;
@@ -368,7 +369,7 @@ function drawTitle() {
     box(W / 2 - 190, 580, 380, 50, 25, 'rgba(11,24,48,.9)', 'rgba(255,255,255,.4)', 3);
     txt(K('↓  Ver mejores puntajes', 'Ver mejores puntajes'), W / 2, 606, 28, '#fff');
     hit(W / 2 - 190, 580, 380, 50, () => { S.move(); G.recFrom = 'title'; go('records'); }, 8);
-    if (!MOBILE()) txt('Esc: volver al Universo de Juegos · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
+    if (!MOBILE()) txt('↑ Inicio: volver al Universo de Juegos · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
   }
   backBtn(toUniverse);
 }
@@ -501,7 +502,7 @@ function drawTopics() {
   const mob = MOBILE(), L = tileGeo(), TW = L.tw, TH_ = L.th;
   const who = solo() ? [0] : [0, 1];
   who.forEach(k => {
-    const bw = PORT ? (solo() ? 360 : 300) : mob ? 340 : 380, x = PORT ? (solo() ? W - bw - 16 : k ? W - bw - 16 : 100) : k ? W - bw - 16 : mob ? 96 : 16;
+    const bw = PORT ? (solo() ? 360 : 300) : mob ? 340 : 310, x = PORT ? (solo() ? W - bw - 16 : k ? W - bw - 16 : 100) : k ? W - bw - 16 : mob ? 96 : 216;
     box(x, 12, bw, 72, 24, 'rgba(10,20,40,.6)');
     hero(x + 14, 18, 40, 60, P[k].ch, 1);
     fitTxt(P[k].name, x + 66, 36, 28, bw - 80, '#fff', 'left');
@@ -534,7 +535,7 @@ function drawTopics() {
   if (!PORT) {
     const T = G.sel < 12 ? TOPICS[G.sel] : null;
     if (!mob) txt(T ? T.d : G.sel === 12 ? 'Mira quién va ganando y recibe la copa' : 'Los 10 mejores puntajes de todos los temas', W / 2, 604, 22, '#cfe3ff', 'center', null, 600);
-    if (!mob) txt('Flechas: elegir · OK: jugar · Esc: cambiar jugadores o modo', W / 2, 704, 18, 'rgba(255,255,255,.8)');
+    if (!mob) txt('Flechas: elegir · OK: jugar · Esc: cambiar jugadores · Mantén OK en el juego: pausa', W / 2, 704, 18, 'rgba(255,255,255,.8)');
   }
   if (mob) roundBtn(48, 48, 32, 'back', () => go('setup'));
 }
@@ -573,6 +574,7 @@ function drawIntro() {
     txt(`${NQ} preguntas · ${K('Flechas y OK', 'toca tu respuesta')}`, 760, 486, 28, '#173b6c');
     txt(solo() ? '1 estrella con 150 puntos, 2 con 250 y 3 con 350' : G.turn ? 'Segundo turno de este tema' : 'Primer turno de este tema', 760, 570, 24, '#8a97a8', 'center', null, 600);
     prompt(K('Presiona OK cuando estés listo', 'Toca cuando estés listo'), 676);
+    if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
   }
   if (G.turn === 0) backBtn(() => go('topics'));
 }
@@ -614,11 +616,12 @@ function drawIntroDuo() {
     });
     txt(K('Cada uno responde sus propias preguntas en su mitad de la pantalla', 'Cada uno toca sus respuestas en su mitad de la pantalla'), W / 2, 596, 24, '#fff', 'center', null, 600);
     prompt(K('Presionen OK cuando estén listos', 'Toquen cuando estén listos'), 660);
+    if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
     if (!MOBILE()) txt(padsText(), W / 2, 704, 18, 'rgba(255,255,255,.85)');
   }
   if (G.turn === 0) backBtn(() => go('topics'));
 }
-const PAUSE = ['Continuar', 'Reiniciar este turno', 'Volver a los temas', 'Salir al Universo de Juegos'];
+const PAUSE = ['Continuar', 'Reiniciar este turno', 'Volver a los temas', 'Ir al inicio (Universo de Juegos)'];
 function pauseAct(i) { if (i === 0) paused = false; else if (i === 1) startTurn(); else if (i === 2) { paused = false; go('topics'); } else toUniverse(); }
 function drawPause() {
   ctx.fillStyle = 'rgba(10,15,30,.93)'; ctx.fillRect(0, 0, W, H);
@@ -781,7 +784,9 @@ function endRound() {
   G.lastWin[G.topic] = r[0] === r[1] ? 2 : r[0] > r[1] ? 0 : 1;
   go('roundEnd');
 }
+const { HOME, homeReset, homeUpd, homeDraw, holdToPause, holdDraw } = makeHome({ get ctx() { return ctx; }, get now() { return now; }, get W() { return W; }, get H() { return H; }, box, txt, S, MOBILE, toUniverse });
 function update(dt, I, Is) {
+  if (scene !== 'play' && homeUpd(I, scene === 'setup' ? sf === setupRows()[0] : scene === 'topics' ? G.sel < 4 : true)) return;
   if (scene === 'title') { if (I.pok) { S.ok(); sf = 0; go('setup'); } else if (I.pdown) { S.move(); G.recFrom = 'title'; go('records'); } else if (I.pback) toUniverse(); }
   else if (scene === 'records') { if ((I.pok || I.pback) && st > .4) { S.ok(); go(G.recFrom === 'topics' ? 'topics' : 'title'); } }
   else if (scene === 'setup') updSetup(I);
@@ -790,11 +795,12 @@ function update(dt, I, Is) {
   else if (scene === 'play') {
     if (paused) {
       if (I.pdown) { ps = (ps + 1) % PAUSE.length; S.move(); } if (I.pup) { ps = (ps + PAUSE.length - 1) % PAUSE.length; S.move(); }
+      HOME.hold = 0;
       if (I.pback) paused = false;
       else if (I.pok) pauseAct(ps);
       return;
     }
-    if (I.pback && !G.mg.done) { paused = true; ps = 0; S.move(); return; }
+    if (!G.mg.done && (I.pback || holdToPause(dt, I))) { paused = true; ps = 0; S.move(); return; }
     G.mg.update(dt, I, Is);
     if (G.mg.done) { G.endT += dt; if (G.endT > 2.4 || (G.endT > .8 && I.pok)) finishTurn(); }
   }
@@ -816,12 +822,13 @@ function draw() {
       fitTxt(duo() ? `${P[0].name}: ${G.mg.sc[0]}   ·   ${P[1].name}: ${G.mg.sc[1]}` : `${G.mg.score} puntos`, W / 2, cy + 39, 34, W - 40, '#fff');
     }
     pauseBtn();
-    if (paused) drawPause();
+    if (paused) drawPause(); else holdDraw();
   }
   else if (scene === 'result') drawResult();
   else if (scene === 'roundEnd') drawRoundEnd();
   else if (scene === 'final') drawFinal();
-  else if (scene === 'records') drawRecords('geo', 'Geografía, banderas y fútbol · puntaje de una ronda de 6 preguntas', G.recFrom === 'topics' ? G.hl : null, 'OK o Esc: volver');
+  else if (scene === 'records') drawRecords('geo', 'Geografía, banderas y fútbol · puntaje de una ronda de 6 preguntas', G.recFrom === 'topics' ? G.hl : null, 'OK: volver');
+  if (scene !== 'play') homeDraw();
   partsTick(lastDt);
   if (muted) txt('Sonido apagado (M)', W - 20, H - 20, 18, 'rgba(255,255,255,.8)', 'right');
 }
@@ -833,7 +840,7 @@ function frame(ts) {
   try { update(dt, I, Is); ctx.setTransform(R, 0, 0, R, 0, 0); if (window.MOB) MOB.reset(); draw(); } catch (e) { console.error(e); }
   requestAnimationFrame(frame);
 }
-window.__T = { G, go, startTurn, P, TOPICS, buildRound, FL, C };
+window.__T = { G, go, startTurn, P, TOPICS, buildRound, FL, C, get scene() { return scene; }, get paused() { return paused; } };
 if (window.RECORDS) RECORDS.load('geo');
 cv.focus();
 requestAnimationFrame(frame);

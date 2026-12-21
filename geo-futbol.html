@@ -20,6 +20,7 @@ html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 <script src="movil.js"></script>
 <script src="comun.js"></script>
 <script src="records.js"></script>
+<script src="inicio.js"></script>
 <script src="preguntas.js"></script>
 <script>function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _callSpread(a, e, l) { return a.apply(e, l); }
@@ -806,6 +807,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   function go(s) {
     scene = s;
     st = 0;
+    homeReset();
     if (s === 'roundEnd') {
       S.fan();
       burst(W / 2, PORT ? H * .3 : 260, 90);
@@ -1278,7 +1280,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
         G.recFrom = 'title';
         go('records');
       }, 8);
-      if (!MOBILE()) txt('Esc: volver al Universo de Juegos · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
+      if (!MOBILE()) txt('↑ Inicio: volver al Universo de Juegos · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
     }
     backBtn(toUniverse);
   }
@@ -1557,8 +1559,8 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       TH_ = L.th;
     var who = solo() ? [0] : [0, 1];
     who.forEach(function (k) {
-      var bw = PORT ? solo() ? 360 : 300 : mob ? 340 : 380,
-        x = PORT ? solo() ? W - bw - 16 : k ? W - bw - 16 : 100 : k ? W - bw - 16 : mob ? 96 : 16;
+      var bw = PORT ? solo() ? 360 : 300 : mob ? 340 : 310,
+        x = PORT ? solo() ? W - bw - 16 : k ? W - bw - 16 : 100 : k ? W - bw - 16 : mob ? 96 : 216;
       box(x, 12, bw, 72, 24, 'rgba(10,20,40,.6)');
       hero(x + 14, 18, 40, 60, P[k].ch, 1);
       fitTxt(P[k].name, x + 66, 36, 28, bw - 80, '#fff', 'left');
@@ -1627,7 +1629,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     if (!PORT) {
       var T = G.sel < 12 ? TOPICS[G.sel] : null;
       if (!mob) txt(T ? T.d : G.sel === 12 ? 'Mira quién va ganando y recibe la copa' : 'Los 10 mejores puntajes de todos los temas', W / 2, 604, 22, '#cfe3ff', 'center', null, 600);
-      if (!mob) txt('Flechas: elegir · OK: jugar · Esc: cambiar jugadores o modo', W / 2, 704, 18, 'rgba(255,255,255,.8)');
+      if (!mob) txt('Flechas: elegir · OK: jugar · Esc: cambiar jugadores · Mantén OK en el juego: pausa', W / 2, 704, 18, 'rgba(255,255,255,.8)');
     }
     if (mob) roundBtn(48, 48, 32, 'back', function () {
       return go('setup');
@@ -1670,6 +1672,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       txt("".concat(NQ, " preguntas \xB7 ").concat(K('Flechas y OK', 'toca tu respuesta')), 760, 486, 28, '#173b6c');
       txt(solo() ? '1 estrella con 150 puntos, 2 con 250 y 3 con 350' : G.turn ? 'Segundo turno de este tema' : 'Primer turno de este tema', 760, 570, 24, '#8a97a8', 'center', null, 600);
       prompt(K('Presiona OK cuando estés listo', 'Toca cuando estés listo'), 676);
+      if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
     }
     if (G.turn === 0) backBtn(function () {
       return go('topics');
@@ -1719,13 +1722,14 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       });
       txt(K('Cada uno responde sus propias preguntas en su mitad de la pantalla', 'Cada uno toca sus respuestas en su mitad de la pantalla'), W / 2, 596, 24, '#fff', 'center', null, 600);
       prompt(K('Presionen OK cuando estén listos', 'Toquen cuando estén listos'), 660);
+      if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
       if (!MOBILE()) txt(padsText(), W / 2, 704, 18, 'rgba(255,255,255,.85)');
     }
     if (G.turn === 0) backBtn(function () {
       return go('topics');
     });
   }
-  var PAUSE = ['Continuar', 'Reiniciar este turno', 'Volver a los temas', 'Salir al Universo de Juegos'];
+  var PAUSE = ['Continuar', 'Reiniciar este turno', 'Volver a los temas', 'Ir al inicio (Universo de Juegos)'];
   function pauseAct(i) {
     if (i === 0) paused = false;else if (i === 1) startTurn();else if (i === 2) {
       paused = false;
@@ -1983,7 +1987,33 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     G.lastWin[G.topic] = r[0] === r[1] ? 2 : r[0] > r[1] ? 0 : 1;
     go('roundEnd');
   }
+  var _makeHome = makeHome({
+      get ctx() {
+        return ctx;
+      },
+      get now() {
+        return now;
+      },
+      get W() {
+        return W;
+      },
+      get H() {
+        return H;
+      },
+      box: box,
+      txt: txt,
+      S: S,
+      MOBILE: MOBILE,
+      toUniverse: toUniverse
+    }),
+    HOME = _makeHome.HOME,
+    homeReset = _makeHome.homeReset,
+    homeUpd = _makeHome.homeUpd,
+    homeDraw = _makeHome.homeDraw,
+    holdToPause = _makeHome.holdToPause,
+    holdDraw = _makeHome.holdDraw;
   function update(dt, I, Is) {
+    if (scene !== 'play' && homeUpd(I, scene === 'setup' ? sf === setupRows()[0] : scene === 'topics' ? G.sel < 4 : true)) return;
     if (scene === 'title') {
       if (I.pok) {
         S.ok();
@@ -2016,10 +2046,11 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
           ps = (ps + PAUSE.length - 1) % PAUSE.length;
           S.move();
         }
+        HOME.hold = 0;
         if (I.pback) paused = false;else if (I.pok) pauseAct(ps);
         return;
       }
-      if (I.pback && !G.mg.done) {
+      if (!G.mg.done && (I.pback || holdToPause(dt, I))) {
         paused = true;
         ps = 0;
         S.move();
@@ -2064,8 +2095,9 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
         fitTxt(duo() ? "".concat(P[0].name, ": ").concat(G.mg.sc[0], "   \xB7   ").concat(P[1].name, ": ").concat(G.mg.sc[1]) : "".concat(G.mg.score, " puntos"), W / 2, cy + 39, 34, W - 40, '#fff');
       }
       pauseBtn();
-      if (paused) drawPause();
-    } else if (scene === 'result') drawResult();else if (scene === 'roundEnd') drawRoundEnd();else if (scene === 'final') drawFinal();else if (scene === 'records') drawRecords('geo', 'Geografía, banderas y fútbol · puntaje de una ronda de 6 preguntas', G.recFrom === 'topics' ? G.hl : null, 'OK o Esc: volver');
+      if (paused) drawPause();else holdDraw();
+    } else if (scene === 'result') drawResult();else if (scene === 'roundEnd') drawRoundEnd();else if (scene === 'final') drawFinal();else if (scene === 'records') drawRecords('geo', 'Geografía, banderas y fútbol · puntaje de una ronda de 6 preguntas', G.recFrom === 'topics' ? G.hl : null, 'OK: volver');
+    if (scene !== 'play') homeDraw();
     partsTick(lastDt);
     if (muted) txt('Sonido apagado (M)', W - 20, H - 20, 18, 'rgba(255,255,255,.8)', 'right');
   }
@@ -2100,7 +2132,13 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     TOPICS: TOPICS,
     buildRound: buildRound,
     FL: FL,
-    C: C
+    C: C,
+    get scene() {
+      return scene;
+    },
+    get paused() {
+      return paused;
+    }
   };
   if (window.RECORDS) RECORDS.load('geo');
   cv.focus();

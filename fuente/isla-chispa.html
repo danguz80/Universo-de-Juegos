@@ -18,6 +18,7 @@ html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 <canvas id="c" tabindex="0" aria-label="Juego Expedición Isla Chispa. Usa las flechas y Enter."></canvas>
 <script src="movil.js"></script>
 <script src="records.js"></script>
+<script src="inicio.js"></script>
 <script>
 (() => {
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -296,7 +297,7 @@ const soloStars = v => v >= 300 ? 3 : v >= 200 ? 2 : v >= 100 ? 1 : 0;
 const tot = i => G.res.reduce((s, r) => s + (r && r[i] != null ? r[i] : 0), 0);
 const won = (s, i) => { const r = G.res[s]; return !solo() && r && r[0] != null && r[1] != null && r[i] >= r[1 - i]; };
 const stars = i => G.res.reduce((s, r, k) => s + (solo() ? (r && r[0] != null ? soloStars(r[0]) : 0) : (won(k, i) ? 1 : 0)), 0);
-function go(s) { scene = s; st = 0; if (s === 'stageEnd') { S.fan(); burst(W / 2, PORT ? H * .3 : 260, 90); } if (s === 'final') { S.fan(); rain(160); saveFinalRecords(); } }
+function go(s) { scene = s; st = 0; homeReset(); if (s === 'stageEnd') { S.fan(); burst(W / 2, PORT ? H * .3 : 260, 90); } if (s === 'final') { S.fan(); rain(160); saveFinalRecords(); } }
 function saveFinalRecords() {
   G.hl = []; if (!window.RECORDS) return; const t = Date.now();
   (solo() ? [0] : [0, 1]).forEach(k => { const r = RECORDS.add('isla', { name: P[k].name, score: tot(k), ch: P[k].ch, det: MODES[G.mode] + ' · ' + LV[P[k].lv].split(' · ')[0], t: t + k }); if (r >= 0) G.hl.push(t + k); });
@@ -1049,7 +1050,7 @@ function drawTitle() {
     prompt(K('Presiona OK o Enter para empezar', 'Toca para empezar'), 612);
     txt(K('↓  Ver mejores puntajes', 'Ver mejores puntajes'), W / 2, 656, 28, '#fff', 'center', ['#173b6c', 7]);
     hit(W / 2 - 200, 634, 400, 44, () => { S.move(); G.recFrom = 'title'; go('records'); }, 6);
-    if (!MOBILE()) txt('Flechas: moverse · Enter: elegir · Esc: pausa o volver al Universo · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
+    if (!MOBILE()) txt('Flechas: moverse · OK: elegir · Mantén OK en el juego: pausa · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
   }
   backBtn(toUniverse);
 }
@@ -1166,7 +1167,7 @@ function drawMap() {
   const s = STAGES[G.stage], [cx, cy] = mapPos(G.stage), who = solo() ? [0] : [0, 1];
   who.forEach(k => hero(cx - (solo() ? 27 : 58) + k * 62, cy - 96 - Math.abs(Math.sin(now * 4 + k)) * 14, 54, 66, P[k].ch, k ? -1 : 1, now * 4));
   who.forEach(k => {
-    const bw = PORT ? (solo() ? 360 : 300) : mob ? 340 : 380, x = PORT ? (solo() ? W - bw - 16 : k ? W - bw - 16 : 100) : k ? W - bw - 16 : mob ? 96 : 16;
+    const bw = PORT ? (solo() ? 360 : 300) : mob ? 340 : 310, x = PORT ? (solo() ? W - bw - 16 : k ? W - bw - 16 : 100) : k ? W - bw - 16 : mob ? 96 : 216;
     box(x, 12, bw, 72, 24, 'rgba(10,20,40,.6)');
     hero(x + 14, 18, 40, 60, P[k].ch, 1);
     fitTxt(P[k].name, x + 66, 36, 28, bw - 80, '#fff', 'left');
@@ -1225,6 +1226,7 @@ function drawIntro() {
     fitTxt(how, 760, 506, 28, 500, '#173b6c');
     txt(solo() ? '1 estrella con 100 puntos, 2 con 200 y 3 con 300' : G.turn ? 'Segundo turno de esta etapa' : 'Primer turno de esta etapa', 760, 580, 24, '#8a97a8', 'center', null, 600);
     prompt(K('Presiona OK cuando estés listo', 'Toca cuando estés listo'), 676);
+    if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
   }
   if (G.turn === 0) backBtn(() => go('map'));
 }
@@ -1269,6 +1271,7 @@ function drawIntroDuo() {
     });
     txt(mob ? HOWM[s.k] : s.k === 'plat' ? 'Saltar: ↑ / W, o el botón A' : s.k === 'simon' ? 'Cada uno repite la secuencia con su propio control' : 'Moverse y OK con el control de cada uno', W / 2, 596, 26, '#fff', 'center', null, 600);
     prompt(K('Presionen OK cuando estén listos', 'Toquen cuando estén listos'), 664);
+    if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
     if (!mob) txt(padsText(), W / 2, 704, 18, 'rgba(255,255,255,.85)');
   }
   if (G.turn === 0) backBtn(() => go('map'));
@@ -1280,7 +1283,7 @@ function drawPause() {
   hit(0, 0, W, H, () => { });
   const y0 = PORT ? H / 2 - 230 : 230, bw = PORT ? 560 : 480;
   txt('Pausa', W / 2, y0 - 80, 80, '#fff');
-  ['Continuar', duo() ? 'Reiniciar esta etapa' : 'Reiniciar este turno', 'Volver al mapa', 'Salir al Universo de Juegos'].forEach((s, i) => {
+  ['Continuar', duo() ? 'Reiniciar esta etapa' : 'Reiniciar este turno', 'Volver al mapa', 'Ir al inicio (Universo de Juegos)'].forEach((s, i) => {
     const f = i === ps && !MOBILE();
     button(W / 2 - bw / 2, y0 + i * (PORT ? 116 : 96), bw, PORT ? 92 : 78, s, () => pauseAct(i), { sel: f, fill: f ? '#ffd23f' : 'rgba(255,255,255,.15)', ink: f ? '#173b6c' : '#fff', size: 34 });
   });
@@ -1413,11 +1416,13 @@ function drawFinal() {
 }
 
 /* ---------- bucle ---------- */
+const { HOME, homeReset, homeUpd, homeDraw, holdToPause, holdDraw } = makeHome({ get ctx() { return ctx; }, get now() { return now; }, get W() { return W; }, get H() { return H; }, box, txt, S, MOBILE, toUniverse });
 function update(dt, I, Is) {
+  if (scene !== 'play' && homeUpd(I, scene === 'setup' ? sf === setupRows()[0] : true)) return;
   if (scene === 'title') { if (I.pok) { S.ok(); sf = 0; go('setup'); } else if (I.pdown) { S.move(); G.recFrom = 'title'; go('records'); } else if (I.pback) toUniverse(); }
   else if (scene === 'setup') updSetup(I);
   else if (scene === 'map') {
-    if (solo()) { const d = (I.pright || I.pdown ? 1 : 0) - (I.pleft || I.pup ? 1 : 0); if (d) { G.stage = (G.stage + d + STAGES.length) % STAGES.length; S.move(); } }
+    if (solo()) { const d = (I.pright || I.pdown ? 1 : 0) - (I.pleft ? 1 : 0); if (d) { G.stage = (G.stage + d + STAGES.length) % STAGES.length; S.move(); } }
     if (I.pok) mapPlay();
     if (I.pback) go('setup');
   }
@@ -1425,11 +1430,12 @@ function update(dt, I, Is) {
   else if (scene === 'play') {
     if (paused) {
       if (I.pdown) { ps = (ps + 1) % 4; S.move(); } if (I.pup) { ps = (ps + 3) % 4; S.move(); }
+      HOME.hold = 0;
       if (I.pback) paused = false;
       else if (I.pok) pauseAct(ps);
       return;
     }
-    if (I.pback && !G.mg.done) { paused = true; ps = 0; S.move(); return; }
+    if (!G.mg.done && (I.pback || holdToPause(dt, I))) { paused = true; ps = 0; S.move(); return; }
     if (STAGES[G.stage].k === 'plat') {
       const tm = touchMoves(duo() ? 2 : 1, dt);
       for (let k = 0; k < 2; k++) for (const a in tm[k]) { Is[k][a] = Is[k][a] || tm[k][a]; I[a] = I[a] || tm[k][a]; }
@@ -1463,12 +1469,13 @@ function draw() {
       fitTxt(duo() ? `${P[0].name}: ${G.mg.sc[0]}   ·   ${P[1].name}: ${G.mg.sc[1]}` : `${G.mg.score} puntos`, W / 2, cy + 39, 34, W - 40, '#fff');
     }
     pauseBtn();
-    if (paused) drawPause();
+    if (paused) drawPause(); else holdDraw();
   }
   else if (scene === 'result') drawResult();
   else if (scene === 'stageEnd') drawStageEnd();
   else if (scene === 'final') drawFinal();
-  else if (scene === 'records') drawRecords('isla', 'Expedición Isla Chispa · puntaje total al terminar la expedición', G.recFrom === 'final' ? G.hl : null, G.recFrom === 'final' ? 'OK: seguir' : 'OK o Esc: volver');
+  else if (scene === 'records') drawRecords('isla', 'Expedición Isla Chispa · puntaje total al terminar la expedición', G.recFrom === 'final' ? G.hl : null, G.recFrom === 'final' ? 'OK: seguir' : 'OK: volver');
+  if (scene !== 'play') homeDraw();
   partsTick(lastDt);
   if (muted) txt('Sonido apagado (M)', W - 20, H - 20, 18, 'rgba(255,255,255,.8)', 'right');
 }
@@ -1500,6 +1507,7 @@ function start(d) {
   requestAnimationFrame(frame);
 }
 const hot = window.claude && window.claude.hot;
+window.__T = { get scene() { return scene; }, get paused() { return paused; } };
 if (hot && hot.snapshot) hot.snapshot(() => ({ P: P.map(p => ({ name: p.name, ch: p.ch, lv: p.lv })), mode: G.mode, fs: G.finalShown, stage: G.stage, res: scene === 'title' || scene === 'setup' ? null : G.res }));
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
 })();
