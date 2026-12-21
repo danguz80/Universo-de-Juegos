@@ -5,7 +5,7 @@ Juegos para jugar en familia en la TV o en el celular:
 - **Expedición Isla Chispa**: etapas de plataformas, memoria, acertijos y minijuegos.
 - **Geografía, banderas y fútbol**: trivia con 12 temas.
 
-Se juega en: https://danguz80.github.io/universo-de-juegos/
+Se juega en: https://danguz80.github.io/Universo-de-Juegos/
 
 ## Archivos
 
