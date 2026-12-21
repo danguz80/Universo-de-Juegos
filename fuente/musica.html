@@ -318,7 +318,7 @@ function drawSetup() {
   const fm = sf === 0 && !mob, mb = PORT ? [30, 140, W - 60, 96] : [290, 84, 700, 72];
   box(...mb, 36, fm ? '#fff4c2' : 'rgba(255,255,255,.92)', fm ? '#ffb703' : null, 6);
   txt(MODES[G.mode], W / 2, mb[1] + (PORT ? 36 : 28), 34, '#173b6c');
-  fitTxt(mob && G.mode === 1 ? 'Pantalla dividida: cada uno toca su mitad' : mob && G.mode === 0 ? 'Juegan uno después del otro en el mismo celular' : MODED[G.mode], W / 2, mb[1] + (PORT ? 70 : 56), 18, mb[2] - 140, '#5b6b80');
+  fitTxt(mob && G.mode === 1 ? 'Pantalla dividida: cada uno toca su mitad' : mob && G.mode === 0 ? 'Juegan uno después del otro en la misma pantalla' : MODED[G.mode], W / 2, mb[1] + (PORT ? 70 : 56), 18, mb[2] - 140, '#5b6b80');
   if (fm || mob) { txt('◀', mb[0] + 40, mb[1] + mb[3] / 2, 32, '#ffb703'); txt('▶', mb[0] + mb[2] - 40, mb[1] + mb[3] / 2, 32, '#ffb703'); }
   hit(mb[0], mb[1], mb[2] / 2, mb[3], () => changeMode(-1)); hit(mb[0] + mb[2] / 2, mb[1], mb[2] / 2, mb[3], () => changeMode(1));
   const who = solo() ? [0] : [0, 1], n = who.length;

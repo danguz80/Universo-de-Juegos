@@ -13,8 +13,13 @@
     else if (sessionStorage.getItem('universo-movil') === '1') force = true;
   } catch (e) { }
   const mm = s => { try { return matchMedia(s).matches; } catch (e) { return false; } };
+  /* modo puntero: en TV con flecha en pantalla (o con mouse) se usan los mismos botones que en el celular.
+     Se activa al hacer clic o mover el puntero y se desactiva al usar las flechas del teclado o del control. */
+  const touchDev = mm('(pointer: coarse)') && !mm('(any-pointer: fine)');
+  let ptrPref = null;
+  try { ptrPref = sessionStorage.getItem('universo-puntero'); } catch (e) { }
   const M = window.MOB = {
-    on: force || (mm('(pointer: coarse)') && !mm('(any-pointer: fine)')),
+    on: force || touchDev || ptrPref === '1',
     /* tamaño lógico del juego: [ancho, alto, vertical] */
     dims() {
       const iw = innerWidth || 1280, ih = innerHeight || 720;
@@ -23,6 +28,14 @@
     },
     hits: [], queue: [], ptr: new Map(), onChange: null,
   };
+  M.setPointer = v => {
+    if (force || touchDev || M.on === v) return;
+    M.on = v;
+    try { sessionStorage.setItem('universo-puntero', v ? '1' : '0'); } catch (e) { }
+    if (M.onChange) M.onChange();
+  };
+  const ARROWS = { 37: 1, 38: 1, 39: 1, 40: 1, 19: 1, 20: 1, 21: 1, 22: 1 };
+  addEventListener('keydown', e => { if (ARROWS[e.keyCode] || /^Arrow/.test(e.key || '')) M.setPointer(false); }, true);
   addEventListener('touchstart', () => { if (!M.on) { M.on = true; try { sessionStorage.setItem('universo-movil', '1'); } catch (e) { } if (M.onChange) M.onChange(); } }, { passive: true, once: true });
 
   /* zonas que se pueden tocar: se registran de nuevo cada vez que se dibuja */
@@ -36,7 +49,9 @@
     /* navegadores antiguos (algunas TV) no tienen eventos de puntero: se usa el mouse */
     const PE = !!window.PointerEvent, EV = PE ? ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] : ['mousedown', 'mousemove', 'mouseup', 'mouseleave'];
     const pid = e => e.pointerId != null ? e.pointerId : 1;
+    let moved = 0, lx = null, ly = null;
     cv.addEventListener(EV[0], e => {
+      if (!PE || e.pointerType === 'mouse') M.setPointer(true);
       try { if (PE) cv.setPointerCapture(e.pointerId); } catch (er) { }
       const [x, y] = pos(e), p = { id: pid(e), x, y, x0: x, y0: y, t0: performance.now(), used: false };
       for (let i = M.hits.length - 1; i >= 0; i--) {
@@ -47,7 +62,13 @@
       M.ptr.set(pid(e), p);
       e.preventDefault();
     });
-    cv.addEventListener(EV[1], e => { const p = M.ptr.get(pid(e)); if (p) { const [x, y] = pos(e); p.x = x; p.y = y; } });
+    cv.addEventListener(EV[1], e => {
+      if (!M.on && (!PE || e.pointerType === 'mouse')) {
+        if (lx != null) moved += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly);
+        lx = e.clientX; ly = e.clientY;
+        if (moved > 60) { moved = 0; M.setPointer(true); }
+      }
+      const p = M.ptr.get(pid(e)); if (p) { const [x, y] = pos(e); p.x = x; p.y = y; } });
     const end = e => { const p = M.ptr.get(pid(e)); if (p) { M.ptr.delete(pid(e)); if (M.onUp) M.onUp(p); } };
     cv.addEventListener(EV[2], end); cv.addEventListener(EV[3], end);
     cv.addEventListener('contextmenu', e => e.preventDefault());

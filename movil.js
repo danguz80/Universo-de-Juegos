@@ -29,8 +29,15 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       return false;
     }
   };
+  /* modo puntero: en TV con flecha en pantalla (o con mouse) se usan los mismos botones que en el celular.
+     Se activa al hacer clic o mover el puntero y se desactiva al usar las flechas del teclado o del control. */
+  var touchDev = mm('(pointer: coarse)') && !mm('(any-pointer: fine)');
+  var ptrPref = null;
+  try {
+    ptrPref = sessionStorage.getItem('universo-puntero');
+  } catch (e) {}
   var M = window.MOB = {
-    on: force || mm('(pointer: coarse)') && !mm('(any-pointer: fine)'),
+    on: force || touchDev || ptrPref === '1',
     /* tamaño lógico del juego: [ancho, alto, vertical] */dims: function dims() {
       var iw = innerWidth || 1280,
         ih = innerHeight || 720;
@@ -42,6 +49,27 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     ptr: new Map(),
     onChange: null
   };
+  M.setPointer = function (v) {
+    if (force || touchDev || M.on === v) return;
+    M.on = v;
+    try {
+      sessionStorage.setItem('universo-puntero', v ? '1' : '0');
+    } catch (e) {}
+    if (M.onChange) M.onChange();
+  };
+  var ARROWS = {
+    37: 1,
+    38: 1,
+    39: 1,
+    40: 1,
+    19: 1,
+    20: 1,
+    21: 1,
+    22: 1
+  };
+  addEventListener('keydown', function (e) {
+    if (ARROWS[e.keyCode] || /^Arrow/.test(e.key || '')) M.setPointer(false);
+  }, true);
   addEventListener('touchstart', function () {
     if (!M.on) {
       M.on = true;
@@ -90,7 +118,11 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     var pid = function pid(e) {
       return e.pointerId != null ? e.pointerId : 1;
     };
+    var moved = 0,
+      lx = null,
+      ly = null;
     cv.addEventListener(EV[0], function (e) {
+      if (!PE || e.pointerType === 'mouse') M.setPointer(true);
       try {
         if (PE) cv.setPointerCapture(e.pointerId);
       } catch (er) {}
@@ -130,6 +162,15 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       e.preventDefault();
     });
     cv.addEventListener(EV[1], function (e) {
+      if (!M.on && (!PE || e.pointerType === 'mouse')) {
+        if (lx != null) moved += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly);
+        lx = e.clientX;
+        ly = e.clientY;
+        if (moved > 60) {
+          moved = 0;
+          M.setPointer(true);
+        }
+      }
       var p = M.ptr.get(pid(e));
       if (p) {
         var _pos3 = pos(e),
