@@ -31,3 +31,7 @@ Se juega con el control remoto, un teclado o controles de juego (estándar o Blu
 La trivia musical tiene sus preguntas escritas en `fuente/preguntas-musica.js` (mismo formato, 235 preguntas). Además, `fuente/musica-core.js` genera preguntas nuevas en cada partida: notas en el pentagrama, intervalos, escalas, acordes y las preguntas con sonido.
 
 Los puntajes y las preguntas ya vistas se guardan solo en el navegador donde se juega.
+
+## App para TV Samsung
+
+`app-tv/` es la versión instalable como app en TV Samsung (Tizen): sin puntero en pantalla, se juega con la cruz del remoto. Las instrucciones están en `app-tv/LEEME.md`. Para rearmarla después de cambiar los juegos: `node herramientas/app-tv.js`.
