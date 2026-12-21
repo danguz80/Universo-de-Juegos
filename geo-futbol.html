@@ -844,14 +844,15 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     });
     var seen = new Set();
     var tries = 0;
-    while (chosen.length < NQ && tries++ < 200) {
+    while (chosen.length < NQ) {
       var g = T.gen(lv),
         key = g.q + g.o[0];
-      if (!seen.has(key) && !G.used.has(key)) {
-        seen.add(key);
-        G.used.add(key);
-        chosen.push(g);
-      }
+      tries++;
+      if (seen.has(key) && tries < 300) continue;
+      if (G.used.has(key) && tries < 150) continue;
+      seen.add(key);
+      G.used.add(key);
+      chosen.push(g);
     }
     saveUsed();
     return shuffle(chosen).map(function (x) {

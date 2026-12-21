@@ -215,7 +215,7 @@ function buildRound(T, lv) {
   if (list.length < need) { T.qs.forEach(x => G.used.delete(x.q)); list = [...freshQ(prim), ...freshQ(sec)]; }
   const chosen = list.slice(0, need); chosen.forEach(x => G.used.add(x.q));
   const seen = new Set(); let tries = 0;
-  while (chosen.length < NQ && tries++ < 200) { const g = T.gen(lv), key = g.q + g.o[0]; if (!seen.has(key) && !G.used.has(key)) { seen.add(key); G.used.add(key); chosen.push(g); } }
+  while (chosen.length < NQ) { const g = T.gen(lv), key = g.q + g.o[0]; tries++; if (seen.has(key) && tries < 300) continue; if (G.used.has(key) && tries < 150) continue; seen.add(key); G.used.add(key); chosen.push(g); }
   saveUsed();
   return shuffle(chosen).map(x => ({ ...x, ord: shuffle([0, 1, 2, 3]) }));
 }

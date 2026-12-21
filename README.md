@@ -4,6 +4,7 @@ Juegos para jugar en familia en la TV o en el celular:
 
 - **Expedición Isla Chispa**: etapas de plataformas, memoria, acertijos y minijuegos.
 - **Geografía, banderas y fútbol**: trivia con 12 temas.
+- **Trivia musical**: 12 temas de teoría musical y oído (notas, notación latina y americana, intervalos, escalas, acordes, acordes de acompañamiento, números romanos, ritmo, nota desafinada, adivinar la nota y más), con sonidos de piano.
 
 Se juega en: https://danguz80.github.io/Universo-de-Juegos/
 
@@ -22,5 +23,7 @@ cd herramientas && npm install && node build.js ../fuente ..
 El banco de preguntas de la trivia está en `fuente/preguntas.js`, con más de 100 preguntas por tema. Cada fila es `[dificultad (0 fácil, 1 difícil), pregunta, respuesta correcta, incorrecta, incorrecta, incorrecta]`. Después de editarlo, copia el archivo a la raíz (o vuelve a correr `build.js`).
 
 Una tarea programada agrega preguntas nuevas una vez al mes.
+
+La trivia musical tiene sus preguntas escritas en `fuente/preguntas-musica.js` (mismo formato, 235 preguntas). Además, `fuente/musica-core.js` genera preguntas nuevas en cada partida: notas en el pentagrama, intervalos, escalas, acordes y las preguntas con sonido.
 
 Los puntajes y las preguntas ya vistas se guardan solo en el navegador donde se juega.

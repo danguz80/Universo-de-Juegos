@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Trivia musical</title>
+<meta name="claude:search" content="Trivia musical para la TV, el celular o el computador, para uno o dos jugadores: por turnos, los dos a la vez o solo. Doce temas: notas en el pentagrama, notación latina y americana, intervalos, escalas, tipos de acordes, acordes de acompañamiento, cifrado y números romanos, figuras y ritmo, encontrar la nota desafinada, adivinar la nota, entrenar el oído y cultura musical. Con sonidos de piano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#1a1240;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Trivia musical. Usa las flechas y Enter."></canvas>
+<script src="movil.js"></script>
+<script src="comun.js"></script>
+<script src="records.js"></script>
+<script src="inicio.js"></script>
+<script src="preguntas-musica.js"></script>
+<script src="musica-core.js"></script>
+<script>
+(() => {
+/* ---------- preguntas escritas: vienen de preguntas-musica.js (la primera alternativa es la correcta; d: 0 fácil, 1 difícil) ---------- */
+const Q = {};
+Object.keys(window.PREGUNTAS_MUSICA || {}).forEach(k => { Q[k] = PREGUNTAS_MUSICA[k].map(a => ({ d: a[0], q: a[1], o: a.slice(2) })); });
+
+/* ---------- temas ---------- */
+const TOPICS = [
+  { id: 'notas', n: 'Notas en el pentagrama', col: '#2a72c9', ic: 'clave', d: 'Lee las notas en clave de sol y de fa', gen: genNotas },
+  { id: 'nomen', n: 'Latina y americana', col: '#c0392b', ic: 'letras', d: 'Do, Re, Mi… o C, D, E: las dos formas de nombrar las notas', gen: genNomen },
+  { id: 'interv', n: 'Intervalos', col: '#3e9c4a', ic: 'interv', d: 'La distancia entre dos notas: 2ª, 3ª, 5ª…', gen: genInterv },
+  { id: 'escalas', n: 'Escalas', col: '#e0752e', ic: 'escala', d: 'Escalas mayores, sostenidos, bemoles y grados', gen: genEscalas },
+  { id: 'acordes', n: 'Tipos de acordes', col: '#6c46c9', ic: 'acorde', d: 'Mayores, menores, disminuidos, aumentados y séptimas', gen: genAcordes },
+  { id: 'acomp', n: 'Acordes para acompañar', col: '#b3261e', ic: 'guitarra', d: 'Los acordes I, IV y V para acompañar canciones', gen: genAcomp },
+  { id: 'romanos', n: 'Cifrado y números romanos', col: '#a87b00', ic: 'romano', d: 'Cifrado americano y grados en números romanos', gen: genRomanos },
+  { id: 'ritmo', n: 'Figuras y ritmo', col: '#1f6fb2', ic: 'ritmo', d: 'Redondas, blancas, negras, corcheas y compases', gen: genRitmo },
+  { id: 'desaf', n: '¿Cuál desafina?', col: '#22407f', ic: 'desaf', d: 'Con sonido: encuentra la nota desafinada', gen: genDesaf, audio: true },
+  { id: 'adivina', n: 'Adivina la nota', col: '#8a3fa0', ic: 'teclas', d: 'Con sonido: primero suena Do, ¿qué nota viene?', gen: genAdivina, audio: true },
+  { id: 'oido', n: 'Entrena el oído', col: '#0f7a52', ic: 'oido', d: 'Con sonido: melodías, acordes e intervalos', gen: genOido, audio: true },
+  { id: 'general', n: 'Cultura musical', col: '#d52b1e', ic: 'copa', d: 'Instrumentos, voces, compositores y más' },
+];
+TOPICS.forEach(t => t.qs = Q[t.id] || []);
+const NQ = 6;
+function icon(T, x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const k = T.ic, WH = '#fff', YE = '#ffd23f', DK = '#1d2b4f';
+  const head = (hx, hy, r, c) => { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-.35); ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(0, 0, r, r * .72, 0, 0, 7); ctx.fill(); ctx.restore(); };
+  const line = (x1, y1, x2, y2, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const staff = () => { box(-42, -38, 84, 76, 14, '#fffdf4'); for (let i = 0; i < 5; i++) line(-36, -16 + i * 9, 36, -16 + i * 9, 'rgba(29,43,79,.55)', 2); };
+  if (k === 'nota') { head(-8, 22, 13, WH); line(4, 20, 4, -30, WH, 5); ctx.strokeStyle = WH; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(4, -30); ctx.quadraticCurveTo(24, -18, 18, 4); ctx.stroke(); }
+  else if (k === 'clave') { staff(); gClef(-20, 20, 9); head(16, 11, 6, '#c0392b'); line(21.5, 9.5, 21.5, -14, '#c0392b', 2.5); }
+  else if (k === 'letras') { box(-42, -26, 40, 52, 10, WH); txt('Do', -22, 2, 22, DK); box(2, -26, 40, 52, 10, YE); txt('C', 22, 2, 30, DK); }
+  else if (k === 'interv') { staff(); head(-14, 20, 6, DK); line(-8.5, 18.5, -8.5, -4, DK, 2.5); head(14, -7, 6, '#3e9c4a'); line(19.5, -8.5, 19.5, -31, '#3e9c4a', 2.5); }
+  else if (k === 'escala') { for (let i = 0; i < 6; i++) { const hx = -34 + i * 13, hy = 28 - i * 10, c = i === 5 ? YE : WH; head(hx, hy, 7, c); line(hx + 6, hy - 1, hx + 6, hy - 20, c, 2.5); } }
+  else if (k === 'acorde') { staff(); [20, 11, 2].forEach(yy => head(0, yy, 6, DK)); line(5.5, 19, 5.5, -22, DK, 2.5); }
+  else if (k === 'guitarra') { ctx.rotate(-.7); ell(0, 18, 21, 19, '#e09a4c'); ell(0, -6, 16, 15, '#e09a4c'); ell(0, 6, 6, 6, '#3b2412'); ctx.fillStyle = '#5b3a1e'; ctx.fillRect(-4, -50, 8, 42); ctx.fillRect(-7, -60, 14, 12); for (let i = -1; i <= 1; i++) line(i * 2.2, -50, i * 2.2, 30, 'rgba(255,255,255,.8)', 1); }
+  else if (k === 'romano') { box(-44, -28, 88, 56, 14, '#fffdf4'); txt('I IV V', 0, 2, 24, DK); }
+  else if (k === 'ritmo') { figure(1, -20, 24, 20, false, WH); figure(.5, 14, 24, 20, false, YE); }
+  else if (k === 'desaf') { ctx.lineWidth = 5; ctx.strokeStyle = WH; ctx.beginPath(); for (let i = 0; i <= 50; i++) { const xx = -40 + i * 1.6; ctx.lineTo(xx, Math.sin(i / 50 * Math.PI * 4) * 14); } ctx.stroke(); ell(28, -24, 13, 13, '#ff4d6d'); txt('!', 28, -22, 20, WH); }
+  else if (k === 'teclas') { box(-42, -28, 84, 56, 8, WH); for (let i = 1; i < 6; i++) line(-42 + i * 14, -26, -42 + i * 14, 26, 'rgba(0,0,0,.3)', 2); [1, 2, 4].forEach(i => box(-42 + i * 14 - 4.5, -28, 9, 32, 2, '#1b1d2b')); box(-42 + 2 * 14 + 2, 6, 10, 18, 3, YE); txt('?', 0, -40, 26, YE, 'center', ['rgba(0,0,0,.3)', 4]); }
+  else if (k === 'oido') { ell(0, 0, 36, 36, WH); speaker(-2, 0, 26, 1.2); }
+  else if (k === 'copa') trophy(0, 22, .52, YE);
+  ctx.restore();
+}
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
+const P = [{ name: 'Jugador 1', ch: 0, lv: 1 }, { name: 'Jugador 2', ch: 1, lv: 0 }];
+const fresh = [1, 1];
+const MODES = ['Por turnos', 'Los dos a la vez', 'Un jugador'];
+const MODED = ['Juegan uno después del otro con el mismo control', 'Pantalla dividida: un control (o lado del teclado) para cada uno', 'Una sola persona elige temas y gana estrellas'];
+const LV = ['Fácil · 6 a 8 años', 'Difícil · 9 años o más'];
+const G = { seq: false, hl: [], newRec: [], recFrom: 'title', mode: 0, sel: 0, topic: 0, turn: 0, chooser: 0, rounds: [], best: {}, lastWin: {}, cur: null, last: 0, rec: false, mg: null, endT: 0, used: loadUsed() };
+/* preguntas ya vistas: se recuerdan entre visitas para no repetirlas hasta agotar el tema */
+function loadUsed() { try { return new Set(JSON.parse(localStorage.getItem('musica-usadas') || '[]')); } catch (e) { return new Set(); } }
+function saveUsed() { try { localStorage.setItem('musica-usadas', JSON.stringify([...G.used].slice(-3000))); } catch (e) { } }
+let scene = 'title', st = 0, sf = 0, paused = false, ps = 0;
+/* los temas con sonido se juegan por turnos aunque el modo sea «los dos a la vez» */
+const solo = () => G.mode === 2, duo = () => G.mode === 1 && !G.seq;
+const curP = () => solo() ? 0 : (G.chooser + G.turn) % 2;
+const soloStars = v => v >= 350 ? 3 : v >= 250 ? 2 : v >= 150 ? 1 : 0;
+const tot = i => solo() ? Object.values(G.best).reduce((a, b) => a + b, 0) : G.rounds.reduce((s, r) => s + r.sc[i], 0);
+const stars = i => solo() ? Object.values(G.best).reduce((a, b) => a + soloStars(b), 0) : G.rounds.reduce((s, r) => s + (r.sc[i] >= r.sc[1 - i] ? 1 : 0), 0);
+function go(s) { scene = s; st = 0; homeReset(); if (s === 'topics') G.seq = false; if (s === 'roundEnd') { S.fan(); burst(W / 2, PORT ? H * .3 : 260, 90); } if (s === 'final') { S.fan(); rain(160); } }
+
+function buildRound(T, lv) {
+  const nGen = T.audio ? NQ : T.gen ? 3 : 0, need = NQ - nGen;
+  const prim = T.qs.filter(x => x.d === lv), sec = T.qs.filter(x => x.d !== lv);
+  const freshQ = a => shuffle(a.filter(x => !G.used.has(x.q)));
+  let list = [...freshQ(prim), ...freshQ(sec)];
+  if (list.length < need) { T.qs.forEach(x => G.used.delete(x.q)); list = [...freshQ(prim), ...freshQ(sec)]; }
+  const chosen = list.slice(0, need); chosen.forEach(x => G.used.add(x.q));
+  const seen = new Set(); let tries = 0;
+  while (chosen.length < NQ) { const g = T.gen(lv), key = g.q + g.o[0]; if (T.audio || tries++ > 150 || !seen.has(key)) { seen.add(key); chosen.push(g); } }
+  saveUsed();
+  return shuffle(chosen).map(x => ({ ...x, ord: x.fixed ? x.fixed.map(l => x.o.indexOf(l)) : shuffle(x.o.map((_, j) => j)) }));
+}
+
+/* =========================================================
+   TRIVIA (pantalla completa o media pantalla)
+   ========================================================= */
+function Quiz(pl, side, qs) {
+  const half = side >= 0;
+  const LIM = pl.lv ? 25 : 30, N = qs.length;
+  let i = 0, sel = 0, t = LIM, stt = 'ask', fb = 0, pick_ = -1, ok = 0, tapOk = false, t0 = now, started = false;
+  /* sonido de la pregunta: suena al aparecer y se puede repetir */
+  function startQ() { t0 = now; const qq = qs[i]; if (qq.snd) qq.snd(); }
+  function replay() { const qq = qs[i]; if (qq.snd && stt === 'ask' && now - t0 > .4) { S.move(); startQ(); } }
+  const o = { done: false, score: 0, endText: '' };
+  /* dónde va cada cosa según la pantalla */
+  function lay() {
+    if (!PORT) {
+      if (half) { const X0 = side * 640; return { r: [X0, 0, 640, H], cx: X0 + 320, bar: [X0 + 20, 82, 600, 10], q: [X0 + 20, 100, 600, 196], pic: [X0 + 30, 110, 330, 176], pt: [X0 + 490, 198, 240], qt0: [X0 + 320, 198, 560], qs: [25, 29, 33], ans: k => [X0 + 20, 310 + k * 90, 600, 78], lab: 42, rad: 25, as: [30, 24], tx: 330, tw: 480, fy: 700, fs: 30 }; }
+      return { r: [0, 0, W, H], cx: W / 2, bar: [140, 90, 1000, 14], q: [140, 116, 1000, 220], pic: [154, 128, 470, 196], pt: [884, 226, 460], qt0: [640, 226, 930], qs: [34, 40, 46], ans: k => [140 + (k & 1) * 510, 358 + (k >> 1) * 124, 490, 108], lab: 54, rad: 30, as: [36, 28], tx: 280, tw: 370, fy: 652, fs: 44 };
+    }
+    if (half) {
+      const y0 = side * H / 2, hh = H / 2, top = y0 + 78, qh = Math.min(200, hh * .3), ay = top + 18 + qh + 14, ah = Math.min(110, (y0 + hh - 76 - ay - 12) / 2);
+      return { r: [0, y0, W, hh], cx: W / 2, bar: [24, top, W - 48, 10], q: [24, top + 18, W - 48, qh], pic: [32, top + 26, W / 2 - 20, qh - 16], pt: [W * 3 / 4 + 6, top + 18 + qh / 2, W / 2 - 70], qt0: [W / 2, top + 18 + qh / 2, W - 90], qs: [24, 27, 30], ans: k => [24 + (k & 1) * (W / 2 - 18), ay + (k >> 1) * (ah + 12), W / 2 - 30, ah], lab: 34, rad: 20, as: [26, 21], tx: 0, tw: W / 2 - 100, fy: y0 + hh - 40, fs: 28, grid: true };
+    }
+    const qh = 330, ay = 128 + qh + 26, ah = Math.min(150, (H - 120 - ay - 3 * 18) / 4);
+    return { r: [0, 0, W, H], cx: W / 2, bar: [30, 100, W - 60, 14], q: [30, 128, W - 60, qh], pic: [44, 140, W - 88, 200], pt: [W / 2, 128 + qh - 62, W - 100], picTop: true, qt0: [W / 2, 128 + qh / 2, W - 100], qs: [32, 36, 40], ans: k => [30, ay + k * (ah + 18), W - 60, ah], lab: 54, rad: 30, as: [36, 30], tx: W / 2 + 10, tw: W - 200, fy: H - 62, fs: 40 };
+  }
+  function answer(k) {
+    const qq = qs[i], L = lay(); pick_ = k; const right = k >= 0 && qq.ord[k] === 0;
+    if (right) { ok++; o.score += 50 + Math.round(t / LIM * 30); S.ok(); burst(L.cx, L.q[1] + L.q[3] / 2, 30); } else S.bad();
+    stt = right ? 'good' : 'bad'; fb = right ? 1.3 : 2.6;
+  }
+  o.update = (dt, I0) => {
+    if (o.done) return;
+    const I = { ...I0, pok: I0.pok || tapOk }; tapOk = false;
+    if (!started) { started = true; startQ(); }
+    if (stt === 'ask') {
+      const qq = qs[i], n = qq.o.length;
+      if (!qq.dur || now - t0 > qq.dur) t -= dt;
+      if (half !== PORT) {
+        if (I.pup) { if (sel > 0) { sel--; S.move(); } else if (qq.snd) replay(); else { sel = n - 1; S.move(); } }
+        if (I.pdown) { sel = (sel + 1) % n; S.move(); }
+      } else {
+        if ((I.pleft || I.pright) && (sel ^ 1) < n) { sel ^= 1; S.move(); }
+        if (I.pup) { if (sel >= 2) { sel -= 2; S.move(); } else if (qq.snd) replay(); }
+        if (I.pdown && sel < 2 && n > 2) { sel = Math.min(sel + 2, n - 1); S.move(); }
+      }
+      if (I.pok) answer(sel); else if (t <= 0) answer(-1);
+    } else {
+      fb -= dt;
+      if (fb <= 0 || (I.pok && fb < (stt === 'good' ? .9 : 1.8))) {
+        i++;
+        if (i >= N) { o.done = true; o.endText = `${ok} de ${N} correctas`; ok >= N / 2 ? S.win() : S.ok(); }
+        else { stt = 'ask'; t = LIM; sel = 0; pick_ = -1; startQ(); }
+      }
+    }
+  };
+  o.draw = () => {
+    const T = TOPICS[G.topic], L = lay(), [rx, ry, rw, rh] = L.r;
+    if (!half) grad(T.col, '#0b1830');
+    else { const g = ctx.createLinearGradient(0, ry, 0, ry + rh); g.addColorStop(0, T.col); g.addColorStop(1, '#0b1830'); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); }
+    ctx.fillStyle = 'rgba(255,255,255,.05)'; for (let y = ry + 120; y < ry + rh; y += 56) for (let x = rx + ((y - ry) / 56 % 2) * 60; x < rx + rw; x += 120) ctx.fillRect(x, y, 112, 50);
+    const qq = qs[Math.min(i, N - 1)];
+    const correctTxt = qq.o[0];
+    if (half) halfHud(pl, L.r, [`${o.score} pts`, `${Math.min(i + 1, N)}/${N}`]);
+    else hud(pl, [`Puntos ${o.score}`, PORT ? `${Math.min(i + 1, N)} de ${N}` : `Pregunta ${Math.min(i + 1, N)} de ${N}`]);
+    bar(...L.bar, stt === 'ask' ? t / LIM : 0, t < 8 ? '#ff4d6d' : '#ffd23f');
+    box(...L.q, half ? 26 : 30, '#fff', 'rgba(0,0,0,.15)');
+    const sz = qq.q.length > 95 ? L.qs[0] : qq.q.length > 60 ? L.qs[1] : L.qs[2];
+    if (qq.pic) {
+      qq.pic(...L.pic, stt !== 'ask', now - t0);
+      wrap(qq.q, L.pt[0], L.pt[1], L.pt[2], L.picTop ? L.qs[1] : qq.q.length > 60 ? L.qs[0] : L.qs[1], '#1d2b4f');
+      if (qq.snd && stt === 'ask') hit(...L.pic, replay);
+    }
+    else wrap(qq.q, L.qt0[0], L.qt0[1], L.qt0[2], sz, '#1d2b4f');
+    for (let k = 0; k < qq.o.length; k++) {
+      const [x, y, w, h] = L.ans(k);
+      const right = qq.ord[k] === 0;
+      let fillC = '#ffffff', ink = '#1d2b4f', stroke = 'rgba(0,0,0,.15)';
+      if (stt !== 'ask') { if (right) { fillC = '#2ec27e'; ink = '#fff'; } else if (k === pick_) { fillC = '#ff4d6d'; ink = '#fff'; } else { fillC = 'rgba(255,255,255,.55)'; } }
+      const isSel = stt === 'ask' && k === sel && !MOBILE();
+      if (isSel) { stroke = '#ffd23f'; box(x - 7, y - 7, w + 14, h + 14, 28, 'rgba(255,210,63,.35)'); }
+      box(x, y, w, h, half ? 22 : 26, fillC, stroke, isSel ? 7 : 4);
+      const lx = x + L.lab * (L.grid ? .8 : 1), rad = L.rad;
+      ell(lx, y + h / 2, rad, rad, isSel ? '#ffd23f' : '#e6ecf7');
+      txt('ABCD'[k], lx, y + h / 2 + 2, rad * 1.12, '#1d2b4f');
+      const val = qq.o[qq.ord[k]];
+      const tcx = L.grid ? x + (w + rad * 2 + 10) / 2 + 4 : PORT && !half ? x + (w + L.lab + rad) / 2 : x + L.tx;
+      wrap(val, tcx, y + h / 2 + 2, L.grid ? w - rad * 2 - 34 : L.tw, val.length > 24 ? L.as[1] : L.as[0], ink);
+      if (stt === 'ask') hit(x, y, w, h, () => { if (stt === 'ask' && !o.done) { sel = k; answer(k); } });
+    }
+    if (stt !== 'ask') hit(rx, ry, rw, rh, () => { tapOk = true; });
+    const cx = L.cx, fy = L.fy;
+    if (stt === 'good') txt('¡Correcto!', cx, fy, L.fs, '#ffd23f', 'center', ['#14213d', 8]);
+    else if (stt === 'bad') fitTxt(pick_ < 0 ? `¡Tiempo! Era: ${correctTxt}` : `Casi… era: ${correctTxt}`, cx, fy, half ? 28 : 36, rw - 40, '#fff', 'center', ['#14213d', 8]);
+    else if (!half) hint(qq.snd ? K('↑ arriba: volver a escuchar  ·  Flechas y OK para responder', 'Toca el dibujo para volver a escuchar') : K('Flechas para elegir  ·  OK para responder', 'Toca tu respuesta'), PORT ? H - 62 : 660);
+  };
+  return o;
+}
+function halfHud(pl, r, items) {
+  const [x, y, w] = r, pr = PORT && MOBILE() ? 0 : 0;
+  box(x + 12, y + 12, w - 24, 58, 20, 'rgba(10,20,40,.55)');
+  hero(x + 26, y + 15, 32, 50, pl.ch, 1, 0);
+  fitTxt(pl.name, x + 68, y + 42, 26, PORT ? 240 : w - 380, '#fff', 'left');
+  items.forEach((s, i) => txt(s, x + w - 30 - pr - i * 140, y + 42, 26, '#ffd23f', 'right'));
+}
+function hud(pl, items) {
+  const pr = MOBILE() ? 84 : 0;
+  box(16, 12, W - 32 - pr, 66, 22, 'rgba(10,20,40,.55)');
+  hero(34, 18, 34, 52, pl.ch, 1, 0);
+  fitTxt(pl.name, 84, 46, 32, PORT ? 190 : 400, '#fff', 'left');
+  items.forEach((s, i) => txt(s, W - 44 - pr - i * (PORT ? 180 : 300), 46, PORT ? 28 : 32, '#fff', 'right'));
+}
+function Pair(a, b) {
+  const o = { done: false, score: 0, sc: [0, 0], endText: '' }, s = [a, b];
+  o.update = (dt, I, Is) => { s.forEach((m, k) => m.update(dt, Is[k])); o.sc = [a.score, b.score]; o.score = a.score; if (a.done && b.done && !o.done) { o.done = true; o.endText = '¡Los dos terminaron!'; } };
+  o.draw = () => {
+    s.forEach((m, k) => {
+      const [x, y, w, h] = PORT ? [0, k * H / 2, W, H / 2] : [k * 640, 0, 640, H];
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); m.draw();
+      if (m.done && !o.done) { const cy = y + h / 2; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, cy - 65, w, 130); txt(m.endText, x + w / 2, cy - 22, 34, '#ffd23f', 'center', ['#14213d', 8]); txt(`${m.score} puntos · esperando…`, x + w / 2, cy + 28, 26, '#fff'); }
+      ctx.restore();
+    });
+    ctx.fillStyle = '#14213d'; if (PORT) ctx.fillRect(0, H / 2 - 4, W, 8); else ctx.fillRect(636, 0, 8, H);
+  };
+  return o;
+}
+function startTurn() {
+  const T = TOPICS[G.topic];
+  G.mg = duo() ? Pair(Quiz(P[0], 0, buildRound(T, P[0].lv)), Quiz(P[1], 1, buildRound(T, P[1].lv))) : Quiz(P[curP()], -1, buildRound(T, P[curP()].lv));
+  G.endT = 0; paused = false;
+}
+
+/* =========================================================
+   PANTALLAS
+   ========================================================= */
+function bgWorld() {
+  grad('#3b1f6e', '#0b1830');
+  ctx.globalAlpha = .1; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+  for (let y0 = 60; y0 < H; y0 += PORT ? 260 : 200) for (let i = 0; i < 5; i++) { const yy = y0 + i * 16; ctx.beginPath(); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, yy + Math.sin(x / 180 + y0) * 14); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+/* botón de volver (solo en celular) */
+function backBtn(fn) { if (MOBILE()) roundBtn(48, 46, 32, 'back', fn); }
+function drawTitle() {
+  bgWorld();
+  const cy = PORT ? H * .5 + 10 : 380, rx = PORT ? 280 : 520, ry = PORT ? Math.min(270, H * .5 - 330) : 250;
+  const FIGS = [1, .5, 2, .25, 1, 4, .5, 1], COLS = ['#ffd23f', '#fff', '#7fd1ff', '#ff9ec7'];
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + now * .15; figure(FIGS[i % 8], W / 2 + Math.cos(a) * rx, cy + Math.sin(a) * ry + 20, 22, false, COLS[i % 4]); }
+  icon({ ic: 'nota' }, W / 2, cy + (PORT ? 0 : 10) + Math.sin(now * 2.5) * 10, 2.6);
+  if (PORT) {
+    txt('Trivia', W / 2, 140, 96, '#ffd23f', 'center', ['#0b1830', 16]);
+    fitTxt('musical', W / 2, 232, 96, W - 50, '#fff', 'center', ['#0b1830', 16]);
+    fitTxt('12 temas: notas, escalas, acordes y oído', W / 2, 300, 30, W - 50, '#cfe3ff');
+    prompt('Toca para empezar', H - 250, 44);
+    button(W / 2 - 220, H - 180, 440, 74, 'Ver mejores puntajes', () => { S.move(); G.recFrom = 'title'; go('records'); }, { fill: 'rgba(11,24,48,.9)', stroke: 'rgba(255,255,255,.5)', ink: '#fff', size: 30 });
+  } else {
+    txt('Trivia', W / 2, 110, 92, '#ffd23f', 'center', ['#0b1830', 16]);
+    txt('musical', W / 2, 200, 100, '#fff', 'center', ['#0b1830', 16]);
+    txt('12 temas: notas, escalas, acordes y oído · ¡con sonido!', W / 2, 278, 30, '#cfe3ff');
+    prompt(K('Presiona OK o Enter para empezar', 'Toca para empezar'), 548);
+    box(W / 2 - 190, 580, 380, 50, 25, 'rgba(11,24,48,.9)', 'rgba(255,255,255,.4)', 3);
+    txt(K('↓  Ver mejores puntajes', 'Ver mejores puntajes'), W / 2, 606, 28, '#fff');
+    hit(W / 2 - 190, 580, 380, 50, () => { S.move(); G.recFrom = 'title'; go('records'); }, 8);
+    if (!MOBILE()) txt('↑ Inicio: volver al Universo de Juegos · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
+  }
+  backBtn(toUniverse);
+}
+
+function setupRows() { return solo() ? [0, 1, 2, 3, 7] : [0, 1, 2, 3, 4, 5, 6, 7]; }
+window.typedName = e => {
+  if (scene !== 'setup' || (sf !== 1 && sf !== 4)) return false;
+  const pi = sf === 1 ? 0 : 1;
+  if (e.key === 'Backspace') { P[pi].name = P[pi].name.slice(0, -1); fresh[pi] = 0; e.preventDefault(); return true; }
+  if (e.key.length === 1 && /[\p{L}\p{N} ]/u.test(e.key) && !e.ctrlKey && !e.metaKey) {
+    if (fresh[pi]) { P[pi].name = ''; fresh[pi] = 0; }
+    if (P[pi].name.length < 12) P[pi].name += e.key;
+    e.preventDefault(); return true;
+  }
+  return false;
+};
+function changeMode(d) { G.mode = (G.mode + d + 3) % 3; S.move(); }
+function changeRow(pi, row, d) {
+  if (row === 1) { P[pi].ch = (P[pi].ch + d + CH.length) % CH.length; if (!solo() && P[pi].ch === P[1 - pi].ch) P[pi].ch = (P[pi].ch + d + CH.length) % CH.length; S.move(); }
+  if (row === 2) { P[pi].lv ^= 1; S.move(); }
+}
+function startGame() {
+  P.forEach((p, i) => { if (!p.name.trim()) p.name = 'Jugador ' + (i + 1); });
+  if (!solo() && P[0].ch === P[1].ch) P[1].ch = (P[0].ch + 1) % CH.length;
+  G.rounds = []; G.best = {}; G.lastWin = {}; G.chooser = 0; S.ok(); go('topics');
+}
+function editName(pi) { sf = 1 + pi * 3; askName(`Nombre del jugador ${pi + 1}`, fresh[pi] ? '' : P[pi].name, v => { P[pi].name = v.slice(0, 12); fresh[pi] = 0; }); }
+function updSetup(I) {
+  const rows = setupRows(); let idx = rows.indexOf(sf); if (idx < 0) { sf = 0; idx = 0; }
+  if (I.pdown) { sf = rows[(idx + 1) % rows.length]; S.move(); }
+  if (I.pup) { sf = rows[(idx + rows.length - 1) % rows.length]; S.move(); }
+  if (I.pleft || I.pright) {
+    const d = I.pright ? 1 : -1;
+    if (sf === 0) changeMode(d);
+    else if (sf < 7) changeRow(sf < 4 ? 0 : 1, (sf - 1) % 3, d);
+  }
+  if (I.pok) {
+    if (sf === 7) startGame();
+    else { const r = setupRows(); sf = r[r.indexOf(sf) + 1]; S.move(); }
+  }
+  if (I.pback) go('title');
+}
+/* fila con flechas ◀ ▶ que se pueden tocar */
+function arrowsRow(x, y, w, h, f, onL, onR) {
+  const show = f || MOBILE();
+  if (show) { txt('◀', x + 32, y + h / 2 + 2, 30, '#ffb703'); txt('▶', x + w - 32, y + h / 2 + 2, 30, '#ffb703'); }
+  hit(x, y, w / 2, h, onL); hit(x + w / 2, y, w / 2, h, onR);
+}
+function drawSetup() {
+  bgWorld();
+  const mob = MOBILE();
+  txt('¿Quiénes juegan?', W / 2, PORT ? 104 : 46, 50, '#fff', 'center', ['#0b1830', 10]);
+  const fm = sf === 0 && !mob, mb = PORT ? [30, 140, W - 60, 96] : [290, 84, 700, 72];
+  box(...mb, 36, fm ? '#fff4c2' : 'rgba(255,255,255,.92)', fm ? '#ffb703' : null, 6);
+  txt(MODES[G.mode], W / 2, mb[1] + (PORT ? 36 : 28), 34, '#173b6c');
+  fitTxt(mob && G.mode === 1 ? 'Pantalla dividida: cada uno toca su mitad' : mob && G.mode === 0 ? 'Juegan uno después del otro en el mismo celular' : MODED[G.mode], W / 2, mb[1] + (PORT ? 70 : 56), 18, mb[2] - 140, '#5b6b80');
+  if (fm || mob) { txt('◀', mb[0] + 40, mb[1] + mb[3] / 2, 32, '#ffb703'); txt('▶', mb[0] + mb[2] - 40, mb[1] + mb[3] / 2, 32, '#ffb703'); }
+  hit(mb[0], mb[1], mb[2] / 2, mb[3], () => changeMode(-1)); hit(mb[0] + mb[2] / 2, mb[1], mb[2] / 2, mb[3], () => changeMode(1));
+  const who = solo() ? [0] : [0, 1], n = who.length;
+  const top = PORT ? 262 : 172, avail = H - top - 170, chh = PORT ? Math.min(400, (avail - (n - 1) * 24) / n) : 400;
+  who.forEach(i => {
+    const p = P[i], Cc = CH[p.ch];
+    const x = PORT ? 30 : solo() ? 390 : 110 + i * 560, y = PORT ? top + i * (chh + 24) + (n === 1 ? (avail - chh) / 2 : 0) : 172, w = PORT ? W - 60 : 500;
+    box(x, y, w, chh, 34, '#fff', Cc.c, 8);
+    let rx, rw, ry0, rh, gap;
+    if (PORT) {
+      const hs = Math.min(130, chh * .42);
+      ell(x + 95, y + chh / 2 + hs / 2 + 6, 60, 10, 'rgba(0,0,0,.1)');
+      hero(x + 95 - hs / 2, y + chh / 2 - hs / 2 - Math.abs(Math.sin(now * 3 + i)) * 10, hs, hs, p.ch, 1, now * 5);
+      txt(`Jugador ${i + 1}`, x + 95, y + 30, 20, '#5b6b80', 'center', null, 600);
+      rx = x + 186; rw = w - 206; gap = 10; rh = Math.min(84, (chh - 36 - 2 * gap) / 3); ry0 = y + (chh - (3 * rh + 2 * gap)) / 2;
+    } else {
+      ell(x + w / 2, y + 112, 80, 14, 'rgba(0,0,0,.1)');
+      hero(x + w / 2 - 48, y + 12 - Math.abs(Math.sin(now * 3 + i)) * 10, 96, 96, p.ch, 1, now * 5);
+      rx = x + 24; rw = w - 48; ry0 = y + 128; rh = 76; gap = 12;
+    }
+    const vals = [p.name + ((sf === 1 + i * 3 && !mob && Math.floor(now * 2) % 2) ? '|' : ''), Cc.n, LV[p.lv]];
+    ['Nombre', 'Personaje', 'Nivel'].forEach((lab, r) => {
+      const ry = ry0 + r * (rh + gap), f = sf === 1 + i * 3 + r && !mob;
+      box(rx, ry, rw, rh, 22, f ? '#fff4c2' : '#f2f5fa', f ? '#ffb703' : 'rgba(0,0,0,.08)', f ? 6 : 3);
+      txt(lab, rx + 20, ry + rh * .26, 19, '#5b6b80', 'left', null, 600);
+      fitTxt(vals[r], rx + rw / 2, ry + rh * .62, 31, rw - 130, '#173b6c');
+      if (r === 0) { if (mob) txt('✎', rx + rw - 30, ry + rh * .6, 28, '#ffb703'); hit(rx, ry, rw, rh, () => editName(i)); }
+      else if (r > 0) arrowsRow(rx, ry, rw, rh, f, () => changeRow(i, r, -1), () => changeRow(i, r, 1));
+    });
+    if (duo() && !PORT && !mob) txt(i ? 'Control 2 · o flechas + Enter' : 'Control 1 · o W A S D + Espacio', x + w / 2, y + 386, 19, '#5b6b80', 'center', null, 600);
+  });
+  const f = sf === 7 && !mob, sb = PORT ? [W / 2 - 200, H - 130, 400, 88] : [W / 2 - 170, 590, 340, 72];
+  box(...sb, 44, f || mob ? '#ffd23f' : 'rgba(255,255,255,.85)', f ? '#173b6c' : '#fff', 6);
+  txt('¡A jugar!', W / 2, sb[1] + sb[3] / 2 + 2, PORT ? 40 : 34, '#173b6c');
+  hit(...sb, startGame, 6);
+  if (!mob) txt('↑ ↓ moverse · ◀ ▶ cambiar · escribe el nombre con el teclado · ' + padsText(), W / 2, 698, 19, '#fff');
+  else if (!PORT) txt('Toca el nombre para escribirlo', W / 2, 698, 19, '#fff');
+  backBtn(() => go('title'));
+}
+
+/* ---------- elegir tema ---------- */
+function tileGeo() {
+  if (PORT) { const top = 200, bh = 96, tg = 14, tw = (W - 40 - tg) / 2, th = Math.min(160, (H - top - bh - 40 - 5 * tg) / 6); return { tw, th, pos: i => [20 + (i % 2) * (tw + tg), top + Math.floor(i / 2) * (th + tg)], btn: j => [20 + j * (tw + tg), H - bh - 24, tw, bh - 10] }; }
+  const tw = 280, th = 146, tg = 18, tx = (W - (4 * tw + 3 * tg)) / 2;
+  return { tw, th, pos: i => [tx + (i % 4) * (tw + tg), 120 + Math.floor(i / 4) * (th + tg)], btn: j => [j ? W / 2 + 10 : W / 2 - 350, 622, 340, 64] };
+}
+function pickTopic(i) {
+  S.ok();
+  if (i === 12) go('final');
+  else if (i === 13) { G.recFrom = 'topics'; go('records'); }
+  else { G.topic = i; G.turn = 0; G.hl = []; G.newRec = []; go('intro'); G.seq = G.mode === 1 && !!TOPICS[i].audio; }
+}
+function updTopics(I) {
+  const s = G.sel;
+  if (s < 12) {
+    if (I.pleft && s % 4 > 0) { G.sel--; S.move(); }
+    if (I.pright && s % 4 < 3) { G.sel++; S.move(); }
+    if (I.pup && s >= 4) { G.sel -= 4; S.move(); }
+    if (I.pdown) { G.lastCol = s % 4; G.sel = s + 4 < 12 ? s + 4 : (s % 4 < 2 ? 12 : 13); S.move(); }
+  } else {
+    if (I.pup) { G.sel = 8 + (G.lastCol != null ? G.lastCol : (s === 12 ? 1 : 2)); S.move(); }
+    if (I.pleft && s === 13) { G.sel = 12; G.lastCol = null; S.move(); }
+    if (I.pright && s === 12) { G.sel = 13; G.lastCol = null; S.move(); }
+  }
+  if (I.pok) pickTopic(G.sel);
+  if (I.pback) go('setup');
+}
+window.pointerAt = () => {
+  if (scene === 'play') return !(G.mg && G.mg.done) || paused;
+  return scene === 'topics' || scene === 'setup';
+};
+function drawTopics() {
+  bgWorld();
+  const mob = MOBILE(), L = tileGeo(), TW = L.tw, TH_ = L.th;
+  const who = solo() ? [0] : [0, 1];
+  who.forEach(k => {
+    const bw = PORT ? (solo() ? 360 : 300) : mob ? 340 : 310, x = PORT ? (solo() ? W - bw - 16 : k ? W - bw - 16 : 100) : k ? W - bw - 16 : mob ? 96 : 216;
+    box(x, 12, bw, 72, 24, 'rgba(10,20,40,.6)');
+    hero(x + 14, 18, 40, 60, P[k].ch, 1);
+    fitTxt(P[k].name, x + 66, 36, 28, bw - 80, '#fff', 'left');
+    txt(`${tot(k)} puntos · ${stars(k)} ★`, x + 66, 64, 24, '#ffd23f', 'left');
+  });
+  txt('Elige un tema', W / 2, PORT ? 128 : 40, 40, '#fff', 'center', ['#0b1830', 8]);
+  fitTxt(solo() ? 'Juega los temas que quieras' : duo() ? 'Elijan el tema y jueguen los dos a la vez (los temas con sonido, por turnos)' : `Elige: ${P[G.chooser].name}`, W / 2, PORT ? 172 : 84, 24, W - 40, '#ffd23f');
+  TOPICS.forEach((T, i) => {
+    const [x, y] = L.pos(i), f = G.sel === i && !mob;
+    if (f) box(x - 8, y - 8, TW + 16, TH_ + 16, 28, '#ffd23f');
+    box(x, y, TW, TH_, 22, T.col, 'rgba(255,255,255,.25)', 3);
+    const ic = Math.min(1, TH_ / 146);
+    icon(T, x + 62 * ic, y + TH_ / 2 - 7, (f ? 1.05 + .05 * Math.sin(now * 6) : 1) * ic);
+    ctx.save(); ctx.beginPath(); rr(x, y, TW, TH_, 22); ctx.clip();
+    const words = T.n.split(' '), two = words.length > 1 && T.n.length > 11, tc = x + 112 * ic + (TW - 112 * ic) / 2 - 4, tw = TW - 112 * ic - 12, ty = y + TH_ / 2 - 7;
+    if (two) { const m = Math.ceil(words.length / 2); fitTxt(words.slice(0, m).join(' '), tc, ty - 16, 28, tw, '#fff', 'center', ['rgba(0,0,0,.3)', 5]); fitTxt(words.slice(m).join(' '), tc, ty + 16, 28, tw, '#fff', 'center', ['rgba(0,0,0,.3)', 5]); }
+    else fitTxt(T.n, tc, ty, 30, tw, '#fff', 'center', ['rgba(0,0,0,.3)', 5]);
+    ctx.restore();
+    const sy = y + TH_ - 24;
+    if (solo()) { const b = G.best[i], n = b != null ? soloStars(b) : 0; for (let j = 0; j < 3; j++) starIcon(tc - 32 + j * 32, sy, 12, b != null && j < n); }
+    else if (G.lastWin[i] != null) { const w = G.lastWin[i]; (w === 2 ? [0, 1] : [w]).forEach((k, j) => { const sx = tc + (w === 2 ? (j ? 22 : -22) : 0); ell(sx, sy, 19, 19, '#fff'); hero(sx - 13, sy - 16, 26, 30, P[k].ch, 1); }); }
+    hit(x, y, TW, TH_, () => { G.sel = i; pickTopic(i); });
+  });
+  ['Ver premiación', 'Mejores puntajes'].forEach((lab, j) => {
+    const f = G.sel === 12 + j && !mob, [bx, by, bw, bh] = L.btn(j);
+    box(bx, by, bw, bh, bh / 2, f || (mob && PORT) ? '#ffd23f' : 'rgba(255,255,255,.88)', f ? '#fff' : null, 5);
+    fitTxt(lab, bx + bw / 2, by + bh / 2 + 2, 30, bw - 30, '#173b6c');
+    hit(bx, by, bw, bh, () => { G.sel = 12 + j; pickTopic(12 + j); });
+  });
+  if (!PORT) {
+    const T = G.sel < 12 ? TOPICS[G.sel] : null;
+    if (!mob) txt(T ? T.d + (T.audio ? ' · ¡sube el volumen!' : '') : G.sel === 12 ? 'Mira quién va ganando y recibe la copa' : 'Los 10 mejores puntajes de todos los temas', W / 2, 604, 22, '#cfe3ff', 'center', null, 600);
+    if (!mob) txt('Flechas: elegir · OK: jugar · Esc: cambiar jugadores · Mantén OK en el juego: pausa', W / 2, 704, 18, 'rgba(255,255,255,.8)');
+  }
+  if (mob) roundBtn(48, 48, 32, 'back', () => go('setup'));
+}
+
+function drawIntro() {
+  const T = TOPICS[G.topic], pl = P[curP()], Cc = CH[pl.ch];
+  grad(T.col, '#0b1830');
+  if (PORT) {
+    const y0 = 100, h = H - 330;
+    box(30, y0, W - 60, h, 40, '#fff', Cc.c, 10);
+    icon(T, 100, y0 + 60, .8);
+    fitTxt(T.n, W / 2 + 40, y0 + 60, 42, W - 260, T.col);
+    const hs = Math.min(260, h * .3);
+    ell(W / 2, y0 + 130 + hs, 100, 16, 'rgba(0,0,0,.12)');
+    hero(W / 2 - hs * .42, y0 + 130 - Math.abs(Math.sin(now * 3)) * 20, hs * .84, hs, pl.ch, 1, now * 5);
+    let y = y0 + 170 + hs;
+    txt(solo() ? '¡A jugar,' : 'Turno de', W / 2, y, 34, '#5b6b80', 'center', null, 600);
+    fitTxt(solo() ? pl.name + '!' : pl.name, W / 2, y + 60, 70, W - 120, Cc.c, 'center', ['#173b6c', 4]);
+    txt(LV[pl.lv], W / 2, y + 118, 28, '#5b6b80', 'center', null, 600);
+    wrap(T.d, W / 2, y + 180, W - 140, 28, '#24324a');
+    box(80, y + 230, W - 160, 70, 22, '#f2f5fa');
+    txt(`${NQ} preguntas · toca tu respuesta`, W / 2, y + 266, 28, '#173b6c');
+    wrap(T.audio ? (G.seq ? 'Tema con sonido: juegan por turnos · ' : '') + 'Toca el dibujo para volver a escuchar' : solo() ? '1 estrella con 150 puntos, 2 con 250 y 3 con 350' : G.turn ? 'Segundo turno de este tema' : 'Primer turno de este tema', W / 2, y0 + h - 44, W - 140, 24, '#8a97a8');
+    prompt('Toca cuando estés listo', H - 140, 40);
+  } else {
+    box(150, 70, 980, 560, 40, '#fff', Cc.c, 10);
+    icon(T, 230, 126, .8);
+    txt(T.n, W / 2, 124, 42, T.col);
+    ell(360, 500, 110, 18, 'rgba(0,0,0,.12)');
+    hero(260, 260 - Math.abs(Math.sin(now * 3)) * 20, 200, 240, pl.ch, 1, now * 5);
+    txt(solo() ? '¡A jugar,' : 'Turno de', 760, 210, 36, '#5b6b80', 'center', null, 600);
+    fitTxt(solo() ? pl.name + '!' : pl.name, 760, 268, 70, 520, Cc.c, 'center', ['#173b6c', 4]);
+    txt(LV[pl.lv], 760, 326, 28, '#5b6b80', 'center', null, 600);
+    wrap(T.d, 760, 392, 540, 28, '#24324a');
+    box(500, 450, 520, 70, 22, '#f2f5fa');
+    txt(`${NQ} preguntas · ${K('Flechas y OK', 'toca tu respuesta')}`, 760, 486, 28, '#173b6c');
+    fitTxt(T.audio ? (G.seq ? 'Con sonido: juegan por turnos · ' : 'Con sonido · ') + K('↑ vuelve a escuchar', 'toca el dibujo para volver a escuchar') : solo() ? '1 estrella con 150 puntos, 2 con 250 y 3 con 350' : G.turn ? 'Segundo turno de este tema' : 'Primer turno de este tema', 760, 570, 24, 560, '#8a97a8');
+    prompt(K('Presiona OK cuando estés listo', 'Toca cuando estés listo'), 676);
+    if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
+  }
+  if (G.turn === 0) backBtn(() => go('topics'));
+}
+function drawIntroDuo() {
+  const T = TOPICS[G.topic];
+  grad(T.col, '#0b1830');
+  if (PORT) {
+    fitTxt(T.n, W / 2, 110, 50, W - 160, '#fff', 'center', ['rgba(0,0,0,.35)', 8]);
+    wrap(`${T.d} · ${NQ} preguntas cada uno`, W / 2, 172, W - 80, 26, '#fff');
+    const top = 230, ch = Math.min(300, (H - top - 260) / 2);
+    [0, 1].forEach(k => {
+      const y = top + k * (ch + 24), p = P[k], Cc = CH[p.ch];
+      box(30, y, W - 60, ch, 34, '#fff', Cc.c, 8);
+      const hs = Math.min(170, ch - 60);
+      hero(60, y + (ch - hs) / 2 - Math.abs(Math.sin(now * 3 + k)) * 12, hs * .88, hs, p.ch, 1, now * 5);
+      const cx = 60 + hs + (W - 90 - hs) / 2;
+      fitTxt(p.name, cx, y + ch / 2 - 40, 46, W - 140 - hs, Cc.c, 'center', ['#173b6c', 3]);
+      txt(LV[p.lv], cx, y + ch / 2 + 6, 24, '#5b6b80', 'center', null, 600);
+      box(cx - 150, y + ch / 2 + 30, 300, 50, 18, '#f2f5fa');
+      txt(k ? 'Juega en la mitad de abajo' : 'Juega en la mitad de arriba', cx, y + ch / 2 + 56, 22, '#173b6c');
+    });
+    wrap('Cada uno toca sus respuestas en su mitad de la pantalla', W / 2, H - 200, W - 100, 26, '#fff');
+    prompt('Toquen cuando estén listos', H - 120, 40);
+  } else {
+    txt(T.n, W / 2, 56, 50, '#fff', 'center', ['rgba(0,0,0,.35)', 8]);
+    txt(`${T.d} · ${NQ} preguntas cada uno`, W / 2, 106, 26, '#fff', 'center', null, 600);
+    [0, 1].forEach(k => {
+      const x = k ? 670 : 110, p = P[k], Cc = CH[p.ch];
+      box(x, 140, 500, 420, 34, '#fff', Cc.c, 8);
+      hero(x + 175, 160 - Math.abs(Math.sin(now * 3 + k)) * 16, 150, 170, p.ch, k ? -1 : 1, now * 5);
+      fitTxt(p.name, x + 250, 360, 44, 440, Cc.c, 'center', ['#173b6c', 3]);
+      txt(LV[p.lv], x + 250, 404, 24, '#5b6b80', 'center', null, 600);
+      box(x + 30, 432, 440, 108, 22, '#f2f5fa');
+      if (MOBILE()) { txt(k ? 'Mitad derecha' : 'Mitad izquierda', x + 250, 486, 30, '#173b6c'); }
+      else {
+        txt(k ? 'Control 2' : 'Control 1', x + 250, 462, 28, '#173b6c');
+        txt(k ? 'o flechas ↑ ↓ + Enter' : 'o W / S + Espacio', x + 250, 504, 26, '#173b6c', 'center', null, 600);
+      }
+    });
+    txt(K('Cada uno responde sus propias preguntas en su mitad de la pantalla', 'Cada uno toca sus respuestas en su mitad de la pantalla'), W / 2, 596, 24, '#fff', 'center', null, 600);
+    prompt(K('Presionen OK cuando estén listos', 'Toquen cuando estén listos'), 660);
+    if (!MOBILE()) txt('Para pausar o salir: mantén OK apretado 2 segundos', W / 2, 706, 19, 'rgba(255,255,255,.85)', 'center', ['rgba(0,0,0,.4)', 5]);
+    if (!MOBILE()) txt(padsText(), W / 2, 704, 18, 'rgba(255,255,255,.85)');
+  }
+  if (G.turn === 0) backBtn(() => go('topics'));
+}
+const PAUSE = ['Continuar', 'Reiniciar este turno', 'Volver a los temas', 'Ir al inicio (Universo de Juegos)'];
+function pauseAct(i) { if (i === 0) paused = false; else if (i === 1) startTurn(); else if (i === 2) { paused = false; go('topics'); } else toUniverse(); }
+function drawPause() {
+  ctx.fillStyle = 'rgba(10,15,30,.93)'; ctx.fillRect(0, 0, W, H);
+  hit(0, 0, W, H, () => { });
+  const y0 = PORT ? H / 2 - 230 : 240, bw = PORT ? 560 : 460;
+  txt('Pausa', W / 2, y0 - 80, 80, '#fff');
+  PAUSE.forEach((s, i) => { const f = i === ps && !MOBILE(); button(W / 2 - bw / 2, y0 + i * (PORT ? 116 : 96), bw, PORT ? 92 : 78, s, () => pauseAct(i), { sel: f, fill: f ? '#ffd23f' : 'rgba(255,255,255,.15)', ink: f ? '#173b6c' : '#fff', size: 34 }); });
+}
+function pauseBtn() {
+  if (!MOBILE() || paused || (G.mg && G.mg.done)) return;
+  const [x, y] = duo() ? (PORT ? [W / 2, H / 2] : [640, H - 40]) : [W - 50, 45];
+  roundBtn(x, y, duo() ? 22 : 32, 'pause', () => { paused = true; ps = 0; S.move(); });
+}
+function drawResult() {
+  const T = TOPICS[G.topic], k = curP(), pl = P[k], sc = G.cur[k];
+  grad(T.col, '#0b1830');
+  const c = PORT ? H * .38 : 330;
+  hero(W / 2 - 90, c - 170 - Math.abs(Math.sin(now * 5)) * 40, 180, 220, pl.ch, 1, now * 6);
+  txt(G.mg ? G.mg.endText : '', W / 2, c + 110, 40, '#fff', 'center', ['rgba(0,0,0,.4)', 8]);
+  if (PORT) { fitTxt(pl.name, W / 2, c + 190, 64, W - 60, '#fff', 'center', ['#0b1830', 12]); txt(`${sc} puntos`, W / 2, c + 270, 72, '#ffd23f', 'center', ['#0b1830', 12]); }
+  else fitTxt(`${pl.name}: ${sc} puntos`, W / 2, 520, 72, 1180, '#ffd23f', 'center', ['#0b1830', 12]);
+  const tap = MOBILE() ? 'Toca' : 'OK';
+  prompt(G.turn === 0 ? `${tap}: ahora juega ${P[1 - k].name}` : `${tap}: ver quién gana el tema`, PORT ? H - 120 : 640);
+}
+function recBadge() {
+  const L = window.RECORDS ? RECORDS.list('musica') : [];
+  G.newRec.map(([k, t]) => [k, L.findIndex(e => e.t === t)]).filter(([, r]) => r >= 0).forEach(([k, r], j) => {
+    const y = PORT ? 130 + j * 62 : 16 + j * 62, x = PORT ? W / 2 - 167 : W - 350;
+    box(x, y, 334, 54, 27, '#ffd23f', '#fff', 4);
+    hero(x + 10, y + 6, 34, 42, P[k].ch, 1);
+    fitTxt(`¡Puesto ${r + 1} en Mejores puntajes!`, x + 182, y + 28, 24, 270, '#24324a');
+  });
+}
+function drawRoundEnd() {
+  const T = TOPICS[G.topic], tap = K('OK', 'Toca');
+  grad(T.col, '#0b1830');
+  fitTxt(T.n, W / 2, PORT ? 80 : 84, 54, W - 60, '#fff', 'center', ['rgba(0,0,0,.4)', 10]);
+  recBadge();
+  const dy = PORT ? H / 2 - 360 + (G.newRec.length ? 60 : 0) : 0;
+  if (solo()) {
+    const best = G.best[G.topic], n = soloStars(G.last);
+    hero(W / 2 - 80, dy + 150 - Math.abs(Math.sin(now * 5)) * 24, 160, 190, P[0].ch, 1, now * 6);
+    txt(G.mg ? G.mg.endText : '', W / 2, dy + 400, 34, '#fff', 'center', ['rgba(0,0,0,.4)', 8]);
+    txt(`${G.last} puntos`, W / 2, dy + 462, 64, '#ffd23f', 'center', ['#0b1830', 10]);
+    for (let j = 0; j < 3; j++) starIcon(W / 2 - 90 + j * 90, dy + 548, 36, j < n);
+    fitTxt(G.rec ? '¡Nuevo récord!' : best > G.last ? `Tu récord sigue siendo ${best} puntos` : ['¡Sigue intentando!', '¡Bien hecho!', '¡Muy bien!', '¡Increíble, 3 estrellas!'][n], W / 2, dy + 614, 32, W - 60, G.rec ? '#ffd23f' : '#fff');
+    prompt(`${tap}: volver a los temas`, PORT ? H - 110 : 680);
+    return;
+  }
+  const r = G.cur, mx = Math.max(r[0], r[1], 1), cw = PORT ? 310 : 320;
+  [0, 1].forEach(k => {
+    const x = PORT ? (k ? W / 2 + 15 : W / 2 - 15 - cw) : k ? 760 : 200, w0 = r[k] >= r[1 - k], y = dy + 160;
+    box(x, y, cw, 400, 30, 'rgba(255,255,255,.95)', w0 ? '#ffd23f' : null, 8);
+    hero(x + cw / 2 - 60, y + 30 - (w0 ? Math.abs(Math.sin(now * 5)) * 26 : 0), 120, 150, P[k].ch, 1, now * 5);
+    fitTxt(P[k].name, x + cw / 2, y + 220, 36, cw - 30, CH[P[k].ch].c);
+    txt(`${r[k]} puntos`, x + cw / 2, y + 270, 40, '#173b6c');
+    bar(x + 40, y + 310, cw - 80, 22, r[k] / mx, CH[P[k].ch].c);
+    if (w0) starIcon(x + cw / 2, y + 370, 24, true);
+  });
+  fitTxt(r[0] === r[1] ? '¡Empate! Estrella para los dos' : `¡Estrella para ${P[r[0] > r[1] ? 0 : 1].name}!`, W / 2, dy + 612, 40, W - 60, '#ffd23f', 'center', ['#0b1830', 8]);
+  prompt(`${tap}: volver a los temas`, PORT ? H - 110 : 680);
+}
+/* ---------- mejores puntajes ---------- */
+function drawRecords(g, sub, hl, back) {
+  grad('#1d1550', '#3a1c71');
+  txt('Mejores puntajes', W / 2, PORT ? 110 : 58, PORT ? 56 : 60, '#ffd23f', 'center', ['#0b0826', 12]);
+  if (PORT) wrap(sub, W / 2, 172, W - 80, 24, '#e5dcff'); else txt(sub, W / 2, 110, 26, '#e5dcff', 'center', null, 600);
+  const L = window.RECORDS ? RECORDS.list(g) : [];
+  if (!L.length) {
+    trophy(W / 2, PORT ? H / 2 - 40 : 360, 1.3, 'rgba(255,255,255,.35)');
+    wrap(window.RECORDS && RECORDS.status === 'cargando' ? 'Cargando puntajes…' : 'Todavía no hay puntajes. ¡Juega para estrenar la lista!', W / 2, PORT ? H / 2 + 90 : 470, W - 100, 32, '#fff');
+  }
+  const MED = ['#ffc928', '#d5dbe6', '#d98c4a'];
+  const rh = PORT ? Math.min(80, (H - 230 - 200) / 10) : 50, y0 = PORT ? 226 : 138, x0 = PORT ? 20 : 170, rw = PORT ? W - 40 : 940;
+  L.forEach((e, i) => {
+    const y = y0 + i * rh, on = hl && hl.includes(e.t), bh = rh - 6;
+    box(x0, y, rw, bh, 18, on ? '#ffd23f' : i % 2 ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.15)');
+    ell(x0 + 36, y + bh / 2, 18, 18, on ? '#fff' : i < 3 ? MED[i] : 'rgba(255,255,255,.25)');
+    txt(String(i + 1), x0 + 36, y + bh / 2 + 2, 24, i < 3 || on ? '#24324a' : '#fff');
+    hero(x0 + 68, y + bh / 2 - 18, 30, 36, e.ch % CH.length, 1);
+    const ink = on ? '#24324a' : '#fff';
+    if (PORT) {
+      fitTxt(e.name, x0 + 114, y + bh * .34, 28, rw - 280, ink, 'left');
+      fitTxt(e.det, x0 + 114, y + bh * .74, 20, rw - 280, on ? '#24324a' : '#cfc6ff', 'left');
+    } else {
+      txt(e.name, x0 + 114, y + 24, 28, ink, 'left');
+      txt(e.det, x0 + 620, y + 24, 22, on ? '#24324a' : '#cfc6ff', 'right', null, 600);
+    }
+    txt(`${e.score} pts`, x0 + rw - 20, y + bh / 2 + 2, 28, on ? '#24324a' : '#ffd23f', 'right');
+  });
+  const s = window.RECORDS ? RECORDS.status : 'local';
+  wrap(s === 'db' ? 'Se guardan en tu cuenta de Claude: se ven desde cualquier pantalla' : s === 'cargando' ? 'Buscando los puntajes guardados…' : 'Se guardan en este navegador', W / 2, PORT ? H - 150 : 650, W - 80, 20, 'rgba(255,255,255,.75)');
+  prompt(MOBILE() ? 'Toca para volver' : back, PORT ? H - 80 : 692);
+  if (MOBILE()) roundBtn(48, 46, 32, 'back', () => { tap[1].ok = true; });
+}
+function drawFinal() {
+  grad('#3a1c71', '#d76d77');
+  if (Math.random() < .3) rain(2);
+  const tap = K('OK', 'Toca');
+  txt('Premiación', W / 2, PORT ? 100 : 74, 62, '#fff', 'center', ['#2a1050', 12]);
+  if (solo()) {
+    const n = stars(0), played = Object.keys(G.best).length, medal = n >= 27 ? ['Oro', '#ffc928'] : n >= 15 ? ['Plata', '#d5dbe6'] : ['Bronce', '#d98c4a'];
+    const msg = played ? `¡${P[0].name}, vas en copa de ${medal[0]}!` : '¡Todavía no juegas ningún tema!';
+    if (PORT) {
+      wrap(msg, W / 2, 190, W - 80, 42, '#ffd23f');
+      const c = H / 2 + 20;
+      hero(60, c - 210 - Math.abs(Math.sin(now * 4)) * 30, 200, 240, P[0].ch, 1, now * 5);
+      trophy(W - 190, c - 40, 1.5, medal[1]);
+      txt(`${tot(0)} puntos`, W / 2, c + 120, 50, '#fff', 'center', ['#2a1050', 8]);
+      txt(`${n} de 36 estrellas · ${played} de 12 temas`, W / 2, c + 180, 30, '#ffd23f', 'center', ['#2a1050', 7]);
+      wrap('Oro: 27 estrellas · Plata: 15 · Bronce: el resto', W / 2, c + 240, W - 100, 22, '#fff');
+      prompt(`${tap}: volver a los temas`, H - 100);
+    } else {
+      trophy(W / 2 + 230, 420, 1.7, medal[1]);
+      hero(W / 2 - 330, 240 - Math.abs(Math.sin(now * 4)) * 30, 200, 240, P[0].ch, 1, now * 5);
+      fitTxt(msg, W / 2, 150, 42, 1180, '#ffd23f', 'center', ['#2a1050', 8]);
+      txt(`${tot(0)} puntos`, W / 2 - 230, 530, 44, '#fff', 'center', ['#2a1050', 8]);
+      txt(`${n} de 36 estrellas · ${played} de 12 temas`, W / 2 - 230, 584, 30, '#ffd23f', 'center', ['#2a1050', 7]);
+      txt('Oro: 27 estrellas · Plata: 15 · Bronce: el resto', W / 2 + 230, 600, 22, '#fff', 'center', null, 600);
+      prompt(`${tap}: volver a los temas`, 680);
+    }
+    return;
+  }
+  const t0 = tot(0), t1 = tot(1), tie = t0 === t1, w = t0 >= t1 ? 0 : 1;
+  const msg = !G.rounds.length ? '¡Todavía no juegan ningún tema!' : tie ? '¡Empate! Son un gran equipo' : `¡${P[w].name} va ganando la copa!`;
+  const dy = PORT ? H / 2 - 340 : 0;
+  if (PORT) { wrap(msg, W / 2, 190, W - 80, 42, '#ffd23f'); txt(`${G.rounds.length} temas jugados`, W / 2, 250, 28, '#fff'); }
+  else { fitTxt(msg, W / 2, 150, 42, 1180, '#ffd23f', 'center', ['#2a1050', 8]); txt(`${G.rounds.length} temas jugados`, W / 2, 200, 28, '#fff'); }
+  trophy(W / 2, dy + 390, PORT ? 1.1 : 1.5);
+  [0, 1].forEach(k => {
+    const x = PORT ? (k ? W / 2 + 175 : W / 2 - 175) : k ? 900 : 380, top = tie || k === w, bw = PORT ? 300 : 260;
+    box(x - bw / 2, dy + (top ? 470 : 510), bw, top ? 170 : 130, 20, top ? '#ffd23f' : '#c0c8d8');
+    hero(x - 70, dy + (top ? 300 : 340) - Math.abs(Math.sin(now * 4 + k)) * 30, 140, 170, P[k].ch, k ? -1 : 1, now * 5);
+    fitTxt(P[k].name, x, dy + (top ? 506 : 546), 32, bw - 20, '#24324a');
+    txt(`${k ? t1 : t0} pts · ${stars(k)} ★`, x, dy + (top ? 552 : 590), 28, '#24324a');
+  });
+  prompt(`${tap}: volver a los temas`, PORT ? H - 100 : 690);
+}
+
+/* ---------- bucle ---------- */
+function recTurn(k, score) {
+  if (!window.RECORDS) return;
+  const t = Date.now() + k, r = RECORDS.add('musica', { name: P[k].name, score, ch: P[k].ch, det: TOPICS[G.topic].n + ' · ' + LV[P[k].lv].split(' · ')[0], t });
+  if (r >= 0) { G.hl.push(t); G.newRec.push([k, t]); }
+}
+function finishTurn() {
+  const T = G.topic, sc = G.mg;
+  if (duo()) { recTurn(0, sc.sc[0]); recTurn(1, sc.sc[1]); } else recTurn(curP(), sc.score);
+  if (duo()) { G.cur = sc.sc.slice(0, 2); endRound(); return; }
+  if (solo()) {
+    G.last = sc.score; const old = G.best[T];
+    G.rec = old != null && G.last > old; G.best[T] = old == null ? G.last : Math.max(old, G.last);
+    go('roundEnd'); return;
+  }
+  if (G.turn === 0) G.cur = [0, 0];
+  G.cur[curP()] = sc.score; go('result');
+}
+function endRound() {
+  const r = G.cur; G.rounds.push({ t: G.topic, sc: r.slice() });
+  G.lastWin[G.topic] = r[0] === r[1] ? 2 : r[0] > r[1] ? 0 : 1;
+  go('roundEnd');
+}
+const { HOME, homeReset, homeUpd, homeDraw, holdToPause, holdDraw } = makeHome({ get ctx() { return ctx; }, get now() { return now; }, get W() { return W; }, get H() { return H; }, box, txt, S, MOBILE, toUniverse });
+function update(dt, I, Is) {
+  if (scene !== 'play' && homeUpd(I, scene === 'setup' ? sf === setupRows()[0] : scene === 'topics' ? G.sel < 4 : true)) return;
+  if (scene === 'title') { if (I.pok) { S.ok(); sf = 0; go('setup'); } else if (I.pdown) { S.move(); G.recFrom = 'title'; go('records'); } else if (I.pback) toUniverse(); }
+  else if (scene === 'records') { if ((I.pok || I.pback) && st > .4) { S.ok(); go(G.recFrom === 'topics' ? 'topics' : 'title'); } }
+  else if (scene === 'setup') updSetup(I);
+  else if (scene === 'topics') updTopics(I);
+  else if (scene === 'intro') { if (I.pok) { S.ok(); startTurn(); go('play'); } if (I.pback && G.turn === 0) go('topics'); }
+  else if (scene === 'play') {
+    if (paused) {
+      if (I.pdown) { ps = (ps + 1) % PAUSE.length; S.move(); } if (I.pup) { ps = (ps + PAUSE.length - 1) % PAUSE.length; S.move(); }
+      HOME.hold = 0;
+      if (I.pback) paused = false;
+      else if (I.pok) pauseAct(ps);
+      return;
+    }
+    if (!G.mg.done && (I.pback || holdToPause(dt, I))) { paused = true; ps = 0; S.move(); return; }
+    G.mg.update(dt, I, Is);
+    if (G.mg.done) { G.endT += dt; if (G.endT > 2.4 || (G.endT > .8 && I.pok)) finishTurn(); }
+  }
+  else if (scene === 'result') { if (I.pok && st > .5) { S.ok(); if (G.turn === 0) { G.turn = 1; go('intro'); } else endRound(); } }
+  else if (scene === 'roundEnd') { if (I.pok && st > .8) { S.ok(); if (G.mode === 0) G.chooser ^= 1; go('topics'); } }
+  else if (scene === 'final') { if (I.pok && st > 1.2) { S.ok(); parts.length = 0; go('topics'); } if (I.pback) go('setup'); }
+}
+function draw() {
+  if (scene === 'title') drawTitle();
+  else if (scene === 'setup') drawSetup();
+  else if (scene === 'topics') drawTopics();
+  else if (scene === 'intro') duo() ? drawIntroDuo() : drawIntro();
+  else if (scene === 'play') {
+    G.mg.draw();
+    if (G.mg.done) {
+      const cy = H / 2;
+      ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, cy - 65, W, 130);
+      txt(G.mg.endText, W / 2, cy - 15, 52, '#ffd23f', 'center', ['#14213d', 10]);
+      fitTxt(duo() ? `${P[0].name}: ${G.mg.sc[0]}   ·   ${P[1].name}: ${G.mg.sc[1]}` : `${G.mg.score} puntos`, W / 2, cy + 39, 34, W - 40, '#fff');
+    }
+    pauseBtn();
+    if (paused) drawPause(); else holdDraw();
+  }
+  else if (scene === 'result') drawResult();
+  else if (scene === 'roundEnd') drawRoundEnd();
+  else if (scene === 'final') drawFinal();
+  else if (scene === 'records') drawRecords('musica', 'Trivia musical · puntaje de una ronda de 6 preguntas', G.recFrom === 'topics' ? G.hl : null, 'OK: volver');
+  if (scene !== 'play') homeDraw();
+  partsTick(lastDt);
+  if (muted) txt('Sonido apagado (M)', W - 20, H - 20, 18, 'rgba(255,255,255,.8)', 'right');
+}
+let last = performance.now(), lastDt = 0;
+function frame(ts) {
+  const dt = Math.min(.05, Math.max(0, (ts - last) / 1000)); last = ts; lastDt = dt; now += dt; st += dt;
+  if (window.MOB) MOB.flush();
+  const [I, Is] = readInput();
+  try { update(dt, I, Is); ctx.setTransform(R, 0, 0, R, 0, 0); if (window.MOB) MOB.reset(); draw(); } catch (e) { console.error(e); }
+  requestAnimationFrame(frame);
+}
+window.__T = { G, go, startTurn, P, TOPICS, buildRound, get scene() { return scene; }, get paused() { return paused; } };
+if (window.RECORDS) RECORDS.load('musica');
+cv.focus();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
