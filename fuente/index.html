@@ -114,7 +114,7 @@ function draw() {
   });
   if (!MOBILE()) {
     prompt('← → elegir juego  ·  OK o Enter para entrar', 652);
-    txt('F: pantalla completa · M: sonido · ' + padsText(), W / 2, 700, 18, 'rgba(255,255,255,.75)');
+    txt('↓ Probar el control  ·  F: pantalla completa · M: sonido · ' + padsText(), W / 2, 700, 18, 'rgba(255,255,255,.75)');
   } else txt('Para jugar en la TV, usa el teclado o un control', W / 2, H - 34, 22, 'rgba(255,255,255,.7)', 'center', null, 600);
   partsTick(lastDt);
   if (leaving) { ctx.fillStyle = `rgba(13,8,38,${Math.min(1, leaving * 2.5)})`; ctx.fillRect(0, 0, W, H); }
@@ -125,6 +125,7 @@ function update(dt, I) {
   if (I.pleft && sel > 0) { sel--; S.move(); }
   if (I.pright && sel < 2) { sel++; S.move(); }
   if (I.pok) enter(sel);
+  if (I.pdown) { S.ok(); leaving = .01; target = 'control.html'; }
 }
 let last = performance.now(), lastDt = 0;
 function frame(ts) {

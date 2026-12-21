@@ -22,7 +22,11 @@ cd herramientas && npm install && node build.js ../fuente ..
 
 El banco de preguntas de la trivia está en `fuente/preguntas.js`, con más de 100 preguntas por tema. Cada fila es `[dificultad (0 fácil, 1 difícil), pregunta, respuesta correcta, incorrecta, incorrecta, incorrecta]`. Después de editarlo, copia el archivo a la raíz (o vuelve a correr `build.js`).
 
-Una tarea programada agrega preguntas nuevas una vez al mes.
+Una tarea programada agrega preguntas nuevas a las dos trivias una vez al mes.
+
+## Controles
+
+Se juega con el control remoto, un teclado o controles de juego (estándar o Bluetooth genéricos). `control.html` (↓ en la pantalla principal) muestra qué teclas y botones recibe el navegador, útil si un control no responde.
 
 La trivia musical tiene sus preguntas escritas en `fuente/preguntas-musica.js` (mismo formato, 235 preguntas). Además, `fuente/musica-core.js` genera preguntas nuevas en cada partida: notas en el pentagrama, intervalos, escalas, acordes y las preguntas con sonido.
 

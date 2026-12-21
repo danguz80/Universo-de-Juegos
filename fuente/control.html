@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probar el control</title>
+<style>
+html,body{margin:0;height:100%;background:#120b2e;color:#fff;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+body{padding:28px 40px;box-sizing:border-box}
+h1{margin:0 0 6px;color:#ffd23f;font-size:44px}
+p{margin:4px 0;font-size:22px;color:#e5dcff}
+.cols{display:flex;gap:28px;margin-top:18px}
+.box{flex:1;background:rgba(255,255,255,.1);border-radius:20px;padding:16px 22px;min-height:380px}
+.box h2{margin:0 0 10px;font-size:26px}
+.line{font-size:22px;margin:5px 0;font-family:monospace}
+.ok{color:#2ec27e;font-weight:bold}.no{color:#ff6b81;font-weight:bold}
+.big{font-size:34px;color:#ffd23f;font-weight:bold;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>Probar el control</h1>
+<p>Aprieta botones y mueve la cruz del control. Saca una foto de esta pantalla si el juego no responde.</p>
+<p>Para volver al Universo de Juegos: mantén OK del control remoto apretado 3 segundos.</p>
+<div class="cols">
+  <div class="box"><h2>Teclas recibidas</h2><div id="act" class="big">—</div><div id="keys"></div></div>
+  <div class="box"><h2>Controles de juego</h2><div id="pads"></div></div>
+</div>
+<script>
+(function () {
+  var NAMES = { up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha', ok: 'OK', back: 'Atrás' };
+  var BYNUM = { 37: 'left', 39: 'right', 38: 'up', 40: 'down', 13: 'ok', 27: 'back', 461: 'back', 10009: 'back', 19: 'up', 20: 'down', 21: 'left', 22: 'right', 23: 'ok', 66: 'ok', 96: 'ok', 97: 'back', 99: 'ok', 100: 'ok' };
+  var BYKEY = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', Enter: 'ok', Escape: 'back', Left: 'left', Right: 'right', Up: 'up', Down: 'down', Select: 'ok', Accept: 'ok', GamepadA: 'ok', GamepadB: 'back' };
+  var log = [], okDown = 0;
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  document.addEventListener('keydown', function (e) {
+    var a = BYKEY[e.key] || BYNUM[e.keyCode];
+    log.unshift('key=' + esc(e.key) + '  code=' + esc(e.code || '-') + '  keyCode=' + e.keyCode + (a ? '  → ' + NAMES[a] : '  → (no lo entiende el juego)'));
+    log = log.slice(0, 10);
+    document.getElementById('keys').innerHTML = log.map(function (l) { return '<div class="line">' + l + '</div>'; }).join('');
+    document.getElementById('act').textContent = a ? NAMES[a] : 'Tecla desconocida (' + e.keyCode + ')';
+    if (a === 'ok' && !okDown) okDown = Date.now();
+    if (a) e.preventDefault();
+  });
+  document.addEventListener('keyup', function (e) { okDown = 0; });
+  var seen = false;
+  window.addEventListener('gamepadconnected', function () { seen = true; });
+  function tick() {
+    if (okDown && Date.now() - okDown > 3000) { okDown = 0; location.href = 'index.html'; return; }
+    var html = '';
+    var api = !!(navigator.getGamepads || navigator.webkitGetGamepads);
+    html += '<div class="line">Este navegador lee controles: ' + (api ? '<span class="ok">sí</span>' : '<span class="no">no</span>') + '</div>';
+    var list = null;
+    try { list = navigator.getGamepads ? navigator.getGamepads() : navigator.webkitGetGamepads ? navigator.webkitGetGamepads() : null; } catch (e) { html += '<div class="line no">Error: ' + esc(e.message) + '</div>'; }
+    var n = 0;
+    if (list) for (var i = 0; i < list.length; i++) {
+      var p = list[i]; if (!p) continue; n++;
+      var pressed = [];
+      for (var j = 0; j < p.buttons.length; j++) { var b = p.buttons[j]; if (typeof b === 'object' ? b.pressed || b.value > .5 : b > .5) pressed.push(j); }
+      var axes = [];
+      for (var k = 0; k < p.axes.length; k++) axes.push(k + ':' + p.axes[k].toFixed(2));
+      html += '<div class="big">Control ' + (p.index + 1) + '</div>';
+      html += '<div class="line">' + esc(p.id).slice(0, 60) + '</div>';
+      html += '<div class="line">tipo: ' + esc(p.mapping || 'genérico') + ' · ' + p.buttons.length + ' botones · ' + p.axes.length + ' ejes</div>';
+      html += '<div class="line">botones apretados: <b>' + (pressed.length ? pressed.join(', ') : '—') + '</b></div>';
+      html += '<div class="line">ejes: ' + axes.join('  ') + '</div>';
+    }
+    if (!n) html += '<div class="line no">Ningún control detectado' + (seen ? ' (se conectó y se desconectó)' : '') + '.</div><div class="line">Aprieta un botón del control para que aparezca.</div>';
+    document.getElementById('pads').innerHTML = html;
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 33); })(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

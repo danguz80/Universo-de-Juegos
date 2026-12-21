@@ -84,8 +84,9 @@ const S = {
    En menús y por turnos sirve cualquiera. */
 const ACTS = ['left', 'right', 'up', 'down', 'ok', 'back'];
 const BYCODE = { KeyA: [0, 'left'], KeyD: [0, 'right'], KeyW: [0, 'up'], KeyS: [0, 'down'], Space: [0, 'ok'], ArrowLeft: [1, 'left'], ArrowRight: [1, 'right'], ArrowUp: [1, 'up'], ArrowDown: [1, 'down'], Enter: [1, 'ok'], NumpadEnter: [1, 'ok'], Escape: [0, 'back'] };
-const BYKEY = { ArrowLeft: [1, 'left'], ArrowRight: [1, 'right'], ArrowUp: [1, 'up'], ArrowDown: [1, 'down'], Enter: [1, 'ok'], ' ': [0, 'ok'], Escape: [0, 'back'], GoBack: [0, 'back'], BrowserBack: [0, 'back'] };
-const BYNUM = { 37: [1, 'left'], 39: [1, 'right'], 38: [1, 'up'], 40: [1, 'down'], 13: [1, 'ok'], 27: [0, 'back'], 461: [0, 'back'], 10009: [0, 'back'] };
+const BYKEY = { ArrowLeft: [1, 'left'], ArrowRight: [1, 'right'], ArrowUp: [1, 'up'], ArrowDown: [1, 'down'], Enter: [1, 'ok'], Left: [1, 'left'], Right: [1, 'right'], Up: [1, 'up'], Down: [1, 'down'], Select: [1, 'ok'], Accept: [1, 'ok'], GamepadA: [1, 'ok'], GamepadB: [0, 'back'], GamepadDPadUp: [1, 'up'], GamepadDPadDown: [1, 'down'], GamepadDPadLeft: [1, 'left'], GamepadDPadRight: [1, 'right'], ' ': [0, 'ok'], Escape: [0, 'back'], GoBack: [0, 'back'], BrowserBack: [0, 'back'] };
+/* también los códigos que mandan algunos controles Bluetooth (cruz y botones al estilo Android) */
+const BYNUM = { 37: [1, 'left'], 39: [1, 'right'], 38: [1, 'up'], 40: [1, 'down'], 13: [1, 'ok'], 27: [0, 'back'], 461: [0, 'back'], 10009: [0, 'back'], 19: [1, 'up'], 20: [1, 'down'], 21: [1, 'left'], 22: [1, 'right'], 23: [1, 'ok'], 66: [1, 'ok'], 96: [1, 'ok'], 97: [0, 'back'], 99: [1, 'ok'], 100: [1, 'ok'] };
 const mapKey = e => BYCODE[e.code] || BYKEY[e.key] || BYNUM[e.keyCode];
 const kb = [{}, {}], tap = [{}, {}], prev = [{}, {}];
 addEventListener('keydown', e => {
@@ -106,14 +107,35 @@ if (window.MOB) MOB.attach(cv, () => [W, H], (x, y, p) => {
 });
 cv.addEventListener(window.PointerEvent ? 'pointerdown' : 'mousedown', () => { audioInit(); });
 function toggleFS() { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { } }
+/* Lee los controles de juego. Sin «...» ni Array.from: en navegadores de TV antiguos la lista de
+   controles no se puede recorrer así. Acepta controles con botones estándar y genéricos (Bluetooth). */
+const REST = {};
+function padList() {
+  const out = [];
+  try { const l = navigator.getGamepads ? navigator.getGamepads() : (navigator.webkitGetGamepads ? navigator.webkitGetGamepads() : null); if (l) for (let i = 0; i < l.length; i++) if (l[i]) out.push(l[i]); } catch (e) { }
+  return out;
+}
 function getPads() {
-  let list = [];
-  try { list = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) { }
-  return list.map(p => {
-    const st = {}, b = i => p.buttons[i] && p.buttons[i].pressed, ax = p.axes[0] || 0, ay = p.axes[1] || 0;
-    if (b(14) || ax < -.5) st.left = 1; if (b(15) || ax > .5) st.right = 1;
-    if (b(12) || ay < -.5 || b(3)) st.up = 1; if (b(13) || ay > .5) st.down = 1;
-    if (b(0) || b(2)) st.ok = 1; if (b(1) || b(9) || b(8)) st.back = 1;
+  return padList().map(p => {
+    const st = {}, B = p.buttons || [], A = p.axes || [];
+    const b = i => { const x = B[i]; return !!x && (typeof x === 'object' ? x.pressed || x.value > .5 : x > .5); };
+    if (p.mapping === 'standard') {
+      const ax = A[0] || 0, ay = A[1] || 0;
+      if (b(14) || ax < -.5) st.left = 1; if (b(15) || ax > .5) st.right = 1;
+      if (b(12) || ay < -.5 || b(3)) st.up = 1; if (b(13) || ay > .5) st.down = 1;
+      if (b(0) || b(2)) st.ok = 1; if (b(1) || b(9) || b(8)) st.back = 1;
+      return st;
+    }
+    /* control genérico: cualquier palanca o cruz, medida desde su posición de reposo */
+    const rest = REST[p.index + p.id] || (REST[p.index + p.id] = A.map(v => Math.abs(v) > .9 ? v : 0));
+    for (let i = 0; i < Math.min(A.length, 8); i++) {
+      const v = A[i] - (rest[i] || 0);
+      if (Math.abs(v) < .5 || Math.abs(rest[i] || 0) > .9) continue;
+      if (i % 2 === 0) st[v < 0 ? 'left' : 'right'] = 1; else st[v < 0 ? 'up' : 'down'] = 1;
+    }
+    if (A.length > 9 && Math.abs(A[9]) <= 1.05) { const h = A[9]; if (h < -.85 || h > .9) st.up = 1; else if (h < -.2) st.right = 1; else if (h < .5) st.down = 1; else st.left = 1; }
+    if (b(12)) st.up = 1; if (b(13)) st.down = 1; if (b(14)) st.left = 1; if (b(15)) st.right = 1;
+    if (b(0) || b(1) || b(2) || b(3)) st.ok = 1; if (b(8) || b(9)) st.back = 1;
     return st;
   });
 }
