@@ -63,6 +63,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     return [(W - (3 * CW + 2 * GAP)) / 2 + i * (CW + GAP), Y0, CW, CH_];
   }
   var sel = 0,
+    lastSel = 0,
     leaving = 0,
     target = null;
   var STARS = Array.from({
@@ -71,6 +72,12 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     return [Math.random(), Math.random(), Math.random() * 2 + .6, Math.random() * 6];
   });
   function enter(i) {
+    if (i === 3) {
+      S.ok();
+      leaving = .01;
+      target = 'control.html';
+      return;
+    }
     var g = GAMES[i];
     if (!g.url) {
       S.bad();
@@ -302,8 +309,20 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       }
     });
     if (!MOBILE()) {
-      prompt('← → elegir juego  ·  OK o Enter para entrar', 652);
-      txt('↓ Probar el control  ·  F: pantalla completa · M: sonido · ' + padsText(), W / 2, 700, 18, 'rgba(255,255,255,.75)');
+      /* botón para probar el control: se elige con las flechas (→ desde el último juego, o ↓) y se abre con OK */
+      var fb = sel === 3,
+        bw = 330,
+        bx = W / 2 - bw / 2,
+        by = 622;
+      if (fb) box(bx - 6, by - 6, bw + 12, 56, 28, '#ffd23f');
+      box(bx, by, bw, 44, 22, fb ? '#fff4c2' : 'rgba(255,255,255,.14)', fb ? '#ffb703' : 'rgba(255,255,255,.4)', 3);
+      txt('Probar el control', W / 2, by + 23, 24, fb ? '#173b6c' : '#fff');
+      hit(bx, by, bw, 44, function () {
+        sel = 3;
+        enter(3);
+      });
+      txt(sel === 3 ? 'OK: ver qué botones recibe la TV  ·  ← ↑ volver a los juegos' : '← → elegir juego  ·  OK o Enter para entrar', W / 2, 686, 22, '#ffd23f', 'center', null, 600);
+      txt('F: pantalla completa · M: sonido · ' + padsText(), W / 2, 708, 16, 'rgba(255,255,255,.7)');
     } else txt('Para jugar en la TV, usa el teclado o un control', W / 2, H - 34, 22, 'rgba(255,255,255,.7)', 'center', null, 600);
     partsTick(lastDt);
     if (leaving) {
@@ -323,19 +342,26 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       return;
     }
     if (I.pleft && sel > 0) {
-      sel--;
+      sel = sel === 3 ? lastSel : sel - 1;
       S.move();
     }
-    if (I.pright && sel < 2) {
-      sel++;
+    if (I.pright && sel < 3) {
+      if (sel < 2) sel++;else {
+        lastSel = sel;
+        sel = 3;
+      }
+      S.move();
+    }
+    if (I.pdown && sel < 3 && !MOBILE()) {
+      lastSel = sel;
+      sel = 3;
+      S.move();
+    }
+    if (I.pup && sel === 3) {
+      sel = lastSel;
       S.move();
     }
     if (I.pok) enter(sel);
-    if (I.pdown) {
-      S.ok();
-      leaving = .01;
-      target = 'control.html';
-    }
   }
   var last = performance.now(),
     lastDt = 0;

@@ -26,7 +26,7 @@ Una tarea programada agrega preguntas nuevas a las dos trivias una vez al mes.
 
 ## Controles
 
-Se juega con el control remoto, un teclado o controles de juego (estándar o Bluetooth genéricos). `control.html` (↓ en la pantalla principal) muestra qué teclas y botones recibe el navegador, útil si un control no responde.
+Se juega con el control remoto, un teclado o controles de juego (estándar o Bluetooth genéricos). `control.html` (botón «Probar el control» en la pantalla principal) muestra qué teclas y botones recibe el navegador, útil si un control no responde.
 
 La trivia musical tiene sus preguntas escritas en `fuente/preguntas-musica.js` (mismo formato, 235 preguntas). Además, `fuente/musica-core.js` genera preguntas nuevas en cada partida: notas en el pentagrama, intervalos, escalas, acordes y las preguntas con sonido.
 
