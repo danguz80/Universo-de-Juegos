@@ -1,0 +1,20 @@
+{
+  "name": "universo-de-juegos-build",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "acorn": "^8.19.2",
+    "core-js": "^3.52.0",
+    "esbuild": "^0.28.2",
+    "regenerator-runtime": "^0.14.1"
+  }
+}

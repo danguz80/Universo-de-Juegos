@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Geografía, banderas y fútbol</title>
+<meta name="claude:search" content="Juego de trivia para la TV con teclado o controles de juego, para uno o dos jugadores: por turnos, los dos a la vez en pantalla dividida o solo. Doce temas a elegir: países y capitales, banderas, geografía, jugadores de fútbol, clubes, selecciones, Mundiales, Copa América, Eurocopa, Champions League, Copa Libertadores y torneo chileno. Preguntas de cuatro alternativas con tiempo, nivel fácil o difícil y estrellas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0b2545;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Juego Geografía, banderas y fútbol. Usa las flechas y Enter."></canvas>
+<script src="compat.js"></script>
+<script src="movil.js"></script>
+<script src="comun.js"></script>
+<script src="records.js"></script>
+<script>function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _callSpread(a, e, l) { return a.apply(e, l); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(r) { for (var t = 1; t < arguments.length; t++) { var o = null != arguments[t] ? arguments[t] : {}; t % 2 ? ownKeys(Object(o), !0).forEach(function (t) { _defineProperty(r, t, o[t]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(o)) : ownKeys(Object(o)).forEach(function (e) { Object.defineProperty(r, e, Object.getOwnPropertyDescriptor(o, e)); }); } return r; }
+function _defineProperty(r, t, o) { return (t = _toPropertyKey(t)) in r ? Object.defineProperty(r, t, { value: o, enumerable: !0, configurable: !0, writable: !0 }) : r[t] = o, r; }
+function _toPropertyKey(r) { var o = _toPrimitive(r, "string"); return "symbol" == _typeof(o) ? o : o + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
+(function () {
+  /* =========================================================
+     BANDERAS (dibujadas con formas simples)
+     ========================================================= */
+  var hs = function hs(cols, wts) {
+    return function (w, h) {
+      var t = wts ? wts.reduce(function (a, b) {
+        return a + b;
+      }, 0) : cols.length;
+      var y = 0;
+      cols.forEach(function (c, i) {
+        var hh = h * (wts ? wts[i] : 1) / t;
+        ctx.fillStyle = c;
+        ctx.fillRect(0, y, w, hh + .6);
+        y += hh;
+      });
+    };
+  };
+  var vs = function vs(cols, wts) {
+    return function (w, h) {
+      var t = wts ? wts.reduce(function (a, b) {
+        return a + b;
+      }, 0) : cols.length;
+      var x = 0;
+      cols.forEach(function (c, i) {
+        var ww = w * (wts ? wts[i] : 1) / t;
+        ctx.fillStyle = c;
+        ctx.fillRect(x, 0, ww + .6, h);
+        x += ww;
+      });
+    };
+  };
+  var stripes = function stripes(n, a, b) {
+    return function (w, h) {
+      for (var i = 0; i < n; i++) {
+        ctx.fillStyle = i % 2 ? b : a;
+        ctx.fillRect(0, i * h / n, w, h / n + .6);
+      }
+    };
+  };
+  var both = function both() {
+    for (var _len = arguments.length, fs = new Array(_len), _key = 0; _key < _len; _key++) {
+      fs[_key] = arguments[_key];
+    }
+    return function (w, h) {
+      return fs.forEach(function (f) {
+        return f(w, h);
+      });
+    };
+  };
+  var fill = function fill(c) {
+    return function (w, h) {
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, w, h);
+    };
+  };
+  var dot = function dot(x, y, r, c) {
+    return function (w, h) {
+      return ell(w * x, h * y, h * r, h * r, c);
+    };
+  };
+  var stf = function stf(x, y, r, c) {
+    var rot = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 0;
+    return function (w, h) {
+      ctx.save();
+      ctx.translate(w * x, h * y);
+      ctx.rotate(rot);
+      star(h * r);
+      ctx.fillStyle = c;
+      ctx.fill();
+      ctx.restore();
+    };
+  };
+  var nordic = function nordic(bg, c, b) {
+    return function (w, h) {
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+      var cx = w * .36,
+        cy = h / 2;
+      if (b) {
+        var _t = h * .28;
+        ctx.fillStyle = b;
+        ctx.fillRect(cx - _t / 2, 0, _t, h);
+        ctx.fillRect(0, cy - _t / 2, w, _t);
+      }
+      var t = b ? h * .14 : h * .2;
+      ctx.fillStyle = c;
+      ctx.fillRect(cx - t / 2, 0, t, h);
+      ctx.fillRect(0, cy - t / 2, w, t);
+    };
+  };
+  function ujack(w, h) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    ctx.clip();
+    ctx.fillStyle = '#012169';
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineCap = 'butt';
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = h * .2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(w, h);
+    ctx.moveTo(w, 0);
+    ctx.lineTo(0, h);
+    ctx.stroke();
+    ctx.strokeStyle = '#c8102e';
+    ctx.lineWidth = h * .066;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(w, h);
+    ctx.moveTo(w, 0);
+    ctx.lineTo(0, h);
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(w / 2 - h * .17, 0, h * .34, h);
+    ctx.fillRect(0, h * .33, w, h * .34);
+    ctx.fillStyle = '#c8102e';
+    ctx.fillRect(w / 2 - h * .1, 0, h * .2, h);
+    ctx.fillRect(0, h * .4, w, h * .2);
+    ctx.restore();
+  }
+  var MAPLE = [[0, -1], [.15, -.7], [.35, -.8], [.3, -.35], [.6, -.55], [.55, -.4], [.85, -.45], [.75, -.2], [.95, -.05], [.5, .25], [.55, .4], [.1, .35], [.08, .85], [-.08, .85], [-.1, .35], [-.55, .4], [-.5, .25], [-.95, -.05], [-.75, -.2], [-.85, -.45], [-.55, -.4], [-.6, -.55], [-.3, -.35], [-.35, -.8], [-.15, -.7]];
+  var FL = {
+    cl: function cl(w, h) {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h / 2);
+      ctx.fillStyle = '#d52b1e';
+      ctx.fillRect(0, h / 2, w, h / 2);
+      ctx.fillStyle = '#0039a6';
+      ctx.fillRect(0, 0, h / 2, h / 2);
+      stf(h / 4 / w, .25, .15, '#fff')(w, h);
+    },
+    ar: both(hs(['#74acdf', '#fff', '#74acdf']), dot(.5, .5, .1, '#f6b40e')),
+    pe: vs(['#d91023', '#fff', '#d91023']),
+    bo: hs(['#d52b1e', '#f9e300', '#007934']),
+    co: hs(['#fcd116', '#003893', '#ce1126'], [2, 1, 1]),
+    br: function br(w, h) {
+      ctx.fillStyle = '#009c3b';
+      ctx.fillRect(0, 0, w, h);
+      ctx.beginPath();
+      ctx.moveTo(w * .5, h * .1);
+      ctx.lineTo(w * .92, h * .5);
+      ctx.lineTo(w * .5, h * .9);
+      ctx.lineTo(w * .08, h * .5);
+      ctx.closePath();
+      ctx.fillStyle = '#ffdf00';
+      ctx.fill();
+      ell(w / 2, h / 2, h * .23, h * .23, '#002776');
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = h * .04;
+      ctx.beginPath();
+      ctx.arc(w / 2 + h * .05, h * .75, h * .33, Math.PI * 1.2, Math.PI * 1.62);
+      ctx.stroke();
+    },
+    uy: function uy(w, h) {
+      stripes(9, '#fff', '#0038a8')(w, h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, h * 5 / 9, h * 5 / 9);
+      ctx.save();
+      ctx.translate(h * 5 / 18, h * 5 / 18);
+      star(h * .2, 8, .6);
+      ctx.fillStyle = '#fcd116';
+      ctx.fill();
+      ctx.restore();
+    },
+    py: both(hs(['#d52b1e', '#fff', '#0038a8']), function (w, h) {
+      ctx.strokeStyle = '#1f6b2f';
+      ctx.lineWidth = h * .025;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, h * .1, 0, Math.PI * 2);
+      ctx.stroke();
+    }),
+    ec: both(hs(['#ffd100', '#034ea2', '#ed1c24'], [2, 1, 1]), dot(.5, .45, .13, '#7a5c2e'), dot(.5, .43, .08, '#6db33f')),
+    ve: both(hs(['#ffcc00', '#00247d', '#cf142b']), function (w, h) {
+      for (var i = 0; i < 8; i++) {
+        var a = Math.PI * (1.1 + i * .8 / 7);
+        stf((w / 2 + Math.cos(a) * h * .22) / w, (h * .62 + Math.sin(a) * h * .22) / h, .04, '#fff')(w, h);
+      }
+    }),
+    mx: both(vs(['#006847', '#fff', '#ce1126']), dot(.5, .5, .12, '#8c5a2b'), dot(.5, .54, .06, '#2f7d32')),
+    us: function us(w, h) {
+      stripes(13, '#b22234', '#fff')(w, h);
+      ctx.fillStyle = '#3c3b6e';
+      ctx.fillRect(0, 0, w * .4, h * 7 / 13);
+      ctx.fillStyle = '#fff';
+      for (var r = 0; r < 5; r++) for (var c = 0; c < 6; c++) ell(w * .4 * (c + .5) / 6, h * 7 / 13 * (r + .5) / 5, h * .018, h * .018, '#fff');
+    },
+    ca: both(vs(['#d52b1e', '#fff', '#d52b1e'], [1, 2, 1]), function (w, h) {
+      ctx.beginPath();
+      MAPLE.forEach(function (_ref) {
+        var _ref2 = _slicedToArray(_ref, 2),
+          a = _ref2[0],
+          b = _ref2[1];
+        return ctx.lineTo(w / 2 + a * h * .3, h * .48 + b * h * .3);
+      });
+      ctx.closePath();
+      ctx.fillStyle = '#d52b1e';
+      ctx.fill();
+    }),
+    es: hs(['#aa151b', '#f1bf00', '#aa151b'], [1, 2, 1]),
+    fr: vs(['#0055a4', '#fff', '#ef4135']),
+    it: vs(['#009246', '#fff', '#ce2b37']),
+    de: hs(['#000', '#dd0000', '#ffce00']),
+    be: vs(['#000', '#fdda24', '#ef3340']),
+    nl: hs(['#ae1c28', '#fff', '#21468b']),
+    ru: hs(['#fff', '#0039a6', '#d52b1e']),
+    ie: vs(['#169b62', '#fff', '#ff883e']),
+    at: hs(['#ed2939', '#fff', '#ed2939']),
+    pl: hs(['#fff', '#dc143c']),
+    ua: hs(['#0057b7', '#ffd700']),
+    se: nordic('#006aa7', '#fecc00'),
+    no: nordic('#ba0c2f', '#00205b', '#fff'),
+    dk: nordic('#c8102e', '#fff'),
+    fi: nordic('#fff', '#002f6c'),
+    is: nordic('#02529c', '#dc1e35', '#fff'),
+    ch: function ch(w, h) {
+      ctx.fillStyle = '#da291c';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(w / 2 - h * .1, h * .2, h * .2, h * .6);
+      ctx.fillRect(w / 2 - h * .3, h * .4, h * .6, h * .2);
+    },
+    jp: both(fill('#fff'), dot(.5, .5, .3, '#bc002d')),
+    gr: function gr(w, h) {
+      stripes(9, '#0d5eaf', '#fff')(w, h);
+      ctx.fillStyle = '#0d5eaf';
+      ctx.fillRect(0, 0, h * 5 / 9, h * 5 / 9);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(h * 2 / 9, 0, h / 9, h * 5 / 9);
+      ctx.fillRect(0, h * 2 / 9, h * 5 / 9, h / 9);
+    },
+    gb: ujack,
+    pt: both(vs(['#006600', '#ff0000'], [2, 3]), function (w, h) {
+      ctx.strokeStyle = '#ffcc00';
+      ctx.lineWidth = h * .05;
+      ctx.beginPath();
+      ctx.arc(w * .4, h / 2, h * .17, 0, Math.PI * 2);
+      ctx.stroke();
+      ell(w * .4, h / 2, h * .1, h * .12, '#fff');
+    }),
+    ng: vs(['#008751', '#fff', '#008751']),
+    hu: hs(['#ce2939', '#fff', '#477050']),
+    lt: hs(['#fdb913', '#006a44', '#c1272d']),
+    ro: vs(['#002b7f', '#fcd116', '#ce1126']),
+    cn: function cn(w, h) {
+      ctx.fillStyle = '#ee1c25';
+      ctx.fillRect(0, 0, w, h);
+      stf(.17, .27, .15, '#ffde00')(w, h);
+      [[.33, .1], [.4, .2], [.4, .35], [.33, .45]].forEach(function (_ref3) {
+        var _ref4 = _slicedToArray(_ref3, 2),
+          x = _ref4[0],
+          y = _ref4[1];
+        return stf(x, y, .05, '#ffde00', .4)(w, h);
+      });
+    },
+    vn: both(fill('#da251d'), stf(.5, .52, .3, '#ffff00')),
+    tr: function tr(w, h) {
+      ctx.fillStyle = '#e30a17';
+      ctx.fillRect(0, 0, w, h);
+      ell(w * .38, h / 2, h * .25, h * .25, '#fff');
+      ell(w * .42, h / 2, h * .2, h * .2, '#e30a17');
+      stf(.56, .5, .11, '#fff', -.3)(w, h);
+    },
+    jm: function jm(w, h) {
+      ctx.fillStyle = '#009b3a';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#000';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w / 2, h / 2);
+      ctx.lineTo(0, h);
+      ctx.moveTo(w, 0);
+      ctx.lineTo(w / 2, h / 2);
+      ctx.lineTo(w, h);
+      ctx.fill();
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.clip();
+      ctx.strokeStyle = '#fed100';
+      ctx.lineWidth = h * .17;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w, h);
+      ctx.moveTo(w, 0);
+      ctx.lineTo(0, h);
+      ctx.stroke();
+      ctx.restore();
+    },
+    hr: both(hs(['#ff0000', '#fff', '#171796']), function (w, h) {
+      var s = h * .07,
+        x0 = w / 2 - s * 2.5,
+        y0 = h * .3;
+      for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++) {
+        ctx.fillStyle = (r + c) % 2 ? '#fff' : '#ff0000';
+        ctx.fillRect(x0 + c * s, y0 + r * s, s + .5, s + .5);
+      }
+    }),
+    eg: both(hs(['#ce1126', '#fff', '#000']), dot(.5, .5, .09, '#c09300')),
+    au: function au(w, h) {
+      ctx.fillStyle = '#012169';
+      ctx.fillRect(0, 0, w, h);
+      ctx.save();
+      ujack(w / 2, h / 2);
+      ctx.restore();
+      stf(.25, .75, .12, '#fff')(w, h);
+      [[.75, .25], [.65, .5], [.85, .45], [.75, .82]].forEach(function (_ref5) {
+        var _ref6 = _slicedToArray(_ref5, 2),
+          x = _ref6[0],
+          y = _ref6[1];
+        return stf(x, y, .06, '#fff')(w, h);
+      });
+    },
+    ma: function ma(w, h) {
+      ctx.fillStyle = '#c1272d';
+      ctx.fillRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.strokeStyle = '#006233';
+      ctx.lineWidth = h * .04;
+      ctx.beginPath();
+      for (var i = 0; i <= 5; i++) {
+        var a = -Math.PI / 2 + i * Math.PI * 4 / 5;
+        ctx.lineTo(Math.cos(a) * h * .25, Math.sin(a) * h * .25);
+      }
+      ctx.stroke();
+      ctx.restore();
+    },
+    in: both(hs(['#ff9933', '#fff', '#138808']), function (w, h) {
+      ctx.strokeStyle = '#000080';
+      ctx.lineWidth = h * .025;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, h * .12, 0, Math.PI * 2);
+      ctx.stroke();
+    }),
+    cr: hs(['#002b7f', '#fff', '#ce1126', '#fff', '#002b7f'], [1, 1, 2, 1, 1]),
+    cu: function cu(w, h) {
+      stripes(5, '#002a8f', '#fff')(w, h);
+      ctx.fillStyle = '#cf142b';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w * .43, h / 2);
+      ctx.lineTo(0, h);
+      ctx.fill();
+      stf(.15, .5, .14, '#fff')(w, h);
+    },
+    cm: both(vs(['#007a5e', '#ce1126', '#fcd116']), stf(.5, .5, .13, '#fcd116')),
+    sn: both(vs(['#00853f', '#fdef42', '#e31b23']), stf(.5, .5, .13, '#00853f')),
+    gh: both(hs(['#ce1126', '#fcd116', '#006b3f']), stf(.5, .5, .14, '#000')),
+    kr: function kr(w, h) {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(.59);
+      ctx.beginPath();
+      ctx.arc(0, 0, h * .25, Math.PI, 0);
+      ctx.fillStyle = '#cd2e3a';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, h * .25, 0, Math.PI);
+      ctx.fillStyle = '#0047a0';
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#000';
+      [[.2, .22, -.59], [.8, .22, .59], [.2, .78, .59], [.8, .78, -.59]].forEach(function (_ref7) {
+        var _ref8 = _slicedToArray(_ref7, 3),
+          x = _ref8[0],
+          y = _ref8[1],
+          a = _ref8[2];
+        ctx.save();
+        ctx.translate(w * x, h * y);
+        ctx.rotate(a + Math.PI / 2);
+        for (var i = -1; i <= 1; i++) ctx.fillRect(-h * .09, i * h * .045 - h * .015, h * .18, h * .03);
+        ctx.restore();
+      });
+    }
+  };
+  function drawFlag(code, x, y, w, h) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    ctx.clip();
+    (FL[code] || fill('#ccc'))(w, h);
+    ctx.restore();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(0,0,0,.35)';
+    ctx.strokeRect(x, y, w, h);
+  }
+
+  /* ---------- países: código, nombre, capital, continente, fácil ---------- */
+  var C = [['cl', 'Chile', 'Santiago', 'América', 1], ['ar', 'Argentina', 'Buenos Aires', 'América', 1], ['pe', 'Perú', 'Lima', 'América', 1], ['bo', 'Bolivia', null, 'América', 1], ['br', 'Brasil', 'Brasilia', 'América', 1], ['uy', 'Uruguay', 'Montevideo', 'América', 1], ['py', 'Paraguay', 'Asunción', 'América', 0], ['ec', 'Ecuador', 'Quito', 'América', 0], ['co', 'Colombia', 'Bogotá', 'América', 1], ['ve', 'Venezuela', 'Caracas', 'América', 0], ['mx', 'México', 'Ciudad de México', 'América', 1], ['us', 'Estados Unidos', 'Washington D. C.', 'América', 1], ['ca', 'Canadá', 'Ottawa', 'América', 1], ['es', 'España', 'Madrid', 'Europa', 1], ['fr', 'Francia', 'París', 'Europa', 1], ['it', 'Italia', 'Roma', 'Europa', 1], ['de', 'Alemania', 'Berlín', 'Europa', 1], ['be', 'Bélgica', 'Bruselas', 'Europa', 0], ['nl', 'Países Bajos', 'Ámsterdam', 'Europa', 0], ['ru', 'Rusia', 'Moscú', null, 0], ['ie', 'Irlanda', 'Dublín', 'Europa', 0], ['at', 'Austria', 'Viena', 'Europa', 0], ['pl', 'Polonia', 'Varsovia', 'Europa', 0], ['ua', 'Ucrania', 'Kiev', 'Europa', 0], ['se', 'Suecia', 'Estocolmo', 'Europa', 0], ['no', 'Noruega', 'Oslo', 'Europa', 0], ['dk', 'Dinamarca', 'Copenhague', 'Europa', 0], ['fi', 'Finlandia', 'Helsinki', 'Europa', 0], ['is', 'Islandia', 'Reikiavik', 'Europa', 0], ['ch', 'Suiza', 'Berna', 'Europa', 0], ['jp', 'Japón', 'Tokio', 'Asia', 1], ['gr', 'Grecia', 'Atenas', 'Europa', 0], ['gb', 'Reino Unido', 'Londres', 'Europa', 1], ['pt', 'Portugal', 'Lisboa', 'Europa', 1], ['ng', 'Nigeria', 'Abuya', 'África', 0], ['hu', 'Hungría', 'Budapest', 'Europa', 0], ['lt', 'Lituania', 'Vilna', 'Europa', 0], ['ro', 'Rumania', 'Bucarest', 'Europa', 0], ['cn', 'China', 'Pekín', 'Asia', 1], ['vn', 'Vietnam', 'Hanói', 'Asia', 0], ['tr', 'Turquía', 'Ankara', null, 0], ['jm', 'Jamaica', 'Kingston', 'América', 0], ['hr', 'Croacia', 'Zagreb', 'Europa', 0], ['eg', 'Egipto', 'El Cairo', 'África', 0], ['au', 'Australia', 'Canberra', 'Oceanía', 1], ['ma', 'Marruecos', 'Rabat', 'África', 0], ['in', 'India', 'Nueva Delhi', 'Asia', 0], ['cr', 'Costa Rica', 'San José', 'América', 0], ['cu', 'Cuba', 'La Habana', 'América', 0], ['cm', 'Camerún', 'Yaundé', 'África', 0], ['sn', 'Senegal', 'Dakar', 'África', 0], ['gh', 'Ghana', 'Acra', 'África', 0], ['kr', 'Corea del Sur', 'Seúl', 'Asia', 0]];
+  var CONT = ['América', 'Europa', 'Asia', 'África', 'Oceanía'];
+  var poolC = function poolC(lv) {
+    return lv ? C : C.filter(function (c) {
+      return c[4];
+    });
+  };
+  var pick = function pick(a) {
+    return a[ri(0, a.length - 1)];
+  };
+  function genPais(lv) {
+    var P_ = poolC(lv),
+      t = ri(0, 2);
+    if (t === 0) {
+      var _c = pick(P_.filter(function (c) {
+        return c[2];
+      }));
+      return {
+        q: "\xBFCu\xE1l es la capital de ".concat(_c[1], "?"),
+        o: [_c[2]].concat(_toConsumableArray(shuffle(P_.filter(function (x) {
+          return x[2] && x !== _c;
+        })).slice(0, 3).map(function (x) {
+          return x[2];
+        }))),
+        f: _c[0]
+      };
+    }
+    if (t === 1) {
+      var _c2 = pick(P_.filter(function (c) {
+        return c[2];
+      }));
+      return {
+        q: "".concat(_c2[2], " es la capital de\u2026"),
+        o: [_c2[1]].concat(_toConsumableArray(shuffle(P_.filter(function (x) {
+          return x !== _c2;
+        })).slice(0, 3).map(function (x) {
+          return x[1];
+        })))
+      };
+    }
+    var c = pick(P_.filter(function (c) {
+      return c[3];
+    }));
+    return {
+      q: "\xBFEn qu\xE9 continente est\xE1 ".concat(c[1], "?"),
+      o: [c[3]].concat(_toConsumableArray(shuffle(CONT.filter(function (x) {
+        return x !== c[3];
+      })).slice(0, 3))),
+      f: c[0]
+    };
+  }
+  function genFlag(lv) {
+    var P_ = poolC(lv),
+      c = pick(P_),
+      others = shuffle(P_.filter(function (x) {
+        return x !== c;
+      })).slice(0, 3);
+    if (Math.random() < .5) return {
+      q: '¿De qué país es esta bandera?',
+      o: [c[1]].concat(_toConsumableArray(others.map(function (x) {
+        return x[1];
+      }))),
+      f: c[0]
+    };
+    return {
+      q: "\xBFCu\xE1l es la bandera de ".concat(c[1], "?"),
+      o: [c[0]].concat(_toConsumableArray(others.map(function (x) {
+        return x[0];
+      }))),
+      of: true
+    };
+  }
+
+  /* ---------- preguntas escritas (la primera alternativa es la correcta; d: 0 fácil, 1 difícil) ---------- */
+  var q = function q(d, text) {
+    for (var _len2 = arguments.length, o = new Array(_len2 > 2 ? _len2 - 2 : 0), _key2 = 2; _key2 < _len2; _key2++) {
+      o[_key2 - 2] = arguments[_key2];
+    }
+    return {
+      d: d,
+      q: text,
+      o: o
+    };
+  };
+  var Q = {
+    paises: [q(0, '¿Cuál es el país más grande del mundo?', 'Rusia', 'Canadá', 'China', 'Brasil'), q(0, '¿En qué ciudad está la Torre Eiffel?', 'París', 'Londres', 'Roma', 'Madrid'), q(0, '¿En qué ciudad está el Coliseo?', 'Roma', 'Atenas', 'París', 'Lisboa'), q(0, '¿En qué país está Machu Picchu?', 'Perú', 'Bolivia', 'México', 'Chile'), q(0, '¿Qué país tiene forma de bota?', 'Italia', 'España', 'Chile', 'Grecia'), q(0, '¿En qué ciudad está la Estatua de la Libertad?', 'Nueva York', 'Los Ángeles', 'Londres', 'París'), q(0, '¿Con qué países limita Chile?', 'Perú, Bolivia y Argentina', 'Perú y Brasil', 'Argentina y Uruguay', 'Bolivia y Paraguay'), q(0, '¿Cuál es la ciudad más poblada de Chile?', 'Santiago', 'Valparaíso', 'Concepción', 'Antofagasta'), q(0, '¿En qué ciudad está el Cristo Redentor?', 'Río de Janeiro', 'Buenos Aires', 'Lima', 'Bogotá'), q(0, '¿Qué país de Sudamérica habla portugués?', 'Brasil', 'Argentina', 'Colombia', 'Venezuela'), q(0, '¿En qué país viven los canguros en libertad?', 'Australia', 'Sudáfrica', 'Brasil', 'India'), q(1, '¿Cuál es el país con más habitantes del mundo?', 'India', 'China', 'Estados Unidos', 'Indonesia'), q(1, '¿Cuál es el país más pequeño del mundo?', 'El Vaticano', 'Mónaco', 'San Marino', 'Malta'), q(1, '¿Qué ciudad está repartida entre Europa y Asia?', 'Estambul', 'El Cairo', 'Atenas', 'Viena'), q(1, '¿En qué país están las pirámides de Guiza?', 'Egipto', 'México', 'Perú', 'Marruecos'), q(1, '¿Cuál es la capital de Bolivia según su Constitución?', 'Sucre', 'La Paz', 'Cochabamba', 'Santa Cruz'), q(1, '¿Qué río atraviesa Londres?', 'El Támesis', 'El Sena', 'El Danubio', 'El Rin'), q(1, '¿Qué río atraviesa París?', 'El Sena', 'El Támesis', 'El Tíber', 'El Rin'), q(1, '¿Cuál es la región más austral de Chile?', 'Magallanes', 'Aysén', 'Los Lagos', 'Biobío'), q(1, '¿En qué país está la ciudad de Marrakech?', 'Marruecos', 'Egipto', 'Turquía', 'India')],
+    banderas: [q(0, '¿Cuántas estrellas tiene la bandera de Chile?', '1', '2', '3', '5'), q(0, '¿Qué país tiene una hoja de arce roja en su bandera?', 'Canadá', 'Japón', 'Suiza', 'Perú'), q(0, '¿Qué país tiene un sol en el centro de su bandera celeste y blanca?', 'Argentina', 'Uruguay', 'Grecia', 'Guatemala'), q(0, '¿Qué colores tiene la bandera de Chile?', 'Blanco, azul y rojo', 'Rojo y amarillo', 'Verde, blanco y rojo', 'Azul y amarillo'), q(0, 'La bandera de Japón tiene un círculo rojo. ¿Qué representa?', 'El sol', 'Una manzana', 'La luna', 'Una pelota'), q(1, '¿Cuántas franjas tiene la bandera de Estados Unidos?', '13', '50', '7', '10'), q(1, '¿Qué frase aparece en la bandera de Brasil?', 'Orden y progreso', 'Libertad o muerte', 'Unidos venceremos', 'Paz y amor'), q(1, '¿Cuál de estos países NO tiene una cruz en su bandera?', 'Italia', 'Suecia', 'Suiza', 'Dinamarca'), q(1, '¿Qué país tiene la única bandera nacional que no es rectangular?', 'Nepal', 'Suiza', 'Japón', 'Bután'), q(1, '¿Qué animal aparece en la bandera de México?', 'Un águila', 'Un cóndor', 'Un jaguar', 'Un toro')],
+    geo: [q(0, '¿Cómo se llama una porción de tierra rodeada de agua por todos lados?', 'Isla', 'Península', 'Bahía', 'Istmo'), q(0, '¿Cómo se llama la montaña que puede expulsar lava?', 'Volcán', 'Cerro', 'Meseta', 'Glaciar'), q(0, 'Tierra rodeada de agua por todos lados menos por uno. ¿Qué es?', 'Península', 'Isla', 'Archipiélago', 'Cabo'), q(0, '¿Cómo se llama un grupo de muchas islas juntas?', 'Archipiélago', 'Península', 'Continente', 'Golfo'), q(0, '¿Cuál es el océano más grande?', 'Pacífico', 'Atlántico', 'Índico', 'Ártico'), q(0, '¿Qué cordillera recorre Chile de norte a sur?', 'Los Andes', 'Los Alpes', 'El Himalaya', 'Los Pirineos'), q(0, '¿Qué isla chilena es famosa por sus moáis?', 'Isla de Pascua', 'Chiloé', 'Robinson Crusoe', 'Isla Navarino'), q(0, 'Gran masa de hielo que avanza muy lento por las montañas. ¿Qué es?', 'Glaciar', 'Iceberg', 'Volcán', 'Fiordo'), q(0, '¿Cuál es la montaña más alta del mundo?', 'Everest', 'Aconcagua', 'Kilimanjaro', 'Mont Blanc'), q(0, 'Entrada del mar en la costa, más pequeña que un golfo. ¿Qué es?', 'Bahía', 'Estrecho', 'Delta', 'Lago'), q(1, 'Franja angosta de tierra que une dos territorios. ¿Qué es?', 'Istmo', 'Estrecho', 'Cabo', 'Delta'), q(1, 'Paso angosto de mar entre dos tierras. ¿Qué es?', 'Estrecho', 'Istmo', 'Bahía', 'Meseta'), q(1, '¿Qué estrecho está en el extremo sur de Chile?', 'Estrecho de Magallanes', 'Estrecho de Gibraltar', 'Estrecho de Bering', 'Canal de Panamá'), q(1, 'Valle excavado por un glaciar e inundado por el mar. ¿Qué es?', 'Fiordo', 'Delta', 'Cañón', 'Oasis'), q(1, 'Llanura extensa que está en altura. ¿Qué es?', 'Meseta', 'Valle', 'Depresión', 'Cañón'), q(1, '¿Cuál es el desierto no polar más árido del mundo?', 'Atacama', 'Sahara', 'Gobi', 'Kalahari'), q(1, '¿Cuál es la montaña más alta de América?', 'Aconcagua', 'Ojos del Salado', 'Chimborazo', 'Denali'), q(1, '¿Qué canal une los océanos Atlántico y Pacífico en Centroamérica?', 'Canal de Panamá', 'Canal de Suez', 'Canal Beagle', 'Canal de la Mancha'), q(1, 'Punta de tierra que entra en el mar, como la de Hornos. ¿Qué es?', 'Cabo', 'Golfo', 'Istmo', 'Bahía'), q(1, '¿Cuál es el río más caudaloso del mundo?', 'Amazonas', 'Nilo', 'Misisipi', 'Yangtsé'), q(1, 'Desembocadura de un río que se abre en varios brazos. ¿Qué es?', 'Delta', 'Afluente', 'Meandro', 'Cascada')],
+    jug: [q(0, '¿Quién es el máximo goleador de la historia de la selección chilena?', 'Alexis Sánchez', 'Iván Zamorano', 'Marcelo Salas', 'Arturo Vidal'), q(0, '¿Con qué selección juega Lionel Messi?', 'Argentina', 'Uruguay', 'España', 'Brasil'), q(0, '¿De qué país es Cristiano Ronaldo?', 'Portugal', 'España', 'Brasil', 'Italia'), q(0, '¿Qué apodo tiene Gary Medel?', 'Pitbull', 'Matador', 'Bam Bam', 'Mago'), q(0, '¿Qué apodo tenía Marcelo Salas?', 'El Matador', 'El Pitbull', 'El Mago', 'La Pulga'), q(0, '¿Qué apodo tiene Lionel Messi?', 'La Pulga', 'El Pibe', 'El Fenómeno', 'El Rey'), q(0, '¿De qué país es Kylian Mbappé?', 'Francia', 'Bélgica', 'Portugal', 'Brasil'), q(0, '¿De qué país es Erling Haaland?', 'Noruega', 'Suecia', 'Dinamarca', 'Alemania'), q(0, '¿Qué jugador chileno es apodado "el Rey Arturo"?', 'Arturo Vidal', 'Charles Aránguiz', 'Mauricio Isla', 'Jean Beausejour'), q(0, '¿Qué apodo tenía Iván Zamorano?', 'Bam Bam', 'El Matador', 'El Mago', 'Pitbull'), q(1, '¿Quién tiene más Balones de Oro en la historia?', 'Lionel Messi', 'Cristiano Ronaldo', 'Michel Platini', 'Johan Cruyff'), q(1, '¿Quién hizo el gol conocido como "la mano de Dios" en 1986?', 'Diego Maradona', 'Pelé', 'Mario Kempes', 'Zico'), q(1, 'Leyenda chilena apodada "Don Elías", uno de los mejores defensas de la historia:', 'Elías Figueroa', 'Carlos Caszely', 'Leonel Sánchez', 'Iván Zamorano'), q(1, '¿Quién ganó el Balón de Oro 2018, cortando la racha de Messi y Cristiano?', 'Luka Modrić', 'Antoine Griezmann', 'Mohamed Salah', 'Kevin De Bruyne'), q(1, '¿En qué club brasileño jugó Pelé casi toda su carrera?', 'Santos', 'Flamengo', 'Corinthians', 'São Paulo'), q(1, '¿Con qué selección juega Mohamed Salah?', 'Egipto', 'Marruecos', 'Senegal', 'Argelia'), q(1, '¿Quién marcó dos goles de cabeza en la final del Mundial 1998?', 'Zinedine Zidane', 'Thierry Henry', 'Ronaldo', 'Didier Deschamps'), q(1, '¿En qué club juega Lamine Yamal?', 'Barcelona', 'Real Madrid', 'Atlético de Madrid', 'PSG'), q(1, '¿Qué arquero fue capitán de Chile en las Copas América 2015 y 2016?', 'Claudio Bravo', 'Johnny Herrera', 'Nelson Tapia', 'Sergio Livingstone')],
+    clubes: [q(0, '¿De qué país es el club Boca Juniors?', 'Argentina', 'Uruguay', 'Brasil', 'España'), q(0, '¿De qué colores es la camiseta del Barcelona?', 'Azul y grana', 'Blanca', 'Roja y blanca', 'Amarilla y negra'), q(0, '¿De qué color es la camiseta titular del Real Madrid?', 'Blanca', 'Roja', 'Azul', 'Verde'), q(0, '¿Qué figura aparece en la insignia de Colo-Colo?', 'Un cacique mapuche', 'Un león', 'Un águila', 'Un chuncho'), q(0, '¿Qué ave aparece en el escudo de la Universidad de Chile?', 'Un chuncho', 'Un cóndor', 'Un águila', 'Un pingüino'), q(0, '¿De qué país es la Juventus?', 'Italia', 'España', 'Francia', 'Alemania'), q(0, '¿De qué país es el Bayern Múnich?', 'Alemania', 'Austria', 'Suiza', 'Países Bajos'), q(1, '¿Qué monumento aparece en el escudo del PSG?', 'La Torre Eiffel', 'El Arco del Triunfo', 'Notre Dame', 'El Louvre'), q(1, '¿Qué objeto aparece en el escudo del Arsenal?', 'Un cañón', 'Un barco', 'Una espada', 'Una corona'), q(1, '¿Qué figura aparece en el escudo del Manchester United?', 'Un diablo', 'Un león', 'Un águila', 'Un barco'), q(1, '¿Cómo se llama el estadio de Boca Juniors?', 'La Bombonera', 'El Monumental', 'El Cilindro', 'El Centenario'), q(1, '¿Qué colores usa el AC Milan?', 'Rojo y negro', 'Azul y negro', 'Blanco y negro', 'Rojo y blanco'), q(1, '¿Qué colores usa el Inter de Milán?', 'Azul y negro', 'Rojo y negro', 'Blanco y negro', 'Celeste y blanco'), q(1, '¿Qué club inglés tiene como himno "You\'ll Never Walk Alone"?', 'Liverpool', 'Chelsea', 'Arsenal', 'Manchester City'), q(1, '¿De qué país es el club Peñarol?', 'Uruguay', 'Paraguay', 'Argentina', 'Chile'), q(1, '¿Cómo se apoda a la Juventus?', 'La Vecchia Signora', 'Los Colchoneros', 'Los Merengues', 'Los Diablos Rojos'), q(1, '¿Qué tiene la camiseta de River Plate?', 'Una banda roja cruzada', 'Rayas verticales azules', 'Una estrella amarilla', 'Cuadros rojos y blancos'), q(1, '¿De qué país es el Benfica?', 'Portugal', 'España', 'Brasil', 'Italia'), q(1, '¿Qué animal aparece en el escudo del Chelsea?', 'Un león', 'Un águila', 'Un gallo', 'Un lobo')],
+    sel: [q(0, '¿Cómo se apoda a la selección de Chile?', 'La Roja', 'La Celeste', 'La Albiceleste', 'La Tri'), q(0, '¿Qué selección es conocida como "la Albiceleste"?', 'Argentina', 'Uruguay', 'Chile', 'Perú'), q(0, '¿Qué selección usa camiseta amarilla y se apoda "la Canarinha"?', 'Brasil', 'Colombia', 'Ecuador', 'Suecia'), q(0, '¿Qué selección es "la Celeste"?', 'Uruguay', 'Argentina', 'Italia', 'Perú'), q(0, '¿Qué tiene la camiseta de la selección de Perú?', 'Una franja roja diagonal', 'Rayas verticales', 'Cuadros', 'Una estrella grande'), q(0, '¿En qué año ganó Argentina su tercer Mundial?', '2022', '1986', '2014', '2018'), q(0, '¿En qué año ganó Brasil su quinto Mundial?', '2002', '1994', '1970', '2014'), q(1, '¿Qué selección es apodada "la Naranja Mecánica"?', 'Países Bajos', 'Costa de Marfil', 'Irlanda', 'Bélgica'), q(1, '¿Qué animales aparecen en el escudo de Inglaterra?', 'Tres leones', 'Un águila', 'Un gallo', 'Dos osos'), q(1, '¿Qué ave aparece en el escudo de la selección de Francia?', 'Un gallo', 'Un águila', 'Un cóndor', 'Un búho'), q(1, '¿Qué selección juega con camiseta a cuadros rojos y blancos?', 'Croacia', 'Polonia', 'Suiza', 'Dinamarca'), q(1, '¿Cuál es la mejor ubicación de Chile en un Mundial?', 'Tercer lugar en 1962', 'Campeón en 1962', 'Cuarto lugar en 1998', 'Segundo lugar en 1930'), q(1, '¿Qué país de la Conmebol nunca ha jugado un Mundial?', 'Venezuela', 'Ecuador', 'Bolivia', 'Perú'), q(1, '¿Cómo se apoda a la selección de México?', 'El Tri', 'La Roja', 'La Verde', 'La Celeste'), q(1, '¿Qué selección se apoda "la Vinotinto"?', 'Venezuela', 'Bolivia', 'Paraguay', 'Colombia'), q(1, '¿En qué Mundial salió campeona España por primera vez?', 'Sudáfrica 2010', 'Alemania 2006', 'Brasil 2014', 'España 1982'), q(1, '¿Qué selección africana es apodada "los Leones Indomables"?', 'Camerún', 'Senegal', 'Nigeria', 'Ghana')],
+    mund: [q(0, '¿Qué selección ganó el Mundial de Qatar 2022?', 'Argentina', 'Francia', 'Croacia', 'Brasil'), q(0, '¿En qué país se jugó el primer Mundial, en 1930?', 'Uruguay', 'Brasil', 'Italia', 'Francia'), q(0, '¿Qué países organizaron el Mundial 2026?', 'EE.UU., México y Canadá', 'Brasil y Argentina', 'España y Portugal', 'Qatar'), q(0, '¿Qué país organizó el Mundial de 1962?', 'Chile', 'Argentina', 'Brasil', 'México'), q(0, '¿Qué selección ganó el Mundial 2018 en Rusia?', 'Francia', 'Croacia', 'Bélgica', 'Alemania'), q(0, '¿Qué selección ganó el Mundial 2010 en Sudáfrica?', 'España', 'Países Bajos', 'Alemania', 'Brasil'), q(1, '¿Qué selección ganó el Mundial 2014 en Brasil?', 'Alemania', 'Argentina', 'Brasil', 'Países Bajos'), q(1, '¿Cómo se llama el partido en que Uruguay le ganó a Brasil la final de 1950?', 'El Maracanazo', 'El Centenariazo', 'La Batalla de Santiago', 'El Milagro de Berna'), q(1, '¿Cómo se conoce el partido Chile-Italia del Mundial 1962?', 'La Batalla de Santiago', 'El Maracanazo', 'La Mano de Dios', 'El Partido del Siglo'), q(1, '¿Cuántas selecciones jugaron el Mundial 2026?', '48', '32', '40', '24'), q(1, '¿Qué jugador ganó 3 Mundiales?', 'Pelé', 'Diego Maradona', 'Lionel Messi', 'Zinedine Zidane'), q(1, '¿Quién fue elegido mejor jugador del Mundial 2022?', 'Lionel Messi', 'Kylian Mbappé', 'Luka Modrić', 'Emiliano Martínez'), q(1, '¿Qué jugador hizo 13 goles en un solo Mundial, en 1958?', 'Just Fontaine', 'Pelé', 'Gerd Müller', 'Eusébio'), q(1, '¿Qué tres países serán las sedes principales del Mundial 2030?', 'España, Portugal y Marruecos', 'Argentina, Uruguay y Chile', 'Inglaterra, Escocia y Gales', 'China, Japón y Corea'), q(1, '¿Contra qué selección ganó Argentina la final de 2022?', 'Francia', 'Croacia', 'Brasil', 'Países Bajos'), q(1, '¿Cómo se llamaba el primer trofeo de los Mundiales?', 'Copa Jules Rimet', 'Copa de Oro', 'Trofeo Pelé', 'Copa de las Naciones')],
+    ca: [q(0, '¿Qué selección ganó la Copa América 2015, jugada en Chile?', 'Chile', 'Argentina', 'Perú', 'Brasil'), q(0, '¿Contra quién jugó Chile las finales de las Copas América 2015 y 2016?', 'Argentina', 'Brasil', 'Uruguay', 'Colombia'), q(0, '¿Quién pateó el penal que le dio a Chile la Copa América 2015?', 'Alexis Sánchez', 'Arturo Vidal', 'Gary Medel', 'Charles Aránguiz'), q(0, '¿Qué selección ganó la Copa América 2024?', 'Argentina', 'Colombia', 'Uruguay', 'Brasil'), q(0, '¿Qué selección tiene más títulos de Copa América?', 'Argentina', 'Uruguay', 'Brasil', 'Chile'), q(1, '¿En qué país se jugó la Copa América Centenario 2016?', 'Estados Unidos', 'Chile', 'Argentina', 'Brasil'), q(1, '¿Quién convirtió el último penal de Chile en la final de 2016?', 'Francisco Silva', 'Alexis Sánchez', 'Arturo Vidal', 'Jean Beausejour'), q(1, '¿Cuál es el torneo de selecciones más antiguo del mundo?', 'Copa América', 'Eurocopa', 'Mundial', 'Copa Asiática'), q(1, '¿Contra qué selección ganó Argentina la final de 2024?', 'Colombia', 'Uruguay', 'Brasil', 'Canadá'), q(1, '¿En qué estadio le ganó Argentina la final de 2021 a Brasil?', 'Maracaná', 'Monumental', 'Centenario', 'Estadio Nacional'), q(1, '¿Quién fue el técnico de Chile campeón de la Copa América 2015?', 'Jorge Sampaoli', 'Juan Antonio Pizzi', 'Marcelo Bielsa', 'Reinaldo Rueda'), q(1, '¿Quién fue el técnico de Chile campeón en 2016?', 'Juan Antonio Pizzi', 'Jorge Sampaoli', 'Marcelo Bielsa', 'Claudio Borghi'), q(1, '¿Qué selección ganó la Copa América 2019?', 'Brasil', 'Perú', 'Argentina', 'Chile'), q(1, '¿Quién fue el goleador de la Copa América Centenario 2016?', 'Eduardo Vargas', 'Lionel Messi', 'Alexis Sánchez', 'Gonzalo Higuaín'), q(1, '¿En qué año se jugó la primera Copa América?', '1916', '1930', '1950', '1901')],
+    euro: [q(0, '¿Qué selección ganó la Eurocopa 2024?', 'España', 'Inglaterra', 'Francia', 'Alemania'), q(0, '¿En qué país se jugó la Eurocopa 2024?', 'Alemania', 'Francia', 'Inglaterra', 'Italia'), q(0, '¿Qué selección ganó la Eurocopa 2016?', 'Portugal', 'Francia', 'Alemania', 'Gales'), q(0, '¿Qué selección ganó la Eurocopa 2020, jugada en 2021?', 'Italia', 'Inglaterra', 'España', 'Dinamarca'), q(0, '¿En qué continente se juega la Eurocopa?', 'Europa', 'América', 'Asia', 'África'), q(1, '¿Qué selección tiene más Eurocopas?', 'España', 'Alemania', 'Francia', 'Italia'), q(1, '¿Qué selección sorprendió al ganar la Eurocopa 2004?', 'Grecia', 'Dinamarca', 'Portugal', 'Turquía'), q(1, '¿Qué selección ganó la Euro 1992 tras entrar como reemplazo de Yugoslavia?', 'Dinamarca', 'Suecia', 'Países Bajos', 'Alemania'), q(1, '¿Quién es el máximo goleador de la historia de la Eurocopa?', 'Cristiano Ronaldo', 'Michel Platini', 'Antoine Griezmann', 'Alan Shearer'), q(1, '¿Contra quién ganó España la final de 2024?', 'Inglaterra', 'Francia', 'Italia', 'Croacia'), q(1, '¿Quién marcó el gol del título de Portugal en la final de 2016?', 'Éder', 'Cristiano Ronaldo', 'Nani', 'Pepe'), q(1, '¿En qué estadio se jugó la final de la Eurocopa 2020?', 'Wembley', 'Estadio Olímpico de Roma', 'Allianz Arena', 'Johan Cruyff Arena'), q(1, '¿Quiénes organizarán la Eurocopa 2028?', 'Reino Unido e Irlanda', 'Francia y Bélgica', 'Italia y Turquía', 'España y Portugal'), q(1, '¿Cuántas Eurocopas había ganado España antes de 2024?', '3', '2', '4', '1')],
+    ucl: [q(0, '¿Qué club tiene más Champions League?', 'Real Madrid', 'AC Milan', 'Barcelona', 'Bayern Múnich'), q(0, '¿Cómo se le dice al trofeo de la Champions por sus grandes asas?', 'La Orejona', 'La Gloriosa', 'La Grandota', 'La Dorada'), q(0, '¿Qué club ganó la Champions 2024?', 'Real Madrid', 'Borussia Dortmund', 'Manchester City', 'PSG'), q(0, '¿Qué club ganó su primera Champions en 2025?', 'PSG', 'Arsenal', 'Inter de Milán', 'Newcastle'), q(0, '¿En qué estadio juega el Real Madrid?', 'Santiago Bernabéu', 'Camp Nou', 'Metropolitano', 'San Siro'), q(1, '¿Contra quién ganó el PSG la final de 2025?', 'Inter de Milán', 'Barcelona', 'Arsenal', 'Real Madrid'), q(1, '¿Quién es el máximo goleador de la historia de la Champions?', 'Cristiano Ronaldo', 'Lionel Messi', 'Robert Lewandowski', 'Raúl'), q(1, '¿Qué club ganó la final de 2005 en Estambul remontando un 0-3?', 'Liverpool', 'AC Milan', 'Chelsea', 'Manchester United'), q(1, '¿Cuántas Champions tiene el AC Milan?', '7', '5', '6', '4'), q(1, '¿En qué estadio se jugó la final de 2024?', 'Wembley', 'Estadio Atatürk', 'Stade de France', 'Allianz Arena'), q(1, '¿Contra quién ganó el Real Madrid la final de 2024?', 'Borussia Dortmund', 'Liverpool', 'Bayern Múnich', 'Inter de Milán'), q(1, '¿Qué club ganó la primera Copa de Europa, en 1956?', 'Real Madrid', 'Benfica', 'AC Milan', 'Ajax'), q(1, '¿Qué club holandés ganó tres Copas de Europa seguidas en los años 70?', 'Ajax', 'PSV', 'Feyenoord', 'AZ'), q(1, '¿Qué club le ganó la final de 2015 a la Juventus de Arturo Vidal?', 'Barcelona', 'Real Madrid', 'Bayern Múnich', 'Chelsea')],
+    lib: [q(0, '¿Qué club chileno ganó la Copa Libertadores?', 'Colo-Colo', 'Universidad de Chile', 'Universidad Católica', 'Cobreloa'), q(0, '¿En qué año ganó Colo-Colo la Copa Libertadores?', '1991', '1973', '1981', '2011'), q(0, '¿Qué club argentino es el "Rey de Copas", con 7 Libertadores?', 'Independiente', 'Boca Juniors', 'River Plate', 'Racing'), q(0, '¿En qué ciudad se jugó la final River-Boca de 2018?', 'Madrid', 'Buenos Aires', 'Lima', 'Santiago'), q(0, '¿De qué continente son los clubes que juegan la Libertadores?', 'América', 'Europa', 'Asia', 'África'), q(1, '¿Contra quién ganó Colo-Colo la final de 1991?', 'Olimpia', 'Boca Juniors', 'Nacional', 'São Paulo'), q(1, '¿Quién fue el técnico de Colo-Colo campeón en 1991?', 'Mirko Jozić', 'Arturo Salah', 'Claudio Borghi', 'Gustavo Benítez'), q(1, '¿Qué club chileno jugó la final de 1993 contra São Paulo?', 'Universidad Católica', 'Colo-Colo', 'Cobreloa', 'Unión Española'), q(1, '¿Qué club chileno jugó dos finales seguidas, en 1981 y 1982?', 'Cobreloa', 'Colo-Colo', 'Universidad de Chile', 'O\'Higgins'), q(1, '¿Qué club ganó la Libertadores 2024?', 'Botafogo', 'Atlético Mineiro', 'Flamengo', 'River Plate'), q(1, '¿Qué club chileno jugó la final de 1975?', 'Unión Española', 'Colo-Colo', 'Universidad de Chile', 'Palestino'), q(1, '¿Qué club uruguayo ganó la Libertadores en 1960, 1961, 1966, 1982 y 1987?', 'Peñarol', 'Nacional', 'Defensor Sporting', 'Danubio'), q(1, '¿De qué país es el club Olimpia?', 'Paraguay', 'Uruguay', 'Bolivia', 'Ecuador'), q(1, '¿Cómo se conoce a la Copa Libertadores?', 'La Gloria Eterna', 'La Orejona', 'La Copa del Rey', 'La Gran Copa')],
+    chi: [q(0, '¿Qué club tiene más títulos del fútbol chileno?', 'Colo-Colo', 'Universidad de Chile', 'Universidad Católica', 'Cobreloa'), q(0, '¿Cómo se llama el estadio de Colo-Colo?', 'Monumental David Arellano', 'Santa Laura', 'Estadio Nacional', 'El Teniente'), q(0, '¿Qué partido es el Superclásico del fútbol chileno?', 'Colo-Colo vs U. de Chile', 'U. Católica vs Cobreloa', 'Everton vs Wanderers', 'Colo-Colo vs Palestino'), q(0, '¿De qué ciudad es Everton?', 'Viña del Mar', 'Valparaíso', 'Concepción', 'La Serena'), q(0, '¿De qué ciudad es Cobreloa?', 'Calama', 'Antofagasta', 'Iquique', 'Copiapó'), q(0, '¿Cómo se apoda a la Universidad Católica?', 'Los Cruzados', 'Los Albos', 'Los Azules', 'Los Leones'), q(0, '¿Qué apodo tiene Colo-Colo?', 'El Cacique', 'El Ballet Azul', 'Los Cruzados', 'Los Caturros'), q(1, '¿Qué club es el más antiguo en actividad de Chile, fundado en 1892?', 'Santiago Wanderers', 'Colo-Colo', 'Everton', 'Unión Española'), q(1, '¿Qué club de Talcahuano fue campeón en 2023?', 'Huachipato', 'Deportes Concepción', 'Fernández Vial', 'Naval'), q(1, '¿Quién superó en 2019 el récord de goles de Chamaco Valdés en el torneo chileno?', 'Esteban Paredes', 'Héctor Tapia', 'Lucas Barrios', 'Humberto Suazo'), q(1, '¿En qué año se fundó Colo-Colo?', '1925', '1927', '1937', '1950'), q(1, '¿Qué club es apodado "los Dragones Celestes"?', 'Deportes Iquique', 'O\'Higgins', 'Huachipato', 'Audax Italiano'), q(1, '¿Qué club de Rancagua ganó el torneo Apertura 2013?', 'O\'Higgins', 'Rangers', 'Cobresal', 'Unión La Calera'), q(1, '¿Qué club es apodado "los Hispanos"?', 'Unión Española', 'Audax Italiano', 'Palestino', 'Santiago Morning'), q(1, '¿Qué club usa los colores de la bandera palestina?', 'Palestino', 'Unión Española', 'Audax Italiano', 'Magallanes'), q(1, '¿Qué club de la ciudad de El Salvador ganó el Clausura 2015?', 'Cobresal', 'Cobreloa', 'Deportes Copiapó', 'Coquimbo Unido')]
+  };
+
+  /* ---------- temas ---------- */
+  var TOPICS = [{
+    id: 'paises',
+    n: 'Países',
+    col: '#2a72c9',
+    ic: 'globo',
+    d: 'Capitales, ciudades, continentes y lugares famosos',
+    gen: genPais
+  }, {
+    id: 'banderas',
+    n: 'Banderas',
+    col: '#c0392b',
+    ic: 'bandera',
+    d: '¿De qué país es cada bandera?',
+    gen: genFlag
+  }, {
+    id: 'geo',
+    n: 'Geografía',
+    col: '#3e9c4a',
+    ic: 'monte',
+    d: 'Islas, penínsulas, volcanes, bahías y más'
+  }, {
+    id: 'jug',
+    n: 'Jugadores de fútbol',
+    col: '#e0752e',
+    ic: 'camiseta',
+    cc: '#2a72c9',
+    d: 'Cracks de Chile y del mundo'
+  }, {
+    id: 'clubes',
+    n: 'Clubes de fútbol',
+    col: '#6c46c9',
+    ic: 'escudo',
+    d: 'Camisetas, insignias, estadios y países'
+  }, {
+    id: 'sel',
+    n: 'Selecciones',
+    col: '#b3261e',
+    ic: 'camiseta',
+    cc: '#d52b1e',
+    d: 'Uniformes, apodos, escudos y títulos'
+  }, {
+    id: 'mund',
+    n: 'Mundiales',
+    col: '#a87b00',
+    ic: 'copa',
+    cc: '#ffc928',
+    d: 'Sedes, campeones y momentos históricos'
+  }, {
+    id: 'ca',
+    n: 'Copa América',
+    col: '#1f6fb2',
+    ic: 'copa',
+    cc: '#dfe5ee',
+    d: 'El torneo de selecciones más antiguo'
+  }, {
+    id: 'euro',
+    n: 'Eurocopa',
+    col: '#22407f',
+    ic: 'copa',
+    cc: '#c9d6f0',
+    d: 'Campeones y finales de Europa'
+  }, {
+    id: 'ucl',
+    n: 'Champions League',
+    col: '#0b1f4b',
+    ic: 'orejona',
+    d: 'Los grandes clubes de Europa'
+  }, {
+    id: 'lib',
+    n: 'Copa Libertadores',
+    col: '#0f7a52',
+    ic: 'copa',
+    cc: '#ffd23f',
+    d: 'La Gloria Eterna de Sudamérica'
+  }, {
+    id: 'chi',
+    n: 'Torneo chileno',
+    col: '#d52b1e',
+    ic: 'balon',
+    d: 'Clubes, estadios y campeones de Chile'
+  }];
+  TOPICS.forEach(function (t) {
+    return t.qs = Q[t.id] || [];
+  });
+  var NQ = 6;
+  function icon(T, x, y, s) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(0,0,0,.35)';
+    ctx.lineJoin = 'round';
+    var k = T.ic;
+    if (k === 'globo') {
+      ell(0, 0, 32, 32, '#3a86ff', 1);
+      ctx.fillStyle = '#2ec27e';
+      ctx.beginPath();
+      ctx.ellipse(-10, -8, 12, 16, .4, 0, 7);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(12, 10, 10, 13, -.3, 0, 7);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(14, -16, 7, 5, 0, 0, 7);
+      ctx.fill();
+    } else if (k === 'bandera') {
+      ctx.fillStyle = '#ddd';
+      ctx.fillRect(-30, -34, 5, 70);
+      drawFlag('cl', -25, -32, 58, 38);
+    } else if (k === 'monte') {
+      ctx.beginPath();
+      ctx.moveTo(-36, 28);
+      ctx.lineTo(-6, -30);
+      ctx.lineTo(24, 28);
+      ctx.closePath();
+      ctx.fillStyle = '#7a5c3e';
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-6, -30);
+      ctx.lineTo(-15, -12);
+      ctx.lineTo(3, -12);
+      ctx.closePath();
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(6, 28);
+      ctx.lineTo(24, -6);
+      ctx.lineTo(40, 28);
+      ctx.closePath();
+      ctx.fillStyle = '#5b8c3a';
+      ctx.fill();
+      ctx.stroke();
+    } else if (k === 'balon') {
+      ell(0, 0, 30, 30, '#fff', 1);
+      ctx.beginPath();
+      for (var i = 0; i < 5; i++) {
+        var a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+        ctx.lineTo(Math.cos(a) * 11, Math.sin(a) * 11);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#222';
+      ctx.fill();
+      for (var _i = 0; _i < 5; _i++) {
+        var _a = -Math.PI / 2 + _i * Math.PI * 2 / 5;
+        ell(Math.cos(_a) * 25, Math.sin(_a) * 25, 6, 6, '#222');
+      }
+    } else if (k === 'escudo') {
+      ctx.beginPath();
+      ctx.moveTo(-26, -30);
+      ctx.lineTo(26, -30);
+      ctx.lineTo(26, 0);
+      ctx.quadraticCurveTo(26, 24, 0, 34);
+      ctx.quadraticCurveTo(-26, 24, -26, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#ffd23f';
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#6c46c9';
+      ctx.fillRect(-8, -30, 16, 52);
+      ctx.save();
+      ctx.translate(0, -8);
+      star(10);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.restore();
+    } else if (k === 'camiseta') {
+      ctx.beginPath();
+      ctx.moveTo(-14, -30);
+      ctx.lineTo(-36, -18);
+      ctx.lineTo(-28, -2);
+      ctx.lineTo(-20, -6);
+      ctx.lineTo(-20, 32);
+      ctx.lineTo(20, 32);
+      ctx.lineTo(20, -6);
+      ctx.lineTo(28, -2);
+      ctx.lineTo(36, -18);
+      ctx.lineTo(14, -30);
+      ctx.quadraticCurveTo(0, -20, -14, -30);
+      ctx.closePath();
+      ctx.fillStyle = T.cc;
+      ctx.fill();
+      ctx.stroke();
+      txt('10', 0, 8, 24, '#fff');
+    } else if (k === 'copa') trophy(0, 22, .52, T.cc);else if (k === 'orejona') {
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#c9d2df';
+      ctx.beginPath();
+      ctx.ellipse(-26, -6, 14, 24, 0, 0, 7);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(26, -6, 14, 24, 0, 0, 7);
+      ctx.stroke();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(0,0,0,.3)';
+      ctx.beginPath();
+      ctx.moveTo(-18, -30);
+      ctx.lineTo(18, -30);
+      ctx.quadraticCurveTo(16, 10, 0, 14);
+      ctx.quadraticCurveTo(-16, 10, -18, -30);
+      ctx.fillStyle = '#e6ebf2';
+      ctx.fill();
+      ctx.stroke();
+      box(-14, 14, 28, 18, 4, '#c9d2df');
+    }
+    ctx.restore();
+  }
+
+  /* =========================================================
+     ESTADO
+     ========================================================= */
+  var P = [{
+    name: 'Jugador 1',
+    ch: 0,
+    lv: 1
+  }, {
+    name: 'Jugador 2',
+    ch: 1,
+    lv: 0
+  }];
+  var fresh = [1, 1];
+  var MODES = ['Por turnos', 'Los dos a la vez', 'Un jugador'];
+  var MODED = ['Juegan uno después del otro con el mismo control', 'Pantalla dividida: un control (o lado del teclado) para cada uno', 'Una sola persona elige temas y gana estrellas'];
+  var LV = ['Fácil · 6 a 8 años', 'Difícil · 9 años o más'];
+  var G = {
+    hl: [],
+    newRec: [],
+    recFrom: 'title',
+    mode: 0,
+    sel: 0,
+    topic: 0,
+    turn: 0,
+    chooser: 0,
+    rounds: [],
+    best: {},
+    lastWin: {},
+    cur: null,
+    last: 0,
+    rec: false,
+    mg: null,
+    endT: 0,
+    used: new Set()
+  };
+  var scene = 'title',
+    st = 0,
+    sf = 0,
+    paused = false,
+    ps = 0;
+  var solo = function solo() {
+      return G.mode === 2;
+    },
+    duo = function duo() {
+      return G.mode === 1;
+    };
+  var curP = function curP() {
+    return solo() ? 0 : (G.chooser + G.turn) % 2;
+  };
+  var soloStars = function soloStars(v) {
+    return v >= 350 ? 3 : v >= 250 ? 2 : v >= 150 ? 1 : 0;
+  };
+  var tot = function tot(i) {
+    return solo() ? Object.values(G.best).reduce(function (a, b) {
+      return a + b;
+    }, 0) : G.rounds.reduce(function (s, r) {
+      return s + r.sc[i];
+    }, 0);
+  };
+  var stars = function stars(i) {
+    return solo() ? Object.values(G.best).reduce(function (a, b) {
+      return a + soloStars(b);
+    }, 0) : G.rounds.reduce(function (s, r) {
+      return s + (r.sc[i] >= r.sc[1 - i] ? 1 : 0);
+    }, 0);
+  };
+  function go(s) {
+    scene = s;
+    st = 0;
+    if (s === 'roundEnd') {
+      S.fan();
+      burst(W / 2, PORT ? H * .3 : 260, 90);
+    }
+    if (s === 'final') {
+      S.fan();
+      rain(160);
+    }
+  }
+  function buildRound(T, lv) {
+    var nGen = T.gen ? T.id === 'banderas' ? 4 : 3 : 0,
+      need = NQ - nGen;
+    var prim = T.qs.filter(function (x) {
+        return x.d === lv;
+      }),
+      sec = T.qs.filter(function (x) {
+        return x.d !== lv;
+      });
+    var freshQ = function freshQ(a) {
+      return shuffle(a.filter(function (x) {
+        return !G.used.has(x.q);
+      }));
+    };
+    var list = [].concat(_toConsumableArray(freshQ(prim)), _toConsumableArray(freshQ(sec)));
+    if (list.length < need) {
+      T.qs.forEach(function (x) {
+        return G.used.delete(x.q);
+      });
+      list = [].concat(_toConsumableArray(freshQ(prim)), _toConsumableArray(freshQ(sec)));
+    }
+    var chosen = list.slice(0, need);
+    chosen.forEach(function (x) {
+      return G.used.add(x.q);
+    });
+    var seen = new Set();
+    var tries = 0;
+    while (chosen.length < NQ && tries++ < 200) {
+      var g = T.gen(lv),
+        key = g.q + g.o[0];
+      if (!seen.has(key) && !G.used.has(key)) {
+        seen.add(key);
+        G.used.add(key);
+        chosen.push(g);
+      }
+    }
+    return shuffle(chosen).map(function (x) {
+      return _objectSpread(_objectSpread({}, x), {}, {
+        ord: shuffle([0, 1, 2, 3])
+      });
+    });
+  }
+
+  /* =========================================================
+     TRIVIA (pantalla completa o media pantalla)
+     ========================================================= */
+  function Quiz(pl, side, qs) {
+    var half = side >= 0;
+    var LIM = pl.lv ? 25 : 30,
+      N = qs.length;
+    var i = 0,
+      sel = 0,
+      t = LIM,
+      stt = 'ask',
+      fb = 0,
+      pick_ = -1,
+      ok = 0,
+      tapOk = false;
+    var o = {
+      done: false,
+      score: 0,
+      endText: ''
+    };
+    /* dónde va cada cosa según la pantalla */
+    function lay() {
+      if (!PORT) {
+        if (half) {
+          var X0 = side * 640;
+          return {
+            r: [X0, 0, 640, H],
+            cx: X0 + 320,
+            bar: [X0 + 20, 82, 600, 10],
+            q: [X0 + 20, 100, 600, 196],
+            flag: [X0 + 38, 138, 180, 120],
+            qt: [X0 + 420, 198, 370],
+            qt0: [X0 + 320, 198, 560],
+            qs: [25, 29, 33],
+            ans: function ans(k) {
+              return [X0 + 20, 310 + k * 90, 600, 78];
+            },
+            lab: 42,
+            rad: 25,
+            as: [30, 24],
+            tx: 330,
+            tw: 480,
+            fy: 700,
+            fs: 30
+          };
+        }
+        return {
+          r: [0, 0, W, H],
+          cx: W / 2,
+          bar: [140, 90, 1000, 14],
+          q: [140, 116, 1000, 220],
+          flag: [176, 151, 225, 150],
+          qt: [780, 226, 640],
+          qt0: [640, 226, 930],
+          qs: [34, 40, 46],
+          ans: function ans(k) {
+            return [140 + (k & 1) * 510, 358 + (k >> 1) * 124, 490, 108];
+          },
+          lab: 54,
+          rad: 30,
+          as: [36, 28],
+          tx: 280,
+          tw: 370,
+          fy: 652,
+          fs: 44
+        };
+      }
+      if (half) {
+        var y0 = side * H / 2,
+          hh = H / 2,
+          top = y0 + 78,
+          _qh = Math.min(200, hh * .3),
+          _ay = top + 18 + _qh + 14,
+          _ah = Math.min(110, (y0 + hh - 76 - _ay - 12) / 2);
+        return {
+          r: [0, y0, W, hh],
+          cx: W / 2,
+          bar: [24, top, W - 48, 10],
+          q: [24, top + 18, W - 48, _qh],
+          flag: [44, top + 18 + _qh / 2 - 60, 180, 120],
+          qt: [W / 2 + 120, top + 18 + _qh / 2, 400],
+          qt0: [W / 2, top + 18 + _qh / 2, W - 90],
+          qs: [24, 27, 30],
+          ans: function ans(k) {
+            return [24 + (k & 1) * (W / 2 - 18), _ay + (k >> 1) * (_ah + 12), W / 2 - 30, _ah];
+          },
+          lab: 34,
+          rad: 20,
+          as: [26, 21],
+          tx: 0,
+          tw: W / 2 - 100,
+          fy: y0 + hh - 40,
+          fs: 28,
+          grid: true
+        };
+      }
+      var qh = 330,
+        ay = 128 + qh + 26,
+        ah = Math.min(150, (H - 120 - ay - 3 * 18) / 4);
+      return {
+        r: [0, 0, W, H],
+        cx: W / 2,
+        bar: [30, 100, W - 60, 14],
+        q: [30, 128, W - 60, qh],
+        flag: [W / 2 - 120, 150, 240, 160],
+        qt: [W / 2, 128 + qh - 70, W - 100],
+        flagTop: true,
+        qt0: [W / 2, 128 + qh / 2, W - 100],
+        qs: [32, 36, 40],
+        ans: function ans(k) {
+          return [30, ay + k * (ah + 18), W - 60, ah];
+        },
+        lab: 54,
+        rad: 30,
+        as: [36, 30],
+        tx: W / 2 + 10,
+        tw: W - 200,
+        fy: H - 62,
+        fs: 40
+      };
+    }
+    function answer(k) {
+      var qq = qs[i],
+        L = lay();
+      pick_ = k;
+      var right = k >= 0 && qq.ord[k] === 0;
+      if (right) {
+        ok++;
+        o.score += 50 + Math.round(t / LIM * 30);
+        S.ok();
+        burst(L.cx, L.q[1] + L.q[3] / 2, 30);
+      } else S.bad();
+      stt = right ? 'good' : 'bad';
+      fb = right ? 1.3 : 2.6;
+    }
+    o.update = function (dt, I0) {
+      if (o.done) return;
+      var I = _objectSpread(_objectSpread({}, I0), {}, {
+        pok: I0.pok || tapOk
+      });
+      tapOk = false;
+      if (stt === 'ask') {
+        t -= dt;
+        if (half && !PORT) {
+          if (I.pup) {
+            sel = (sel + 3) % 4;
+            S.move();
+          }
+          if (I.pdown) {
+            sel = (sel + 1) % 4;
+            S.move();
+          }
+        } else if (PORT && !half) {
+          if (I.pup) {
+            sel = (sel + 3) % 4;
+            S.move();
+          }
+          if (I.pdown) {
+            sel = (sel + 1) % 4;
+            S.move();
+          }
+        } else {
+          if (I.pleft || I.pright) {
+            sel ^= 1;
+            S.move();
+          }
+          if (I.pup || I.pdown) {
+            sel ^= 2;
+            S.move();
+          }
+        }
+        if (I.pok) answer(sel);else if (t <= 0) answer(-1);
+      } else {
+        fb -= dt;
+        if (fb <= 0 || I.pok && fb < (stt === 'good' ? .9 : 1.8)) {
+          i++;
+          if (i >= N) {
+            o.done = true;
+            o.endText = "".concat(ok, " de ").concat(N, " correctas");
+            ok >= N / 2 ? S.win() : S.ok();
+          } else {
+            stt = 'ask';
+            t = LIM;
+            sel = 0;
+            pick_ = -1;
+          }
+        }
+      }
+    };
+    o.draw = function () {
+      var T = TOPICS[G.topic],
+        L = lay(),
+        _L$r = _slicedToArray(L.r, 4),
+        rx = _L$r[0],
+        ry = _L$r[1],
+        rw = _L$r[2],
+        rh = _L$r[3];
+      if (!half) grad(T.col, '#0b1830');else {
+        var g = ctx.createLinearGradient(0, ry, 0, ry + rh);
+        g.addColorStop(0, T.col);
+        g.addColorStop(1, '#0b1830');
+        ctx.fillStyle = g;
+        ctx.fillRect(rx, ry, rw, rh);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.05)';
+      for (var y = ry + 120; y < ry + rh; y += 56) for (var x = rx + (y - ry) / 56 % 2 * 60; x < rx + rw; x += 120) ctx.fillRect(x, y, 112, 50);
+      var qq = qs[Math.min(i, N - 1)];
+      var correctTxt = qq.of ? '' : qq.o[0];
+      if (half) halfHud(pl, L.r, ["".concat(o.score, " pts"), "".concat(Math.min(i + 1, N), "/").concat(N)]);else hud(pl, ["Puntos ".concat(o.score), PORT ? "".concat(Math.min(i + 1, N), " de ").concat(N) : "Pregunta ".concat(Math.min(i + 1, N), " de ").concat(N)]);
+      _callSpread(bar, void 0, _toConsumableArray(L.bar).concat([stt === 'ask' ? t / LIM : 0, t < 8 ? '#ff4d6d' : '#ffd23f']));
+      _callSpread(box, void 0, _toConsumableArray(L.q).concat([half ? 26 : 30, '#fff', 'rgba(0,0,0,.15)']));
+      var sz = qq.q.length > 95 ? L.qs[0] : qq.q.length > 60 ? L.qs[1] : L.qs[2];
+      if (qq.f) {
+        _callSpread(drawFlag, void 0, [qq.f].concat(_toConsumableArray(L.flag)));
+        wrap(qq.q, L.qt[0], L.qt[1], L.qt[2], L.flagTop ? L.qs[1] : qq.q.length > 60 ? L.qs[0] : L.qs[1], '#1d2b4f');
+      } else wrap(qq.q, L.qt0[0], L.qt0[1], L.qt0[2], sz, '#1d2b4f');
+      var _loop = function _loop(k) {
+        var _L$ans = L.ans(k),
+          _L$ans2 = _slicedToArray(_L$ans, 4),
+          x = _L$ans2[0],
+          y = _L$ans2[1],
+          w = _L$ans2[2],
+          h = _L$ans2[3];
+        var right = qq.ord[k] === 0;
+        var fillC = '#ffffff',
+          ink = '#1d2b4f',
+          stroke = 'rgba(0,0,0,.15)';
+        if (stt !== 'ask') {
+          if (right) {
+            fillC = '#2ec27e';
+            ink = '#fff';
+          } else if (k === pick_) {
+            fillC = '#ff4d6d';
+            ink = '#fff';
+          } else {
+            fillC = 'rgba(255,255,255,.55)';
+          }
+        }
+        var isSel = stt === 'ask' && k === sel && !MOBILE();
+        if (isSel) {
+          stroke = '#ffd23f';
+          box(x - 7, y - 7, w + 14, h + 14, 28, 'rgba(255,210,63,.35)');
+        }
+        box(x, y, w, h, half ? 22 : 26, fillC, stroke, isSel ? 7 : 4);
+        var lx = x + L.lab * (L.grid ? .8 : 1),
+          rad = L.rad;
+        ell(lx, y + h / 2, rad, rad, isSel ? '#ffd23f' : '#e6ecf7');
+        txt('ABCD'[k], lx, y + h / 2 + 2, rad * 1.12, '#1d2b4f');
+        var val = qq.o[qq.ord[k]];
+        var tcx = L.grid ? x + (w + rad * 2 + 10) / 2 + 4 : PORT && !half ? x + (w + L.lab + rad) / 2 : x + L.tx;
+        if (qq.of) {
+          var fh = h - 18,
+            fw = Math.min(fh * 1.5, w - rad * 2 - 40),
+            fh2 = fw / 1.5;
+          drawFlag(val, tcx - fw / 2 + (L.grid ? 0 : 20), y + (h - fh2) / 2, fw, fh2);
+        } else wrap(val, tcx, y + h / 2 + 2, L.grid ? w - rad * 2 - 34 : L.tw, val.length > 24 ? L.as[1] : L.as[0], ink);
+        if (stt === 'ask') hit(x, y, w, h, function () {
+          if (stt === 'ask' && !o.done) {
+            sel = k;
+            answer(k);
+          }
+        });
+      };
+      for (var k = 0; k < 4; k++) {
+        _loop(k);
+      }
+      if (stt !== 'ask') hit(rx, ry, rw, rh, function () {
+        tapOk = true;
+      });
+      var cx = L.cx,
+        fy = L.fy;
+      if (stt === 'good') txt('¡Correcto!', cx, fy, L.fs, '#ffd23f', 'center', ['#14213d', 8]);else if (stt === 'bad') fitTxt(pick_ < 0 ? correctTxt ? "\xA1Tiempo! Era: ".concat(correctTxt) : '¡Tiempo! Era la verde' : correctTxt ? "Casi\u2026 era: ".concat(correctTxt) : 'Casi… era la verde', cx, fy, half ? 28 : 36, rw - 40, '#fff', 'center', ['#14213d', 8]);else if (!half) hint(K('Flechas para elegir  ·  OK para responder', 'Toca tu respuesta'), PORT ? H - 62 : 660);
+    };
+    return o;
+  }
+  function halfHud(pl, r, items) {
+    var _r = _slicedToArray(r, 3),
+      x = _r[0],
+      y = _r[1],
+      w = _r[2],
+      pr = PORT && MOBILE() ? 0 : 0;
+    box(x + 12, y + 12, w - 24, 58, 20, 'rgba(10,20,40,.55)');
+    hero(x + 26, y + 15, 32, 50, pl.ch, 1, 0);
+    fitTxt(pl.name, x + 68, y + 42, 26, PORT ? 240 : w - 380, '#fff', 'left');
+    items.forEach(function (s, i) {
+      return txt(s, x + w - 30 - pr - i * 140, y + 42, 26, '#ffd23f', 'right');
+    });
+  }
+  function hud(pl, items) {
+    var pr = MOBILE() ? 84 : 0;
+    box(16, 12, W - 32 - pr, 66, 22, 'rgba(10,20,40,.55)');
+    hero(34, 18, 34, 52, pl.ch, 1, 0);
+    fitTxt(pl.name, 84, 46, 32, PORT ? 190 : 400, '#fff', 'left');
+    items.forEach(function (s, i) {
+      return txt(s, W - 44 - pr - i * (PORT ? 180 : 300), 46, PORT ? 28 : 32, '#fff', 'right');
+    });
+  }
+  function Pair(a, b) {
+    var o = {
+        done: false,
+        score: 0,
+        sc: [0, 0],
+        endText: ''
+      },
+      s = [a, b];
+    o.update = function (dt, I, Is) {
+      s.forEach(function (m, k) {
+        return m.update(dt, Is[k]);
+      });
+      o.sc = [a.score, b.score];
+      o.score = a.score;
+      if (a.done && b.done && !o.done) {
+        o.done = true;
+        o.endText = '¡Los dos terminaron!';
+      }
+    };
+    o.draw = function () {
+      s.forEach(function (m, k) {
+        var _ref9 = PORT ? [0, k * H / 2, W, H / 2] : [k * 640, 0, 640, H],
+          _ref0 = _slicedToArray(_ref9, 4),
+          x = _ref0[0],
+          y = _ref0[1],
+          w = _ref0[2],
+          h = _ref0[3];
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        m.draw();
+        if (m.done && !o.done) {
+          var cy = y + h / 2;
+          ctx.fillStyle = 'rgba(0,0,0,.6)';
+          ctx.fillRect(x, cy - 65, w, 130);
+          txt(m.endText, x + w / 2, cy - 22, 34, '#ffd23f', 'center', ['#14213d', 8]);
+          txt("".concat(m.score, " puntos \xB7 esperando\u2026"), x + w / 2, cy + 28, 26, '#fff');
+        }
+        ctx.restore();
+      });
+      ctx.fillStyle = '#14213d';
+      if (PORT) ctx.fillRect(0, H / 2 - 4, W, 8);else ctx.fillRect(636, 0, 8, H);
+    };
+    return o;
+  }
+  function startTurn() {
+    var T = TOPICS[G.topic];
+    G.mg = duo() ? Pair(Quiz(P[0], 0, buildRound(T, P[0].lv)), Quiz(P[1], 1, buildRound(T, P[1].lv))) : Quiz(P[curP()], -1, buildRound(T, P[curP()].lv));
+    G.endT = 0;
+    paused = false;
+  }
+
+  /* =========================================================
+     PANTALLAS
+     ========================================================= */
+  function bgWorld() {
+    grad('#123a6b', '#0b1830');
+    ctx.globalAlpha = .1;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    for (var i = 1; i < 8; i++) {
+      ctx.beginPath();
+      ctx.ellipse(W / 2, H / 2, i * (PORT ? 70 : 110), PORT ? 520 : 300, 0, 0, 7);
+      ctx.stroke();
+    }
+    for (var _i2 = -8; _i2 <= 8; _i2++) {
+      ctx.beginPath();
+      ctx.moveTo(0, H / 2 + _i2 * 80);
+      ctx.lineTo(W, H / 2 + _i2 * 80);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  /* botón de volver (solo en celular) */
+  function backBtn(fn) {
+    if (MOBILE()) roundBtn(48, 46, 32, 'back', fn);
+  }
+  function drawTitle() {
+    bgWorld();
+    var flags = ['cl', 'ar', 'br', 'es', 'fr', 'it', 'de', 'jp', 'mx', 'uy', 'pe', 'co', 'gb', 'pt', 'us', 'kr'];
+    var cy = PORT ? H * .5 + 10 : 380,
+      rx = PORT ? 280 : 520,
+      ry = PORT ? Math.min(270, H * .5 - 330) : 250;
+    flags.forEach(function (c, i) {
+      var a = i / flags.length * Math.PI * 2 + now * .15;
+      drawFlag(c, W / 2 + Math.cos(a) * rx - 36, cy + Math.sin(a) * ry - 24, 72, 48);
+    });
+    ctx.save();
+    ctx.translate(W / 2, cy + (PORT ? 0 : 10));
+    ctx.rotate(now * .5);
+    icon({
+      ic: 'balon'
+    }, 0, 0, 2.4);
+    ctx.restore();
+    if (PORT) {
+      txt('Geografía,', W / 2, 140, 84, '#ffd23f', 'center', ['#0b1830', 16]);
+      fitTxt('banderas y fútbol', W / 2, 232, 84, W - 50, '#fff', 'center', ['#0b1830', 16]);
+      fitTxt('12 temas · por turnos, los dos a la vez o solo', W / 2, 300, 30, W - 50, '#cfe3ff');
+      prompt('Toca para empezar', H - 250, 44);
+      button(W / 2 - 220, H - 180, 440, 74, 'Ver mejores puntajes', function () {
+        S.move();
+        G.recFrom = 'title';
+        go('records');
+      }, {
+        fill: 'rgba(11,24,48,.9)',
+        stroke: 'rgba(255,255,255,.5)',
+        ink: '#fff',
+        size: 30
+      });
+    } else {
+      txt('Geografía,', W / 2, 120, 84, '#ffd23f', 'center', ['#0b1830', 16]);
+      txt('banderas y fútbol', W / 2, 210, 92, '#fff', 'center', ['#0b1830', 16]);
+      txt('12 temas de trivia · por turnos, los dos a la vez o solo', W / 2, 288, 30, '#cfe3ff');
+      prompt(K('Presiona OK o Enter para empezar', 'Toca para empezar'), 548);
+      box(W / 2 - 190, 580, 380, 50, 25, 'rgba(11,24,48,.9)', 'rgba(255,255,255,.4)', 3);
+      txt(K('↓  Ver mejores puntajes', 'Ver mejores puntajes'), W / 2, 606, 28, '#fff');
+      hit(W / 2 - 190, 580, 380, 50, function () {
+        S.move();
+        G.recFrom = 'title';
+        go('records');
+      }, 8);
+      if (!MOBILE()) txt('Esc: volver al Universo de Juegos · F: pantalla completa · M: sonido', W / 2, 690, 22, '#fff', 'center', ['rgba(0,0,0,.35)', 5]);
+    }
+    backBtn(toUniverse);
+  }
+  function setupRows() {
+    return solo() ? [0, 1, 2, 3, 7] : [0, 1, 2, 3, 4, 5, 6, 7];
+  }
+  window.typedName = function (e) {
+    if (scene !== 'setup' || sf !== 1 && sf !== 4) return false;
+    var pi = sf === 1 ? 0 : 1;
+    if (e.key === 'Backspace') {
+      P[pi].name = P[pi].name.slice(0, -1);
+      fresh[pi] = 0;
+      e.preventDefault();
+      return true;
+    }
+    if (e.key.length === 1 && /(?:[ 0-9A-Za-z\xAA\xB2\xB3\xB5\xB9\xBA\xBC-\xBE\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u0660-\u0669\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07C0-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0966-\u096F\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09E6-\u09F1\u09F4-\u09F9\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A66-\u0A6F\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AE6-\u0AEF\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B66-\u0B6F\u0B71-\u0B77\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0BE6-\u0BF2\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C66-\u0C6F\u0C78-\u0C7E\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CE6-\u0CEF\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D58-\u0D61\u0D66-\u0D78\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DE6-\u0DEF\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F20-\u0F33\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F-\u1049\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u1090-\u1099\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1369-\u137C\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u17E0-\u17E9\u17F0-\u17F9\u1810-\u1819\u1820-\u1878\u1880-\u1884\u1887-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A16\u1A20-\u1A54\u1A80-\u1A89\u1A90-\u1A99\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B50-\u1B59\u1B83-\u1BA0\u1BAE-\u1BE5\u1C00-\u1C23\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2070\u2071\u2074-\u2079\u207F-\u2089\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2119-\u211D\u2124\u2126\u2128\u212A-\u212D\u212F-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2150-\u2189\u2460-\u249B\u24EA-\u24FF\u2776-\u2793\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2CFD\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2E2F\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u3192-\u3195\u31A0-\u31BF\u31F0-\u31FF\u3220-\u3229\u3248-\u324F\u3251-\u325F\u3280-\u3289\u32B1-\u32BF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA830-\uA835\uA840-\uA873\uA882-\uA8B3\uA8D0-\uA8D9\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA900-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF-\uA9D9\uA9E0-\uA9E4\uA9E6-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA50-\uAA59\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD07-\uDD33\uDD40-\uDD78\uDD8A\uDD8B\uDE80-\uDE9C\uDEA0-\uDED0\uDEE1-\uDEFB\uDF00-\uDF23\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC58-\uDC76\uDC79-\uDC9E\uDCA7-\uDCAF\uDCE0-\uDCF2\uDCF4\uDCF5\uDCFB-\uDD1B\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBC-\uDDCF\uDDD2-\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE40-\uDE48\uDE60-\uDE7E\uDE80-\uDE9F\uDEC0-\uDEC7\uDEC9-\uDEE4\uDEEB-\uDEEF\uDF00-\uDF35\uDF40-\uDF55\uDF58-\uDF72\uDF78-\uDF91\uDFA9-\uDFAF]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDCFA-\uDD23\uDD30-\uDD39\uDD40-\uDD65\uDD6F-\uDD85\uDE60-\uDE7E\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF27\uDF30-\uDF45\uDF51-\uDF54\uDF70-\uDF81\uDFB0-\uDFCB\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC52-\uDC6F\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD03-\uDD26\uDD36-\uDD3F\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDD0-\uDDDA\uDDDC\uDDE1-\uDDF4\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDEF0-\uDEF9\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC50-\uDC59\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE50-\uDE59\uDE80-\uDEAA\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF30-\uDF3B\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCF2\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC50-\uDC6C\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDF50-\uDF59\uDFB0\uDFC0-\uDFD4]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D\uDD30-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF50-\uDF59\uDF5B-\uDF61\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE96\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD833[\uDCF0-\uDCF9]|\uD834[\uDEC0-\uDED3\uDEE0-\uDEF3\uDF60-\uDF78]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB\uDEF0-\uDEF9]|\uD839[\uDCD0-\uDCEB\uDCF0-\uDCF9\uDDD0-\uDDED\uDDF0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCC7-\uDCCF\uDD00-\uDD43\uDD4B\uDD50-\uDD59]|\uD83B[\uDC71-\uDCAB\uDCAD-\uDCAF\uDCB1-\uDCB4\uDD01-\uDD2D\uDD2F-\uDD3D\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83C[\uDD00-\uDD0C]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])/.test(e.key) && !e.ctrlKey && !e.metaKey) {
+      if (fresh[pi]) {
+        P[pi].name = '';
+        fresh[pi] = 0;
+      }
+      if (P[pi].name.length < 12) P[pi].name += e.key;
+      e.preventDefault();
+      return true;
+    }
+    return false;
+  };
+  function changeMode(d) {
+    G.mode = (G.mode + d + 3) % 3;
+    S.move();
+  }
+  function changeRow(pi, row, d) {
+    if (row === 1) {
+      P[pi].ch = (P[pi].ch + d + CH.length) % CH.length;
+      if (!solo() && P[pi].ch === P[1 - pi].ch) P[pi].ch = (P[pi].ch + d + CH.length) % CH.length;
+      S.move();
+    }
+    if (row === 2) {
+      P[pi].lv ^= 1;
+      S.move();
+    }
+  }
+  function startGame() {
+    P.forEach(function (p, i) {
+      if (!p.name.trim()) p.name = 'Jugador ' + (i + 1);
+    });
+    if (!solo() && P[0].ch === P[1].ch) P[1].ch = (P[0].ch + 1) % CH.length;
+    G.rounds = [];
+    G.best = {};
+    G.lastWin = {};
+    G.chooser = 0;
+    S.ok();
+    go('topics');
+  }
+  function editName(pi) {
+    sf = 1 + pi * 3;
+    askName("Nombre del jugador ".concat(pi + 1), fresh[pi] ? '' : P[pi].name, function (v) {
+      P[pi].name = v.slice(0, 12);
+      fresh[pi] = 0;
+    });
+  }
+  function updSetup(I) {
+    var rows = setupRows();
+    var idx = rows.indexOf(sf);
+    if (idx < 0) {
+      sf = 0;
+      idx = 0;
+    }
+    if (I.pdown) {
+      sf = rows[(idx + 1) % rows.length];
+      S.move();
+    }
+    if (I.pup) {
+      sf = rows[(idx + rows.length - 1) % rows.length];
+      S.move();
+    }
+    if (I.pleft || I.pright) {
+      var d = I.pright ? 1 : -1;
+      if (sf === 0) changeMode(d);else if (sf < 7) changeRow(sf < 4 ? 0 : 1, (sf - 1) % 3, d);
+    }
+    if (I.pok) {
+      if (sf === 7) startGame();else {
+        var r = setupRows();
+        sf = r[r.indexOf(sf) + 1];
+        S.move();
+      }
+    }
+    if (I.pback) go('title');
+  }
+  /* fila con flechas ◀ ▶ que se pueden tocar */
+  function arrowsRow(x, y, w, h, f, onL, onR) {
+    var show = f || MOBILE();
+    if (show) {
+      txt('◀', x + 32, y + h / 2 + 2, 30, '#ffb703');
+      txt('▶', x + w - 32, y + h / 2 + 2, 30, '#ffb703');
+    }
+    hit(x, y, w / 2, h, onL);
+    hit(x + w / 2, y, w / 2, h, onR);
+  }
+  function drawSetup() {
+    bgWorld();
+    var mob = MOBILE();
+    txt('¿Quiénes juegan?', W / 2, PORT ? 104 : 46, 50, '#fff', 'center', ['#0b1830', 10]);
+    var fm = sf === 0 && !mob,
+      mb = PORT ? [30, 140, W - 60, 96] : [290, 84, 700, 72];
+    _callSpread(box, void 0, _toConsumableArray(mb).concat([36, fm ? '#fff4c2' : 'rgba(255,255,255,.92)', fm ? '#ffb703' : null, 6]));
+    txt(MODES[G.mode], W / 2, mb[1] + (PORT ? 36 : 28), 34, '#173b6c');
+    fitTxt(mob && G.mode === 1 ? 'Pantalla dividida: cada uno toca su mitad' : mob && G.mode === 0 ? 'Juegan uno después del otro en el mismo celular' : MODED[G.mode], W / 2, mb[1] + (PORT ? 70 : 56), 18, mb[2] - 140, '#5b6b80');
+    if (fm || mob) {
+      txt('◀', mb[0] + 40, mb[1] + mb[3] / 2, 32, '#ffb703');
+      txt('▶', mb[0] + mb[2] - 40, mb[1] + mb[3] / 2, 32, '#ffb703');
+    }
+    hit(mb[0], mb[1], mb[2] / 2, mb[3], function () {
+      return changeMode(-1);
+    });
+    hit(mb[0] + mb[2] / 2, mb[1], mb[2] / 2, mb[3], function () {
+      return changeMode(1);
+    });
+    var who = solo() ? [0] : [0, 1],
+      n = who.length;
+    var top = PORT ? 262 : 172,
+      avail = H - top - 170,
+      chh = PORT ? Math.min(400, (avail - (n - 1) * 24) / n) : 400;
+    who.forEach(function (i) {
+      var p = P[i],
+        Cc = CH[p.ch];
+      var x = PORT ? 30 : solo() ? 390 : 110 + i * 560,
+        y = PORT ? top + i * (chh + 24) + (n === 1 ? (avail - chh) / 2 : 0) : 172,
+        w = PORT ? W - 60 : 500;
+      box(x, y, w, chh, 34, '#fff', Cc.c, 8);
+      var rx, rw, ry0, rh, gap;
+      if (PORT) {
+        var _hs = Math.min(130, chh * .42);
+        ell(x + 95, y + chh / 2 + _hs / 2 + 6, 60, 10, 'rgba(0,0,0,.1)');
+        hero(x + 95 - _hs / 2, y + chh / 2 - _hs / 2 - Math.abs(Math.sin(now * 3 + i)) * 10, _hs, _hs, p.ch, 1, now * 5);
+        txt("Jugador ".concat(i + 1), x + 95, y + 30, 20, '#5b6b80', 'center', null, 600);
+        rx = x + 186;
+        rw = w - 206;
+        gap = 10;
+        rh = Math.min(84, (chh - 36 - 2 * gap) / 3);
+        ry0 = y + (chh - (3 * rh + 2 * gap)) / 2;
+      } else {
+        ell(x + w / 2, y + 112, 80, 14, 'rgba(0,0,0,.1)');
+        hero(x + w / 2 - 48, y + 12 - Math.abs(Math.sin(now * 3 + i)) * 10, 96, 96, p.ch, 1, now * 5);
+        rx = x + 24;
+        rw = w - 48;
+        ry0 = y + 128;
+        rh = 76;
+        gap = 12;
+      }
+      var vals = [p.name + (sf === 1 + i * 3 && !mob && Math.floor(now * 2) % 2 ? '|' : ''), Cc.n, LV[p.lv]];
+      ['Nombre', 'Personaje', 'Nivel'].forEach(function (lab, r) {
+        var ry = ry0 + r * (rh + gap),
+          f = sf === 1 + i * 3 + r && !mob;
+        box(rx, ry, rw, rh, 22, f ? '#fff4c2' : '#f2f5fa', f ? '#ffb703' : 'rgba(0,0,0,.08)', f ? 6 : 3);
+        txt(lab, rx + 20, ry + rh * .26, 19, '#5b6b80', 'left', null, 600);
+        fitTxt(vals[r], rx + rw / 2, ry + rh * .62, 31, rw - 130, '#173b6c');
+        if (r === 0) {
+          if (mob) txt('✎', rx + rw - 30, ry + rh * .6, 28, '#ffb703');
+          hit(rx, ry, rw, rh, function () {
+            return editName(i);
+          });
+        } else if (r > 0) arrowsRow(rx, ry, rw, rh, f, function () {
+          return changeRow(i, r, -1);
+        }, function () {
+          return changeRow(i, r, 1);
+        });
+      });
+      if (duo() && !PORT && !mob) txt(i ? 'Control 2 · o flechas + Enter' : 'Control 1 · o W A S D + Espacio', x + w / 2, y + 386, 19, '#5b6b80', 'center', null, 600);
+    });
+    var f = sf === 7 && !mob,
+      sb = PORT ? [W / 2 - 200, H - 130, 400, 88] : [W / 2 - 170, 590, 340, 72];
+    _callSpread(box, void 0, _toConsumableArray(sb).concat([44, f || mob ? '#ffd23f' : 'rgba(255,255,255,.85)', f ? '#173b6c' : '#fff', 6]));
+    txt('¡A jugar!', W / 2, sb[1] + sb[3] / 2 + 2, PORT ? 40 : 34, '#173b6c');
+    hit.apply(void 0, sb.concat([startGame, 6]));
+    if (!mob) txt('↑ ↓ moverse · ◀ ▶ cambiar · escribe el nombre con el teclado · ' + padsText(), W / 2, 698, 19, '#fff');else if (!PORT) txt('Toca el nombre para escribirlo', W / 2, 698, 19, '#fff');
+    backBtn(function () {
+      return go('title');
+    });
+  }
+
+  /* ---------- elegir tema ---------- */
+  function tileGeo() {
+    if (PORT) {
+      var top = 200,
+        bh = 96,
+        _tg = 14,
+        _tw = (W - 40 - _tg) / 2,
+        _th = Math.min(160, (H - top - bh - 40 - 5 * _tg) / 6);
+      return {
+        tw: _tw,
+        th: _th,
+        pos: function pos(i) {
+          return [20 + i % 2 * (_tw + _tg), top + Math.floor(i / 2) * (_th + _tg)];
+        },
+        btn: function btn(j) {
+          return [20 + j * (_tw + _tg), H - bh - 24, _tw, bh - 10];
+        }
+      };
+    }
+    var tw = 280,
+      th = 146,
+      tg = 18,
+      tx = (W - (4 * tw + 3 * tg)) / 2;
+    return {
+      tw: tw,
+      th: th,
+      pos: function pos(i) {
+        return [tx + i % 4 * (tw + tg), 120 + Math.floor(i / 4) * (th + tg)];
+      },
+      btn: function btn(j) {
+        return [j ? W / 2 + 10 : W / 2 - 350, 622, 340, 64];
+      }
+    };
+  }
+  function pickTopic(i) {
+    S.ok();
+    if (i === 12) go('final');else if (i === 13) {
+      G.recFrom = 'topics';
+      go('records');
+    } else {
+      G.topic = i;
+      G.turn = 0;
+      G.hl = [];
+      G.newRec = [];
+      go('intro');
+    }
+  }
+  function updTopics(I) {
+    var s = G.sel;
+    if (s < 12) {
+      if (I.pleft && s % 4 > 0) {
+        G.sel--;
+        S.move();
+      }
+      if (I.pright && s % 4 < 3) {
+        G.sel++;
+        S.move();
+      }
+      if (I.pup && s >= 4) {
+        G.sel -= 4;
+        S.move();
+      }
+      if (I.pdown) {
+        G.lastCol = s % 4;
+        G.sel = s + 4 < 12 ? s + 4 : s % 4 < 2 ? 12 : 13;
+        S.move();
+      }
+    } else {
+      if (I.pup) {
+        G.sel = 8 + (G.lastCol != null ? G.lastCol : s === 12 ? 1 : 2);
+        S.move();
+      }
+      if (I.pleft && s === 13) {
+        G.sel = 12;
+        G.lastCol = null;
+        S.move();
+      }
+      if (I.pright && s === 12) {
+        G.sel = 13;
+        G.lastCol = null;
+        S.move();
+      }
+    }
+    if (I.pok) pickTopic(G.sel);
+    if (I.pback) go('setup');
+  }
+  window.pointerAt = function () {
+    if (scene === 'play') return !(G.mg && G.mg.done) || paused;
+    return scene === 'topics' || scene === 'setup';
+  };
+  function drawTopics() {
+    bgWorld();
+    var mob = MOBILE(),
+      L = tileGeo(),
+      TW = L.tw,
+      TH_ = L.th;
+    var who = solo() ? [0] : [0, 1];
+    who.forEach(function (k) {
+      var bw = PORT ? solo() ? 360 : 300 : mob ? 340 : 380,
+        x = PORT ? solo() ? W - bw - 16 : k ? W - bw - 16 : 100 : k ? W - bw - 16 : mob ? 96 : 16;
+      box(x, 12, bw, 72, 24, 'rgba(10,20,40,.6)');
+      hero(x + 14, 18, 40, 60, P[k].ch, 1);
+      fitTxt(P[k].name, x + 66, 36, 28, bw - 80, '#fff', 'left');
+      txt("".concat(tot(k), " puntos \xB7 ").concat(stars(k), " \u2605"), x + 66, 64, 24, '#ffd23f', 'left');
+    });
+    txt('Elige un tema', W / 2, PORT ? 128 : 40, 40, '#fff', 'center', ['#0b1830', 8]);
+    fitTxt(solo() ? 'Juega los temas que quieras' : duo() ? 'Elijan el tema y jueguen los dos a la vez' : "Elige: ".concat(P[G.chooser].name), W / 2, PORT ? 172 : 84, 24, W - 40, '#ffd23f');
+    TOPICS.forEach(function (T, i) {
+      var _L$pos = L.pos(i),
+        _L$pos2 = _slicedToArray(_L$pos, 2),
+        x = _L$pos2[0],
+        y = _L$pos2[1],
+        f = G.sel === i && !mob;
+      if (f) box(x - 8, y - 8, TW + 16, TH_ + 16, 28, '#ffd23f');
+      box(x, y, TW, TH_, 22, T.col, 'rgba(255,255,255,.25)', 3);
+      var ic = Math.min(1, TH_ / 146);
+      icon(T, x + 62 * ic, y + TH_ / 2 - 7, (f ? 1.05 + .05 * Math.sin(now * 6) : 1) * ic);
+      ctx.save();
+      ctx.beginPath();
+      rr(x, y, TW, TH_, 22);
+      ctx.clip();
+      var words = T.n.split(' '),
+        two = words.length > 1 && T.n.length > 11,
+        tc = x + 112 * ic + (TW - 112 * ic) / 2 - 4,
+        tw = TW - 112 * ic - 12,
+        ty = y + TH_ / 2 - 7;
+      if (two) {
+        var m = Math.ceil(words.length / 2);
+        fitTxt(words.slice(0, m).join(' '), tc, ty - 16, 28, tw, '#fff', 'center', ['rgba(0,0,0,.3)', 5]);
+        fitTxt(words.slice(m).join(' '), tc, ty + 16, 28, tw, '#fff', 'center', ['rgba(0,0,0,.3)', 5]);
+      } else fitTxt(T.n, tc, ty, 30, tw, '#fff', 'center', ['rgba(0,0,0,.3)', 5]);
+      ctx.restore();
+      var sy = y + TH_ - 24;
+      if (solo()) {
+        var b = G.best[i],
+          n = b != null ? soloStars(b) : 0;
+        for (var j = 0; j < 3; j++) starIcon(tc - 32 + j * 32, sy, 12, b != null && j < n);
+      } else if (G.lastWin[i] != null) {
+        var w = G.lastWin[i];
+        (w === 2 ? [0, 1] : [w]).forEach(function (k, j) {
+          var sx = tc + (w === 2 ? j ? 22 : -22 : 0);
+          ell(sx, sy, 19, 19, '#fff');
+          hero(sx - 13, sy - 16, 26, 30, P[k].ch, 1);
+        });
+      }
+      hit(x, y, TW, TH_, function () {
+        G.sel = i;
+        pickTopic(i);
+      });
+    });
+    ['Ver premiación', 'Mejores puntajes'].forEach(function (lab, j) {
+      var f = G.sel === 12 + j && !mob,
+        _L$btn = L.btn(j),
+        _L$btn2 = _slicedToArray(_L$btn, 4),
+        bx = _L$btn2[0],
+        by = _L$btn2[1],
+        bw = _L$btn2[2],
+        bh = _L$btn2[3];
+      box(bx, by, bw, bh, bh / 2, f || mob && PORT ? '#ffd23f' : 'rgba(255,255,255,.88)', f ? '#fff' : null, 5);
+      fitTxt(lab, bx + bw / 2, by + bh / 2 + 2, 30, bw - 30, '#173b6c');
+      hit(bx, by, bw, bh, function () {
+        G.sel = 12 + j;
+        pickTopic(12 + j);
+      });
+    });
+    if (!PORT) {
+      var T = G.sel < 12 ? TOPICS[G.sel] : null;
+      if (!mob) txt(T ? T.d : G.sel === 12 ? 'Mira quién va ganando y recibe la copa' : 'Los 10 mejores puntajes de todos los temas', W / 2, 604, 22, '#cfe3ff', 'center', null, 600);
+      if (!mob) txt('Flechas: elegir · OK: jugar · Esc: cambiar jugadores o modo', W / 2, 704, 18, 'rgba(255,255,255,.8)');
+    }
+    if (mob) roundBtn(48, 48, 32, 'back', function () {
+      return go('setup');
+    });
+  }
+  function drawIntro() {
+    var T = TOPICS[G.topic],
+      pl = P[curP()],
+      Cc = CH[pl.ch];
+    grad(T.col, '#0b1830');
+    if (PORT) {
+      var y0 = 100,
+        h = H - 330;
+      box(30, y0, W - 60, h, 40, '#fff', Cc.c, 10);
+      icon(T, 100, y0 + 60, .8);
+      fitTxt(T.n, W / 2 + 40, y0 + 60, 42, W - 260, T.col);
+      var _hs2 = Math.min(260, h * .3);
+      ell(W / 2, y0 + 130 + _hs2, 100, 16, 'rgba(0,0,0,.12)');
+      hero(W / 2 - _hs2 * .42, y0 + 130 - Math.abs(Math.sin(now * 3)) * 20, _hs2 * .84, _hs2, pl.ch, 1, now * 5);
+      var y = y0 + 170 + _hs2;
+      txt(solo() ? '¡A jugar,' : 'Turno de', W / 2, y, 34, '#5b6b80', 'center', null, 600);
+      fitTxt(solo() ? pl.name + '!' : pl.name, W / 2, y + 60, 70, W - 120, Cc.c, 'center', ['#173b6c', 4]);
+      txt(LV[pl.lv], W / 2, y + 118, 28, '#5b6b80', 'center', null, 600);
+      wrap(T.d, W / 2, y + 180, W - 140, 28, '#24324a');
+      box(80, y + 230, W - 160, 70, 22, '#f2f5fa');
+      txt("".concat(NQ, " preguntas \xB7 toca tu respuesta"), W / 2, y + 266, 28, '#173b6c');
+      wrap(solo() ? '1 estrella con 150 puntos, 2 con 250 y 3 con 350' : G.turn ? 'Segundo turno de este tema' : 'Primer turno de este tema', W / 2, y0 + h - 44, W - 140, 24, '#8a97a8');
+      prompt('Toca cuando estés listo', H - 140, 40);
+    } else {
+      box(150, 70, 980, 560, 40, '#fff', Cc.c, 10);
+      icon(T, 230, 126, .8);
+      txt(T.n, W / 2, 124, 42, T.col);
+      ell(360, 500, 110, 18, 'rgba(0,0,0,.12)');
+      hero(260, 260 - Math.abs(Math.sin(now * 3)) * 20, 200, 240, pl.ch, 1, now * 5);
+      txt(solo() ? '¡A jugar,' : 'Turno de', 760, 210, 36, '#5b6b80', 'center', null, 600);
+      fitTxt(solo() ? pl.name + '!' : pl.name, 760, 268, 70, 520, Cc.c, 'center', ['#173b6c', 4]);
+      txt(LV[pl.lv], 760, 326, 28, '#5b6b80', 'center', null, 600);
+      wrap(T.d, 760, 392, 540, 28, '#24324a');
+      box(500, 450, 520, 70, 22, '#f2f5fa');
+      txt("".concat(NQ, " preguntas \xB7 ").concat(K('Flechas y OK', 'toca tu respuesta')), 760, 486, 28, '#173b6c');
+      txt(solo() ? '1 estrella con 150 puntos, 2 con 250 y 3 con 350' : G.turn ? 'Segundo turno de este tema' : 'Primer turno de este tema', 760, 570, 24, '#8a97a8', 'center', null, 600);
+      prompt(K('Presiona OK cuando estés listo', 'Toca cuando estés listo'), 676);
+    }
+    if (G.turn === 0) backBtn(function () {
+      return go('topics');
+    });
+  }
+  function drawIntroDuo() {
+    var T = TOPICS[G.topic];
+    grad(T.col, '#0b1830');
+    if (PORT) {
+      fitTxt(T.n, W / 2, 110, 50, W - 160, '#fff', 'center', ['rgba(0,0,0,.35)', 8]);
+      wrap("".concat(T.d, " \xB7 ").concat(NQ, " preguntas cada uno"), W / 2, 172, W - 80, 26, '#fff');
+      var top = 230,
+        ch = Math.min(300, (H - top - 260) / 2);
+      [0, 1].forEach(function (k) {
+        var y = top + k * (ch + 24),
+          p = P[k],
+          Cc = CH[p.ch];
+        box(30, y, W - 60, ch, 34, '#fff', Cc.c, 8);
+        var hs = Math.min(170, ch - 60);
+        hero(60, y + (ch - hs) / 2 - Math.abs(Math.sin(now * 3 + k)) * 12, hs * .88, hs, p.ch, 1, now * 5);
+        var cx = 60 + hs + (W - 90 - hs) / 2;
+        fitTxt(p.name, cx, y + ch / 2 - 40, 46, W - 140 - hs, Cc.c, 'center', ['#173b6c', 3]);
+        txt(LV[p.lv], cx, y + ch / 2 + 6, 24, '#5b6b80', 'center', null, 600);
+        box(cx - 150, y + ch / 2 + 30, 300, 50, 18, '#f2f5fa');
+        txt(k ? 'Juega en la mitad de abajo' : 'Juega en la mitad de arriba', cx, y + ch / 2 + 56, 22, '#173b6c');
+      });
+      wrap('Cada uno toca sus respuestas en su mitad de la pantalla', W / 2, H - 200, W - 100, 26, '#fff');
+      prompt('Toquen cuando estén listos', H - 120, 40);
+    } else {
+      txt(T.n, W / 2, 56, 50, '#fff', 'center', ['rgba(0,0,0,.35)', 8]);
+      txt("".concat(T.d, " \xB7 ").concat(NQ, " preguntas cada uno"), W / 2, 106, 26, '#fff', 'center', null, 600);
+      [0, 1].forEach(function (k) {
+        var x = k ? 670 : 110,
+          p = P[k],
+          Cc = CH[p.ch];
+        box(x, 140, 500, 420, 34, '#fff', Cc.c, 8);
+        hero(x + 175, 160 - Math.abs(Math.sin(now * 3 + k)) * 16, 150, 170, p.ch, k ? -1 : 1, now * 5);
+        fitTxt(p.name, x + 250, 360, 44, 440, Cc.c, 'center', ['#173b6c', 3]);
+        txt(LV[p.lv], x + 250, 404, 24, '#5b6b80', 'center', null, 600);
+        box(x + 30, 432, 440, 108, 22, '#f2f5fa');
+        if (MOBILE()) {
+          txt(k ? 'Mitad derecha' : 'Mitad izquierda', x + 250, 486, 30, '#173b6c');
+        } else {
+          txt(k ? 'Control 2' : 'Control 1', x + 250, 462, 28, '#173b6c');
+          txt(k ? 'o flechas ↑ ↓ + Enter' : 'o W / S + Espacio', x + 250, 504, 26, '#173b6c', 'center', null, 600);
+        }
+      });
+      txt(K('Cada uno responde sus propias preguntas en su mitad de la pantalla', 'Cada uno toca sus respuestas en su mitad de la pantalla'), W / 2, 596, 24, '#fff', 'center', null, 600);
+      prompt(K('Presionen OK cuando estén listos', 'Toquen cuando estén listos'), 660);
+      if (!MOBILE()) txt(padsText(), W / 2, 704, 18, 'rgba(255,255,255,.85)');
+    }
+    if (G.turn === 0) backBtn(function () {
+      return go('topics');
+    });
+  }
+  var PAUSE = ['Continuar', 'Reiniciar este turno', 'Volver a los temas', 'Salir al Universo de Juegos'];
+  function pauseAct(i) {
+    if (i === 0) paused = false;else if (i === 1) startTurn();else if (i === 2) {
+      paused = false;
+      go('topics');
+    } else toUniverse();
+  }
+  function drawPause() {
+    ctx.fillStyle = 'rgba(10,15,30,.93)';
+    ctx.fillRect(0, 0, W, H);
+    hit(0, 0, W, H, function () {});
+    var y0 = PORT ? H / 2 - 230 : 240,
+      bw = PORT ? 560 : 460;
+    txt('Pausa', W / 2, y0 - 80, 80, '#fff');
+    PAUSE.forEach(function (s, i) {
+      var f = i === ps && !MOBILE();
+      button(W / 2 - bw / 2, y0 + i * (PORT ? 116 : 96), bw, PORT ? 92 : 78, s, function () {
+        return pauseAct(i);
+      }, {
+        sel: f,
+        fill: f ? '#ffd23f' : 'rgba(255,255,255,.15)',
+        ink: f ? '#173b6c' : '#fff',
+        size: 34
+      });
+    });
+  }
+  function pauseBtn() {
+    if (!MOBILE() || paused || G.mg && G.mg.done) return;
+    var _ref1 = duo() ? PORT ? [W / 2, H / 2] : [640, H - 40] : [W - 50, 45],
+      _ref10 = _slicedToArray(_ref1, 2),
+      x = _ref10[0],
+      y = _ref10[1];
+    roundBtn(x, y, duo() ? 22 : 32, 'pause', function () {
+      paused = true;
+      ps = 0;
+      S.move();
+    });
+  }
+  function drawResult() {
+    var T = TOPICS[G.topic],
+      k = curP(),
+      pl = P[k],
+      sc = G.cur[k];
+    grad(T.col, '#0b1830');
+    var c = PORT ? H * .38 : 330;
+    hero(W / 2 - 90, c - 170 - Math.abs(Math.sin(now * 5)) * 40, 180, 220, pl.ch, 1, now * 6);
+    txt(G.mg ? G.mg.endText : '', W / 2, c + 110, 40, '#fff', 'center', ['rgba(0,0,0,.4)', 8]);
+    if (PORT) {
+      fitTxt(pl.name, W / 2, c + 190, 64, W - 60, '#fff', 'center', ['#0b1830', 12]);
+      txt("".concat(sc, " puntos"), W / 2, c + 270, 72, '#ffd23f', 'center', ['#0b1830', 12]);
+    } else fitTxt("".concat(pl.name, ": ").concat(sc, " puntos"), W / 2, 520, 72, 1180, '#ffd23f', 'center', ['#0b1830', 12]);
+    var tap = MOBILE() ? 'Toca' : 'OK';
+    prompt(G.turn === 0 ? "".concat(tap, ": ahora juega ").concat(P[1 - k].name) : "".concat(tap, ": ver qui\xE9n gana el tema"), PORT ? H - 120 : 640);
+  }
+  function recBadge() {
+    var L = window.RECORDS ? RECORDS.list('geo') : [];
+    G.newRec.map(function (_ref11) {
+      var _ref12 = _slicedToArray(_ref11, 2),
+        k = _ref12[0],
+        t = _ref12[1];
+      return [k, L.findIndex(function (e) {
+        return e.t === t;
+      })];
+    }).filter(function (_ref13) {
+      var _ref14 = _slicedToArray(_ref13, 2),
+        r = _ref14[1];
+      return r >= 0;
+    }).forEach(function (_ref15, j) {
+      var _ref16 = _slicedToArray(_ref15, 2),
+        k = _ref16[0],
+        r = _ref16[1];
+      var y = PORT ? 130 + j * 62 : 16 + j * 62,
+        x = PORT ? W / 2 - 167 : W - 350;
+      box(x, y, 334, 54, 27, '#ffd23f', '#fff', 4);
+      hero(x + 10, y + 6, 34, 42, P[k].ch, 1);
+      fitTxt("\xA1Puesto ".concat(r + 1, " en Mejores puntajes!"), x + 182, y + 28, 24, 270, '#24324a');
+    });
+  }
+  function drawRoundEnd() {
+    var T = TOPICS[G.topic],
+      tap = K('OK', 'Toca');
+    grad(T.col, '#0b1830');
+    fitTxt(T.n, W / 2, PORT ? 80 : 84, 54, W - 60, '#fff', 'center', ['rgba(0,0,0,.4)', 10]);
+    recBadge();
+    var dy = PORT ? H / 2 - 360 + (G.newRec.length ? 60 : 0) : 0;
+    if (solo()) {
+      var best = G.best[G.topic],
+        n = soloStars(G.last);
+      hero(W / 2 - 80, dy + 150 - Math.abs(Math.sin(now * 5)) * 24, 160, 190, P[0].ch, 1, now * 6);
+      txt(G.mg ? G.mg.endText : '', W / 2, dy + 400, 34, '#fff', 'center', ['rgba(0,0,0,.4)', 8]);
+      txt("".concat(G.last, " puntos"), W / 2, dy + 462, 64, '#ffd23f', 'center', ['#0b1830', 10]);
+      for (var j = 0; j < 3; j++) starIcon(W / 2 - 90 + j * 90, dy + 548, 36, j < n);
+      fitTxt(G.rec ? '¡Nuevo récord!' : best > G.last ? "Tu r\xE9cord sigue siendo ".concat(best, " puntos") : ['¡Sigue intentando!', '¡Bien hecho!', '¡Muy bien!', '¡Increíble, 3 estrellas!'][n], W / 2, dy + 614, 32, W - 60, G.rec ? '#ffd23f' : '#fff');
+      prompt("".concat(tap, ": volver a los temas"), PORT ? H - 110 : 680);
+      return;
+    }
+    var r = G.cur,
+      mx = Math.max(r[0], r[1], 1),
+      cw = PORT ? 310 : 320;
+    [0, 1].forEach(function (k) {
+      var x = PORT ? k ? W / 2 + 15 : W / 2 - 15 - cw : k ? 760 : 200,
+        w0 = r[k] >= r[1 - k],
+        y = dy + 160;
+      box(x, y, cw, 400, 30, 'rgba(255,255,255,.95)', w0 ? '#ffd23f' : null, 8);
+      hero(x + cw / 2 - 60, y + 30 - (w0 ? Math.abs(Math.sin(now * 5)) * 26 : 0), 120, 150, P[k].ch, 1, now * 5);
+      fitTxt(P[k].name, x + cw / 2, y + 220, 36, cw - 30, CH[P[k].ch].c);
+      txt("".concat(r[k], " puntos"), x + cw / 2, y + 270, 40, '#173b6c');
+      bar(x + 40, y + 310, cw - 80, 22, r[k] / mx, CH[P[k].ch].c);
+      if (w0) starIcon(x + cw / 2, y + 370, 24, true);
+    });
+    fitTxt(r[0] === r[1] ? '¡Empate! Estrella para los dos' : "\xA1Estrella para ".concat(P[r[0] > r[1] ? 0 : 1].name, "!"), W / 2, dy + 612, 40, W - 60, '#ffd23f', 'center', ['#0b1830', 8]);
+    prompt("".concat(tap, ": volver a los temas"), PORT ? H - 110 : 680);
+  }
+  /* ---------- mejores puntajes ---------- */
+  function drawRecords(g, sub, hl, back) {
+    grad('#1d1550', '#3a1c71');
+    txt('Mejores puntajes', W / 2, PORT ? 110 : 58, PORT ? 56 : 60, '#ffd23f', 'center', ['#0b0826', 12]);
+    if (PORT) wrap(sub, W / 2, 172, W - 80, 24, '#e5dcff');else txt(sub, W / 2, 110, 26, '#e5dcff', 'center', null, 600);
+    var L = window.RECORDS ? RECORDS.list(g) : [];
+    if (!L.length) {
+      trophy(W / 2, PORT ? H / 2 - 40 : 360, 1.3, 'rgba(255,255,255,.35)');
+      wrap(window.RECORDS && RECORDS.status === 'cargando' ? 'Cargando puntajes…' : 'Todavía no hay puntajes. ¡Juega para estrenar la lista!', W / 2, PORT ? H / 2 + 90 : 470, W - 100, 32, '#fff');
+    }
+    var MED = ['#ffc928', '#d5dbe6', '#d98c4a'];
+    var rh = PORT ? Math.min(80, (H - 230 - 200) / 10) : 50,
+      y0 = PORT ? 226 : 138,
+      x0 = PORT ? 20 : 170,
+      rw = PORT ? W - 40 : 940;
+    L.forEach(function (e, i) {
+      var y = y0 + i * rh,
+        on = hl && hl.includes(e.t),
+        bh = rh - 6;
+      box(x0, y, rw, bh, 18, on ? '#ffd23f' : i % 2 ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.15)');
+      ell(x0 + 36, y + bh / 2, 18, 18, on ? '#fff' : i < 3 ? MED[i] : 'rgba(255,255,255,.25)');
+      txt(String(i + 1), x0 + 36, y + bh / 2 + 2, 24, i < 3 || on ? '#24324a' : '#fff');
+      hero(x0 + 68, y + bh / 2 - 18, 30, 36, e.ch % CH.length, 1);
+      var ink = on ? '#24324a' : '#fff';
+      if (PORT) {
+        fitTxt(e.name, x0 + 114, y + bh * .34, 28, rw - 280, ink, 'left');
+        fitTxt(e.det, x0 + 114, y + bh * .74, 20, rw - 280, on ? '#24324a' : '#cfc6ff', 'left');
+      } else {
+        txt(e.name, x0 + 114, y + 24, 28, ink, 'left');
+        txt(e.det, x0 + 620, y + 24, 22, on ? '#24324a' : '#cfc6ff', 'right', null, 600);
+      }
+      txt("".concat(e.score, " pts"), x0 + rw - 20, y + bh / 2 + 2, 28, on ? '#24324a' : '#ffd23f', 'right');
+    });
+    var s = window.RECORDS ? RECORDS.status : 'local';
+    wrap(s === 'db' ? 'Se guardan en tu cuenta de Claude: se ven desde cualquier pantalla' : s === 'cargando' ? 'Buscando los puntajes guardados…' : 'Se guardan en este navegador', W / 2, PORT ? H - 150 : 650, W - 80, 20, 'rgba(255,255,255,.75)');
+    prompt(MOBILE() ? 'Toca para volver' : back, PORT ? H - 80 : 692);
+    if (MOBILE()) roundBtn(48, 46, 32, 'back', function () {
+      tap[1].ok = true;
+    });
+  }
+  function drawFinal() {
+    grad('#3a1c71', '#d76d77');
+    if (Math.random() < .3) rain(2);
+    var tap = K('OK', 'Toca');
+    txt('Premiación', W / 2, PORT ? 100 : 74, 62, '#fff', 'center', ['#2a1050', 12]);
+    if (solo()) {
+      var n = stars(0),
+        played = Object.keys(G.best).length,
+        medal = n >= 27 ? ['Oro', '#ffc928'] : n >= 15 ? ['Plata', '#d5dbe6'] : ['Bronce', '#d98c4a'];
+      var _msg = played ? "\xA1".concat(P[0].name, ", vas en copa de ").concat(medal[0], "!") : '¡Todavía no juegas ningún tema!';
+      if (PORT) {
+        wrap(_msg, W / 2, 190, W - 80, 42, '#ffd23f');
+        var c = H / 2 + 20;
+        hero(60, c - 210 - Math.abs(Math.sin(now * 4)) * 30, 200, 240, P[0].ch, 1, now * 5);
+        trophy(W - 190, c - 40, 1.5, medal[1]);
+        txt("".concat(tot(0), " puntos"), W / 2, c + 120, 50, '#fff', 'center', ['#2a1050', 8]);
+        txt("".concat(n, " de 36 estrellas \xB7 ").concat(played, " de 12 temas"), W / 2, c + 180, 30, '#ffd23f', 'center', ['#2a1050', 7]);
+        wrap('Oro: 27 estrellas · Plata: 15 · Bronce: el resto', W / 2, c + 240, W - 100, 22, '#fff');
+        prompt("".concat(tap, ": volver a los temas"), H - 100);
+      } else {
+        trophy(W / 2 + 230, 420, 1.7, medal[1]);
+        hero(W / 2 - 330, 240 - Math.abs(Math.sin(now * 4)) * 30, 200, 240, P[0].ch, 1, now * 5);
+        fitTxt(_msg, W / 2, 150, 42, 1180, '#ffd23f', 'center', ['#2a1050', 8]);
+        txt("".concat(tot(0), " puntos"), W / 2 - 230, 530, 44, '#fff', 'center', ['#2a1050', 8]);
+        txt("".concat(n, " de 36 estrellas \xB7 ").concat(played, " de 12 temas"), W / 2 - 230, 584, 30, '#ffd23f', 'center', ['#2a1050', 7]);
+        txt('Oro: 27 estrellas · Plata: 15 · Bronce: el resto', W / 2 + 230, 600, 22, '#fff', 'center', null, 600);
+        prompt("".concat(tap, ": volver a los temas"), 680);
+      }
+      return;
+    }
+    var t0 = tot(0),
+      t1 = tot(1),
+      tie = t0 === t1,
+      w = t0 >= t1 ? 0 : 1;
+    var msg = !G.rounds.length ? '¡Todavía no juegan ningún tema!' : tie ? '¡Empate! Son un gran equipo' : "\xA1".concat(P[w].name, " va ganando la copa!");
+    var dy = PORT ? H / 2 - 340 : 0;
+    if (PORT) {
+      wrap(msg, W / 2, 190, W - 80, 42, '#ffd23f');
+      txt("".concat(G.rounds.length, " temas jugados"), W / 2, 250, 28, '#fff');
+    } else {
+      fitTxt(msg, W / 2, 150, 42, 1180, '#ffd23f', 'center', ['#2a1050', 8]);
+      txt("".concat(G.rounds.length, " temas jugados"), W / 2, 200, 28, '#fff');
+    }
+    trophy(W / 2, dy + 390, PORT ? 1.1 : 1.5);
+    [0, 1].forEach(function (k) {
+      var x = PORT ? k ? W / 2 + 175 : W / 2 - 175 : k ? 900 : 380,
+        top = tie || k === w,
+        bw = PORT ? 300 : 260;
+      box(x - bw / 2, dy + (top ? 470 : 510), bw, top ? 170 : 130, 20, top ? '#ffd23f' : '#c0c8d8');
+      hero(x - 70, dy + (top ? 300 : 340) - Math.abs(Math.sin(now * 4 + k)) * 30, 140, 170, P[k].ch, k ? -1 : 1, now * 5);
+      fitTxt(P[k].name, x, dy + (top ? 506 : 546), 32, bw - 20, '#24324a');
+      txt("".concat(k ? t1 : t0, " pts \xB7 ").concat(stars(k), " \u2605"), x, dy + (top ? 552 : 590), 28, '#24324a');
+    });
+    prompt("".concat(tap, ": volver a los temas"), PORT ? H - 100 : 690);
+  }
+
+  /* ---------- bucle ---------- */
+  function recTurn(k, score) {
+    if (!window.RECORDS) return;
+    var t = Date.now() + k,
+      r = RECORDS.add('geo', {
+        name: P[k].name,
+        score: score,
+        ch: P[k].ch,
+        det: TOPICS[G.topic].n + ' · ' + LV[P[k].lv].split(' · ')[0],
+        t: t
+      });
+    if (r >= 0) {
+      G.hl.push(t);
+      G.newRec.push([k, t]);
+    }
+  }
+  function finishTurn() {
+    var T = G.topic,
+      sc = G.mg;
+    if (duo()) {
+      recTurn(0, sc.sc[0]);
+      recTurn(1, sc.sc[1]);
+    } else recTurn(curP(), sc.score);
+    if (duo()) {
+      G.cur = sc.sc.slice(0, 2);
+      endRound();
+      return;
+    }
+    if (solo()) {
+      G.last = sc.score;
+      var old = G.best[T];
+      G.rec = old != null && G.last > old;
+      G.best[T] = old == null ? G.last : Math.max(old, G.last);
+      go('roundEnd');
+      return;
+    }
+    if (G.turn === 0) G.cur = [0, 0];
+    G.cur[curP()] = sc.score;
+    go('result');
+  }
+  function endRound() {
+    var r = G.cur;
+    G.rounds.push({
+      t: G.topic,
+      sc: r.slice()
+    });
+    G.lastWin[G.topic] = r[0] === r[1] ? 2 : r[0] > r[1] ? 0 : 1;
+    go('roundEnd');
+  }
+  function update(dt, I, Is) {
+    if (scene === 'title') {
+      if (I.pok) {
+        S.ok();
+        sf = 0;
+        go('setup');
+      } else if (I.pdown) {
+        S.move();
+        G.recFrom = 'title';
+        go('records');
+      } else if (I.pback) toUniverse();
+    } else if (scene === 'records') {
+      if ((I.pok || I.pback) && st > .4) {
+        S.ok();
+        go(G.recFrom === 'topics' ? 'topics' : 'title');
+      }
+    } else if (scene === 'setup') updSetup(I);else if (scene === 'topics') updTopics(I);else if (scene === 'intro') {
+      if (I.pok) {
+        S.ok();
+        startTurn();
+        go('play');
+      }
+      if (I.pback && G.turn === 0) go('topics');
+    } else if (scene === 'play') {
+      if (paused) {
+        if (I.pdown) {
+          ps = (ps + 1) % PAUSE.length;
+          S.move();
+        }
+        if (I.pup) {
+          ps = (ps + PAUSE.length - 1) % PAUSE.length;
+          S.move();
+        }
+        if (I.pback) paused = false;else if (I.pok) pauseAct(ps);
+        return;
+      }
+      if (I.pback && !G.mg.done) {
+        paused = true;
+        ps = 0;
+        S.move();
+        return;
+      }
+      G.mg.update(dt, I, Is);
+      if (G.mg.done) {
+        G.endT += dt;
+        if (G.endT > 2.4 || G.endT > .8 && I.pok) finishTurn();
+      }
+    } else if (scene === 'result') {
+      if (I.pok && st > .5) {
+        S.ok();
+        if (G.turn === 0) {
+          G.turn = 1;
+          go('intro');
+        } else endRound();
+      }
+    } else if (scene === 'roundEnd') {
+      if (I.pok && st > .8) {
+        S.ok();
+        if (G.mode === 0) G.chooser ^= 1;
+        go('topics');
+      }
+    } else if (scene === 'final') {
+      if (I.pok && st > 1.2) {
+        S.ok();
+        parts.length = 0;
+        go('topics');
+      }
+      if (I.pback) go('setup');
+    }
+  }
+  function draw() {
+    if (scene === 'title') drawTitle();else if (scene === 'setup') drawSetup();else if (scene === 'topics') drawTopics();else if (scene === 'intro') duo() ? drawIntroDuo() : drawIntro();else if (scene === 'play') {
+      G.mg.draw();
+      if (G.mg.done) {
+        var cy = H / 2;
+        ctx.fillStyle = 'rgba(0,0,0,.6)';
+        ctx.fillRect(0, cy - 65, W, 130);
+        txt(G.mg.endText, W / 2, cy - 15, 52, '#ffd23f', 'center', ['#14213d', 10]);
+        fitTxt(duo() ? "".concat(P[0].name, ": ").concat(G.mg.sc[0], "   \xB7   ").concat(P[1].name, ": ").concat(G.mg.sc[1]) : "".concat(G.mg.score, " puntos"), W / 2, cy + 39, 34, W - 40, '#fff');
+      }
+      pauseBtn();
+      if (paused) drawPause();
+    } else if (scene === 'result') drawResult();else if (scene === 'roundEnd') drawRoundEnd();else if (scene === 'final') drawFinal();else if (scene === 'records') drawRecords('geo', 'Geografía, banderas y fútbol · puntaje de una ronda de 6 preguntas', G.recFrom === 'topics' ? G.hl : null, 'OK o Esc: volver');
+    partsTick(lastDt);
+    if (muted) txt('Sonido apagado (M)', W - 20, H - 20, 18, 'rgba(255,255,255,.8)', 'right');
+  }
+  var last = performance.now(),
+    lastDt = 0;
+  function frame(ts) {
+    var dt = Math.min(.05, Math.max(0, (ts - last) / 1000));
+    last = ts;
+    lastDt = dt;
+    now += dt;
+    st += dt;
+    if (window.MOB) MOB.flush();
+    var _readInput = readInput(),
+      _readInput2 = _slicedToArray(_readInput, 2),
+      I = _readInput2[0],
+      Is = _readInput2[1];
+    try {
+      update(dt, I, Is);
+      ctx.setTransform(R, 0, 0, R, 0, 0);
+      if (window.MOB) MOB.reset();
+      draw();
+    } catch (e) {
+      console.error(e);
+    }
+    requestAnimationFrame(frame);
+  }
+  window.__T = {
+    G: G,
+    go: go,
+    startTurn: startTurn,
+    P: P,
+    TOPICS: TOPICS,
+    buildRound: buildRound,
+    FL: FL,
+    C: C
+  };
+  if (window.RECORDS) RECORDS.load('geo');
+  cv.focus();
+  requestAnimationFrame(frame);
+})();</script>
+</body>
+</html>

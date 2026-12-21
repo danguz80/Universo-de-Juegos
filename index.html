@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Universo de Juegos</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Colección de juegos familiares para jugar en la TV con teclado o controles de juego, uno o dos jugadores. Incluye Expedición Isla Chispa (minijuegos, plataformas y acertijos) y Geografía, banderas y fútbol (trivia de países, banderas, geografía, Mundiales, Copa América, Champions, Libertadores y fútbol chileno).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#120b2e;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Universo de Juegos. Usa las flechas para elegir un juego y Enter para entrar."></canvas>
+<script src="compat.js"></script>
+<script src="movil.js"></script>
+<script src="comun.js"></script>
+<script>function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
+(function () {
+  var GAMES = [{
+    n: ['Expedición', 'Isla Chispa'],
+    d: 'Minijuegos, saltos y acertijos',
+    url: 'isla-chispa.html',
+    c1: '#2ec4b6',
+    c2: '#0f6f8a',
+    art: 'isla'
+  }, {
+    n: ['Geografía, banderas', 'y fútbol'],
+    d: '12 temas de trivia',
+    url: 'geo-futbol.html',
+    c1: '#3a86ff',
+    c2: '#1b3a8a',
+    art: 'geo'
+  }, {
+    n: ['Próximamente'],
+    d: 'Muy pronto, más juegos',
+    url: null,
+    c1: '#6b6f8a',
+    c2: '#3a3d55',
+    art: 'soon'
+  }];
+  var CW = 360,
+    CH_ = 430,
+    GAP = 40,
+    Y0 = 170;
+  /* posición de cada tarjeta: en fila (TV) o una debajo de otra (celular vertical) */
+  function card(i) {
+    if (PORT) {
+      var top = 236,
+        gap = 26,
+        h = Math.min(360, (H - top - 90 - 2 * gap) / 3);
+      return [40, top + i * (h + gap), W - 80, h];
+    }
+    return [(W - (3 * CW + 2 * GAP)) / 2 + i * (CW + GAP), Y0, CW, CH_];
+  }
+  var sel = 0,
+    leaving = 0,
+    target = null;
+  var STARS = Array.from({
+    length: 110
+  }, function () {
+    return [Math.random(), Math.random(), Math.random() * 2 + .6, Math.random() * 6];
+  });
+  function enter(i) {
+    var g = GAMES[i];
+    if (!g.url) {
+      S.bad();
+      return;
+    }
+    var _card = card(i),
+      _card2 = _slicedToArray(_card, 4),
+      x = _card2[0],
+      y = _card2[1],
+      w = _card2[2],
+      h = _card2[3];
+    S.win();
+    burst(x + w / 2, y + h / 2, 60);
+    leaving = .01;
+    target = g.url;
+  }
+  window.pointerAt = function () {
+    return true;
+  };
+  function ball(x, y, r) {
+    ell(x, y, r, r, '#fff');
+    ctx.beginPath();
+    for (var i = 0; i < 5; i++) {
+      var a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+      ctx.lineTo(x + Math.cos(a) * r * .36, y + Math.sin(a) * r * .36);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#222';
+    ctx.fill();
+    for (var _i = 0; _i < 5; _i++) {
+      var _a = -Math.PI / 2 + _i * Math.PI * 2 / 5;
+      ell(x + Math.cos(_a) * r * .83, y + Math.sin(_a) * r * .83, r * .19, r * .19, '#222');
+    }
+  }
+  function art(g, cx, cy) {
+    if (g.art === 'isla') {
+      ell(cx, cy + 70, 150, 34, '#1b8fb0');
+      ell(cx, cy + 50, 120, 42, '#f4d58d');
+      ell(cx, cy + 40, 96, 34, '#5cc85a');
+      ctx.strokeStyle = '#7a4b25';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx + 40, cy + 40);
+      ctx.quadraticCurveTo(cx + 50, cy - 20, cx + 30, cy - 60);
+      ctx.stroke();
+      [-.6, .2, 1, 1.8, 2.6].forEach(function (a) {
+        ctx.save();
+        ctx.translate(cx + 30, cy - 60);
+        ctx.rotate(a);
+        ell(34, 0, 36, 10, '#2e9e48');
+        ctx.restore();
+      });
+      hero(cx - 90, cy - 50 - Math.abs(Math.sin(now * 4)) * 16, 70, 84, 0, 1, now * 5);
+      ctx.save();
+      ctx.translate(cx + 100, cy - 90);
+      ctx.rotate(now);
+      star(18);
+      ctx.fillStyle = '#ffd23f';
+      ctx.fill();
+      ctx.restore();
+    } else if (g.art === 'geo') {
+      var R0 = 86;
+      ell(cx, cy, R0, R0, '#3a86ff');
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R0, 0, 7);
+      ctx.clip();
+      ctx.fillStyle = '#2ec27e';
+      var o = now * 30 % 240;
+      [[-60, -20, 34, 50], [40, 30, 30, 44], [80, -50, 22, 16], [-10, 60, 26, 14]].forEach(function (_ref) {
+        var _ref2 = _slicedToArray(_ref, 4),
+          x = _ref2[0],
+          y = _ref2[1],
+          a = _ref2[2],
+          b = _ref2[3];
+        for (var _i2 = 0, _arr = [-240, 0, 240]; _i2 < _arr.length; _i2++) {
+          var k = _arr[_i2];
+          ctx.beginPath();
+          ctx.ellipse(cx + x + o + k, cy + y, a, b, .3, 0, 7);
+          ctx.fill();
+        }
+      });
+      ctx.restore();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(0,0,0,.25)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, R0, 0, 7);
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(cx + 82, cy + 66);
+      ctx.rotate(now * 2);
+      ball(0, 0, 36);
+      ctx.restore();
+      ctx.fillStyle = '#ddd';
+      ctx.fillRect(cx - 130, cy - 100, 6, 96);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(cx - 124, cy - 98, 66, 22);
+      ctx.fillStyle = '#d52b1e';
+      ctx.fillRect(cx - 124, cy - 76, 66, 22);
+      ctx.fillStyle = '#0039a6';
+      ctx.fillRect(cx - 124, cy - 98, 22, 22);
+      ctx.save();
+      ctx.translate(cx - 113, cy - 87);
+      star(7);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.restore();
+    } else {
+      box(cx - 70, cy - 70, 140, 140, 30, 'rgba(255,255,255,.12)', 'rgba(255,255,255,.45)', 5);
+      txt('?', cx, cy + 6, 110, 'rgba(255,255,255,.7)');
+    }
+  }
+  function draw() {
+    var g0 = ctx.createRadialGradient(W / 2, H * .3, 50, W / 2, H / 2, 900);
+    g0.addColorStop(0, '#3b2a8a');
+    g0.addColorStop(1, '#0d0826');
+    ctx.fillStyle = g0;
+    ctx.fillRect(0, 0, W, H);
+    STARS.forEach(function (_ref3) {
+      var _ref4 = _slicedToArray(_ref3, 4),
+        x = _ref4[0],
+        y = _ref4[1],
+        r = _ref4[2],
+        p = _ref4[3];
+      ctx.globalAlpha = .4 + .4 * Math.sin(now * 2 + p);
+      ell(x * W, y * H, r, r, '#fff');
+    });
+    ctx.globalAlpha = 1;
+    if (PORT) {
+      txt('Universo', W / 2, 70, 76, '#ffd23f', 'center', ['#1a0f45', 14]);
+      txt('de Juegos', W / 2, 138, 66, '#ffd23f', 'center', ['#1a0f45', 12]);
+    } else txt('Universo de Juegos', W / 2, 74, 76, '#ffd23f', 'center', ['#1a0f45', 14]);
+    txt(K('Elige un juego', 'Toca un juego para entrar'), W / 2, PORT ? 196 : 136, 30, '#e5dcff');
+    GAMES.forEach(function (g, i) {
+      var _card3 = card(i),
+        _card4 = _slicedToArray(_card3, 4),
+        x0 = _card4[0],
+        y0 = _card4[1],
+        cw = _card4[2],
+        chh = _card4[3],
+        f = i === sel && !MOBILE(),
+        bob = f ? -12 - 4 * Math.sin(now * 4) : 0,
+        x = x0,
+        y = y0 + (PORT ? 0 : bob);
+      if (f) box(x - 10, y - 10, cw + 20, chh + 20, 40, '#ffd23f');
+      var gr = ctx.createLinearGradient(0, y, 0, y + chh);
+      gr.addColorStop(0, g.c1);
+      gr.addColorStop(1, g.c2);
+      box(x, y, cw, chh, 32, gr, 'rgba(255,255,255,.35)', 4);
+      hit(x, y, cw, chh, function () {
+        sel = i;
+        enter(i);
+      });
+      ctx.save();
+      ctx.beginPath();
+      rr(x, y, cw, chh, 32);
+      ctx.clip();
+      if (PORT) {
+        var k = Math.min(1, chh / 330);
+        ctx.save();
+        ctx.translate(x + 150, y + chh / 2 + 10 * k);
+        ctx.scale(k, k);
+        art(g, 0, -10);
+        ctx.restore();
+        ctx.restore();
+        var tx = x + 300 + (cw - 300) / 2,
+          tw = cw - 320;
+        g.n.forEach(function (l, j) {
+          return fitTxt(l, tx, y + chh / 2 - 40 + j * 42 - (g.n.length - 1) * 21, 38, tw, '#fff', 'center', ['rgba(0,0,0,.35)', 7]);
+        });
+        fitTxt(g.d, tx, y + chh / 2 + 20, 22, tw, 'rgba(255,255,255,.9)');
+        if (g.url) {
+          box(tx - 80, y + chh / 2 + 44, 160, 46, 23, '#ffd23f');
+          txt('Jugar', tx, y + chh / 2 + 68, 28, '#173b6c');
+        }
+        return;
+      }
+      art(g, x + cw / 2, y + 140);
+      ctx.restore();
+      g.n.forEach(function (l, k) {
+        return fitTxt(l, x + cw / 2, y + 296 + k * 42 - (g.n.length - 1) * 21, 38, cw - 40, '#fff', 'center', ['rgba(0,0,0,.35)', 7]);
+      });
+      txt(g.d, x + cw / 2, y + 352, 22, 'rgba(255,255,255,.9)', 'center', null, 600);
+      if (g.url) {
+        box(x + cw / 2 - 80, y + 374, 160, 42, 21, f || MOBILE() ? '#ffd23f' : 'rgba(255,255,255,.2)');
+        txt('Jugar', x + cw / 2, y + 396, 26, f || MOBILE() ? '#173b6c' : '#fff');
+      }
+    });
+    if (!MOBILE()) {
+      prompt('← → elegir juego  ·  OK o Enter para entrar', 652);
+      txt('F: pantalla completa · M: sonido · ' + padsText(), W / 2, 700, 18, 'rgba(255,255,255,.75)');
+    } else txt('Para jugar en la TV, usa el teclado o un control', W / 2, H - 34, 22, 'rgba(255,255,255,.7)', 'center', null, 600);
+    partsTick(lastDt);
+    if (leaving) {
+      ctx.fillStyle = "rgba(13,8,38,".concat(Math.min(1, leaving * 2.5), ")");
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (muted) txt('Sonido apagado (M)', W - 20, H - 20, 18, 'rgba(255,255,255,.8)', 'right');
+  }
+  function update(dt, I) {
+    if (leaving) {
+      leaving += dt;
+      if (leaving > .45 && target) {
+        var t = target;
+        target = null;
+        location.href = t;
+      }
+      return;
+    }
+    if (I.pleft && sel > 0) {
+      sel--;
+      S.move();
+    }
+    if (I.pright && sel < 2) {
+      sel++;
+      S.move();
+    }
+    if (I.pok) enter(sel);
+  }
+  var last = performance.now(),
+    lastDt = 0;
+  function frame(ts) {
+    var dt = Math.min(.05, Math.max(0, (ts - last) / 1000));
+    last = ts;
+    lastDt = dt;
+    now += dt;
+    if (window.MOB) MOB.flush();
+    var _readInput = readInput(),
+      _readInput2 = _slicedToArray(_readInput, 1),
+      I = _readInput2[0];
+    try {
+      update(dt, I);
+      ctx.setTransform(R, 0, 0, R, 0, 0);
+      if (window.MOB) MOB.reset();
+      draw();
+    } catch (e) {
+      console.error(e);
+    }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('pageshow', function () {
+    leaving = 0;
+    target = null;
+  });
+  window.__T = {
+    get sel() {
+      return sel;
+    }
+  };
+  cv.focus();
+  requestAnimationFrame(frame);
+})();</script>
+</body>
+</html>
