@@ -70,6 +70,17 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   addEventListener('keydown', function (e) {
     if (ARROWS[e.keyCode] || /^Arrow/.test(e.key || '')) M.setPointer(false);
   }, true);
+  var touched = false;
+  /* ¿pantalla táctil de verdad? (entonces se usa el teclado del celular para escribir) */
+  M.isTouch = function () {
+    return force || touchDev || touched;
+  };
+  addEventListener('touchstart', function () {
+    touched = true;
+  }, {
+    passive: true,
+    capture: true
+  });
   addEventListener('touchstart', function () {
     if (!M.on) {
       M.on = true;
@@ -262,4 +273,163 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   M.typing = function () {
     return !!box;
   };
+
+  /* ---------- teclado en pantalla para escribir nombres en la TV ----------
+     Se maneja con las flechas y OK (control remoto o joystick) o apuntando con el puntero.
+     VKB.open(título, texto, alCambiar) igual que askName. El juego llama VKB.update(I) mientras VKB.on()
+     y VKB.draw(ctx, W, H) después de dibujar. */
+  var ROWS = ['ABCDEFGHIJ'.split(''), 'KLMNÑOPQRS'.split(''), 'TUVWXYZÁÉÍ'.split(''), 'ÓÚ01234567'.split(''), [['8', 1], ['9', 1], ['Espacio', 3, ' '], ['⌫ Borrar', 2, 'del'], ['✓ Listo', 3, 'ok']]].map(function (r) {
+    var c = 0;
+    return r.map(function (k) {
+      var _ref = Array.isArray(k) ? k : [k, 1],
+        _ref2 = _slicedToArray(_ref, 3),
+        l = _ref2[0],
+        w = _ref2[1],
+        v = _ref2[2];
+      var o = {
+        l: l,
+        w: w,
+        v: v || l,
+        c: c
+      };
+      c += w;
+      return o;
+    });
+  });
+  var kb = null;
+  var vkbType = function vkbType(ch) {
+    if (!kb) return;
+    if (ch === 'del') kb.val = kb.val.slice(0, -1);else if (ch === 'ok') {
+      var v = kb.val.trim();
+      var f = kb.fn;
+      kb = null;
+      if (v) f(v);
+      return;
+    } else if (kb.val.length < 12) kb.val = kb.val.length ? kb.val + ch.toLowerCase() : ch;
+    kb.fn(kb.val);
+  };
+  window.VKB = {
+    on: function on() {
+      return !!kb;
+    },
+    open: function open(title, cur, fn) {
+      kb = {
+        title: title,
+        val: cur || '',
+        fn: fn,
+        r: 0,
+        k: 0,
+        t: 0
+      };
+    },
+    close: function close() {
+      if (kb) vkbType('ok');
+    },
+    update: function update(I) {
+      if (!kb) return;
+      var row = ROWS[kb.r],
+        col = row[kb.k].c;
+      var pick = function pick(r) {
+        var R = ROWS[r];
+        var best = 0;
+        R.forEach(function (x, i) {
+          if (x.c <= col && col < x.c + x.w) best = i;
+        });
+        return best;
+      };
+      if (I.pleft) kb.k = (kb.k + row.length - 1) % row.length;
+      if (I.pright) kb.k = (kb.k + 1) % row.length;
+      if (I.pup) {
+        kb.r = (kb.r + ROWS.length - 1) % ROWS.length;
+        kb.k = pick(kb.r);
+      }
+      if (I.pdown) {
+        kb.r = (kb.r + 1) % ROWS.length;
+        kb.k = pick(kb.r);
+      }
+      if (I.pok) vkbType(ROWS[kb.r][kb.k].v);else if (I.pback) vkbType('ok');
+    },
+    draw: function draw(c, W, H) {
+      if (!kb) return;
+      var F = '"Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+      var kw = Math.min(96, (W - 80) / 10),
+        kh = kw * .78,
+        gap = 8,
+        bw = kw * 10,
+        x0 = (W - bw) / 2;
+      var ph = 196 + ROWS.length * kh,
+        y0 = Math.max(10, (H - ph) / 2),
+        py = y0;
+      c.save();
+      c.fillStyle = 'rgba(8,14,30,.78)';
+      c.fillRect(0, 0, W, H);
+      var rr = function rr(x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      };
+      rr(x0 - 24, py, bw + 48, ph, 26);
+      c.fillStyle = '#fff';
+      c.fill();
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = '#173b6c';
+      c.font = "800 30px ".concat(F);
+      c.fillText(kb.title, W / 2, py + 36);
+      rr(x0, py + 64, bw, 64, 16);
+      c.fillStyle = '#fff6d6';
+      c.fill();
+      c.lineWidth = 4;
+      c.strokeStyle = '#ffb703';
+      c.stroke();
+      var blink = (Date.now() / 500 | 0) % 2 ? '|' : ' ';
+      c.fillStyle = '#173b6c';
+      c.font = "800 38px ".concat(F);
+      c.fillText((kb.val || '') + blink, W / 2, py + 98);
+      var ky = py + 150;
+      if (window.hit) hit(0, 0, W, H, function () {});
+      ROWS.forEach(function (R, r) {
+        return R.forEach(function (k, i) {
+          var x = x0 + k.c * kw + gap / 2,
+            y = ky + r * kh,
+            w = k.w * kw - gap,
+            h = kh - gap,
+            sel = kb && r === kb.r && i === kb.k;
+          rr(x, y, w, h, 12);
+          c.fillStyle = sel ? '#ffd23f' : k.v === 'ok' ? '#2ec27e' : k.v === 'del' ? '#ffd9d9' : '#e8eefb';
+          c.fill();
+          if (sel) {
+            c.lineWidth = 5;
+            c.strokeStyle = '#173b6c';
+            c.stroke();
+          }
+          c.fillStyle = k.v === 'ok' && !sel ? '#fff' : '#173b6c';
+          c.font = "800 ".concat(k.w > 1 ? 26 : 32, "px ").concat(F);
+          c.fillText(k.l, x + w / 2, y + h / 2 + 2);
+          if (window.hit) hit(x, y, w, h, function () {
+            kb && (kb.r = r, kb.k = i);
+            vkbType(k.v);
+          });
+        });
+      });
+      c.fillStyle = '#5a6b86';
+      c.font = "700 20px ".concat(F);
+      c.fillText('Flechas para elegir · OK para escribir · Atrás o «Listo» para terminar', W / 2, py + ph - 22);
+      c.restore();
+    }
+  };
+  /* con un teclado de verdad también se puede escribir mientras está abierto */
+  addEventListener('keydown', function (e) {
+    if (!kb) return;
+    var ch = null;
+    if (e.key === 'Backspace') ch = 'del';else if (e.key && e.key.length === 1 && /[A-Za-zÀ-ÿÑñ0-9 ]/.test(e.key) && !e.ctrlKey && !e.metaKey) ch = e.key.toUpperCase();
+    if (ch == null) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    vkbType(ch);
+  }, true);
 })();

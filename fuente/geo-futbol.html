@@ -396,7 +396,7 @@ function startGame() {
   if (!solo() && P[0].ch === P[1].ch) P[1].ch = (P[0].ch + 1) % CH.length;
   G.rounds = []; G.best = {}; G.lastWin = {}; G.chooser = 0; S.ok(); go('topics');
 }
-function editName(pi) { sf = 1 + pi * 3; askName(`Nombre del jugador ${pi + 1}`, fresh[pi] ? '' : P[pi].name, v => { P[pi].name = v.slice(0, 12); fresh[pi] = 0; }); }
+function editName(pi) { sf = 1 + pi * 3; (window.MOB && !MOB.isTouch() && window.VKB ? VKB.open : askName)(`Nombre del jugador ${pi + 1}`, fresh[pi] ? '' : P[pi].name, v => { P[pi].name = v.slice(0, 12); fresh[pi] = 0; }); }
 function updSetup(I) {
   const rows = setupRows(); let idx = rows.indexOf(sf); if (idx < 0) { sf = 0; idx = 0; }
   if (I.pdown) { sf = rows[(idx + 1) % rows.length]; S.move(); }
@@ -408,6 +408,7 @@ function updSetup(I) {
   }
   if (I.pok) {
     if (sf === 7) startGame();
+    else if ((sf === 1 || sf === 4) && window.VKB) { S.ok(); editName(sf === 1 ? 0 : 1); }
     else { const r = setupRows(); sf = r[r.indexOf(sf) + 1]; S.move(); }
   }
   if (I.pback) go('title');
@@ -461,7 +462,7 @@ function drawSetup() {
   box(...sb, 44, f || mob ? '#ffd23f' : 'rgba(255,255,255,.85)', f ? '#173b6c' : '#fff', 6);
   txt('¡A jugar!', W / 2, sb[1] + sb[3] / 2 + 2, PORT ? 40 : 34, '#173b6c');
   hit(...sb, startGame, 6);
-  if (!mob) txt('↑ ↓ moverse · ◀ ▶ cambiar · escribe el nombre con el teclado · ' + padsText(), W / 2, 698, 19, '#fff');
+  if (!mob) txt('↑ ↓ moverse · ◀ ▶ cambiar · OK en el nombre para escribirlo · ' + padsText(), W / 2, 698, 19, '#fff');
   else if (!PORT) txt('Toca el nombre para escribirlo', W / 2, 698, 19, '#fff');
   backBtn(() => go('title'));
 }
@@ -786,6 +787,7 @@ function endRound() {
 }
 const { HOME, homeReset, homeUpd, homeDraw, holdToPause, holdDraw } = makeHome({ get ctx() { return ctx; }, get now() { return now; }, get W() { return W; }, get H() { return H; }, box, txt, S, MOBILE, toUniverse });
 function update(dt, I, Is) {
+  if (window.VKB && VKB.on()) { VKB.update(I); return; }
   if (scene !== 'play' && homeUpd(I, scene === 'setup' ? sf === setupRows()[0] : scene === 'topics' ? G.sel < 4 : true)) return;
   if (scene === 'title') { if (I.pok) { S.ok(); sf = 0; go('setup'); } else if (I.pdown) { S.move(); G.recFrom = 'title'; go('records'); } else if (I.pback) toUniverse(); }
   else if (scene === 'records') { if ((I.pok || I.pback) && st > .4) { S.ok(); go(G.recFrom === 'topics' ? 'topics' : 'title'); } }
@@ -837,7 +839,7 @@ function frame(ts) {
   const dt = Math.min(.05, Math.max(0, (ts - last) / 1000)); last = ts; lastDt = dt; now += dt; st += dt;
   if (window.MOB) MOB.flush();
   const [I, Is] = readInput();
-  try { update(dt, I, Is); ctx.setTransform(R, 0, 0, R, 0, 0); if (window.MOB) MOB.reset(); draw(); } catch (e) { console.error(e); }
+  try { update(dt, I, Is); ctx.setTransform(R, 0, 0, R, 0, 0); if (window.MOB) MOB.reset(); draw(); if (window.VKB) VKB.draw(ctx, W, H); } catch (e) { console.error(e); }
   requestAnimationFrame(frame);
 }
 window.__T = { G, go, startTurn, P, TOPICS, buildRound, FL, C, get scene() { return scene; }, get paused() { return paused; } };

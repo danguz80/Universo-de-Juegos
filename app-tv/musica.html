@@ -885,7 +885,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function editName(pi) {
     sf = 1 + pi * 3;
-    askName("Nombre del jugador ".concat(pi + 1), fresh[pi] ? '' : P[pi].name, function (v) {
+    (window.MOB && !MOB.isTouch() && window.VKB ? VKB.open : askName)("Nombre del jugador ".concat(pi + 1), fresh[pi] ? '' : P[pi].name, function (v) {
       P[pi].name = v.slice(0, 12);
       fresh[pi] = 0;
     });
@@ -910,7 +910,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       if (sf === 0) changeMode(d);else if (sf < 7) changeRow(sf < 4 ? 0 : 1, (sf - 1) % 3, d);
     }
     if (I.pok) {
-      if (sf === 7) startGame();else {
+      if (sf === 7) startGame();else if ((sf === 1 || sf === 4) && window.VKB) {
+        S.ok();
+        editName(sf === 1 ? 0 : 1);
+      } else {
         var r = setupRows();
         sf = r[r.indexOf(sf) + 1];
         S.move();
@@ -1004,7 +1007,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     _callSpread(box, void 0, _toConsumableArray(sb).concat([44, f || mob ? '#ffd23f' : 'rgba(255,255,255,.85)', f ? '#173b6c' : '#fff', 6]));
     txt('¡A jugar!', W / 2, sb[1] + sb[3] / 2 + 2, PORT ? 40 : 34, '#173b6c');
     hit.apply(void 0, sb.concat([startGame, 6]));
-    if (!mob) txt('↑ ↓ moverse · ◀ ▶ cambiar · escribe el nombre con el teclado · ' + padsText(), W / 2, 698, 19, '#fff');else if (!PORT) txt('Toca el nombre para escribirlo', W / 2, 698, 19, '#fff');
+    if (!mob) txt('↑ ↓ moverse · ◀ ▶ cambiar · OK en el nombre para escribirlo · ' + padsText(), W / 2, 698, 19, '#fff');else if (!PORT) txt('Toca el nombre para escribirlo', W / 2, 698, 19, '#fff');
     backBtn(function () {
       return go('title');
     });
@@ -1563,6 +1566,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     holdToPause = _makeHome.holdToPause,
     holdDraw = _makeHome.holdDraw;
   function update(dt, I, Is) {
+    if (window.VKB && VKB.on()) {
+      VKB.update(I);
+      return;
+    }
     if (scene !== 'play' && homeUpd(I, scene === 'setup' ? sf === setupRows()[0] : scene === 'topics' ? G.sel < 4 : true)) return;
     if (scene === 'title') {
       if (I.pok) {
@@ -1669,6 +1676,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       ctx.setTransform(R, 0, 0, R, 0, 0);
       if (window.MOB) MOB.reset();
       draw();
+      if (window.VKB) VKB.draw(ctx, W, H);
     } catch (e) {
       console.error(e);
     }
