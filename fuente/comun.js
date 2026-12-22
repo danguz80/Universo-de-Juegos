@@ -153,6 +153,8 @@ function readInput() {
   }
   const I = {};
   for (const a of ACTS) { I[a] = Is[0][a] || Is[1][a]; I['p' + a] = Is[0]['p' + a] || Is[1]['p' + a]; }
+  /* con solo un joystick no hay teclas ni clics: el sonido se enciende al primer botón del control */
+  if ((!AC || AC.state === 'suspended') && ACTS.some(a => I['p' + a])) audioInit();
   return [I, Is];
 }
 const padsText = () => padN ? `${padN} control${padN > 1 ? 'es' : ''} de juego detectado${padN > 1 ? 's' : ''}` : 'Sin controles de juego: aprieta un botón del control para que aparezca';

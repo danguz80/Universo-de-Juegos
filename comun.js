@@ -456,6 +456,10 @@ function readInput() {
     I[_a] = Is[0][_a] || Is[1][_a];
     I['p' + _a] = Is[0]['p' + _a] || Is[1]['p' + _a];
   }
+  /* con solo un joystick no hay teclas ni clics: el sonido se enciende al primer botón del control */
+  if ((!AC || AC.state === 'suspended') && ACTS.some(function (a) {
+    return I['p' + a];
+  })) audioInit();
   return [I, Is];
 }
 var padsText = function padsText() {

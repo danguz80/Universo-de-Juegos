@@ -165,6 +165,8 @@ function readInput() {
   for (let k = 2; k < pads.length; k++) for (const a of ACTS) if (pads[k][a]) Is[1][a] = true;
   const I = {};
   for (const a of ACTS) { I[a] = Is[0][a] || Is[1][a]; I['p' + a] = Is[0]['p' + a] || Is[1]['p' + a]; }
+  /* con solo un joystick no hay teclas ni clics: el sonido se enciende al primer botón del control */
+  if ((!AC || AC.state === 'suspended') && ACTS.some(a => I['p' + a])) audioInit();
   return [I, Is];
 }
 

@@ -476,11 +476,15 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
         I[_a2] = Is[0][_a2] || Is[1][_a2];
         I['p' + _a2] = Is[0]['p' + _a2] || Is[1]['p' + _a2];
       }
+      /* con solo un joystick no hay teclas ni clics: el sonido se enciende al primer botón del control */
     } catch (err) {
       _iterator4.e(err);
     } finally {
       _iterator4.f();
     }
+    if ((!AC || AC.state === 'suspended') && ACTS.some(function (a) {
+      return I['p' + a];
+    })) audioInit();
     return [I, Is];
   }
 
