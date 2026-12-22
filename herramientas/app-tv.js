@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'app-tv');
 const SITE = 'https://danguz80.github.io/Universo-de-Juegos/';
-const SKIP = new Set(['control.html']);
+const SKIP = new Set([]);
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT);
 const files = fs.readdirSync(ROOT).filter(f => /\.(html|js|png)$/.test(f) && !SKIP.has(f));
 for (const f of files) {
