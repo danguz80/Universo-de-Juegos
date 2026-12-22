@@ -927,7 +927,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     th: 0,
     col: '#3e9c4a',
     d: 'Corre, salta sobre las babosas y junta monedas hasta la bandera.',
-    how: '← → caminar  ·  ↑ o OK saltar',
+    how: '← → caminar  ·  ↑ o OK saltar (salta hacia adelante)',
     x: 150,
     y: 470
   }, {
@@ -976,7 +976,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     th: 1,
     col: '#c23b22',
     d: 'El último desafío: cruza el volcán hasta la bandera.',
-    how: '← → caminar  ·  ↑ o OK saltar',
+    how: '← → caminar  ·  ↑ o OK saltar (salta hacia adelante)',
     x: 1170,
     y: 460
   }];
@@ -1494,7 +1494,11 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       rescore();
     }
     function phys(p, In, dt) {
-      var tgt = ((In.right ? 1 : 0) - (In.left ? 1 : 0)) * (p.pl.lv ? 340 : 300);
+      /* salto hacia adelante: si se salta sin apretar ← →, el personaje avanza solo hacia donde mira
+         hasta que aterriza (así se cruzan los precipicios con el control remoto, que no aprieta dos botones a la vez) */
+      var dir = (In.right ? 1 : 0) - (In.left ? 1 : 0);
+      if (dir || p.on) p.auto = 0;
+      var tgt = (dir || p.auto || 0) * (p.pl.lv ? 340 : 300);
       p.vx += (tgt - p.vx) * Math.min(1, dt * 10);
       if (tgt) p.face = Math.sign(tgt);
       p.co -= dt;
@@ -1503,6 +1507,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
         p.vy = -930;
         p.co = 0;
         p.on = 0;
+        if (!dir) p.auto = p.face;
         S.jump();
       }
       if (!(In.up || In.ok) && p.vy < 0) p.vy += 2600 * dt;
@@ -4054,6 +4059,9 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   }
   var hot = window.claude && window.claude.hot;
   window.__T = {
+    G: G,
+    go: go,
+    startTurn: startTurn,
     get scene() {
       return scene;
     },

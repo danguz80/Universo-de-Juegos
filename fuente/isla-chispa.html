@@ -294,13 +294,13 @@ const QH = [
 
 /* ---------- etapas y modos ---------- */
 const STAGES = [
-  { n: 'Bosque Saltarín', k: 'plat', th: 0, col: '#3e9c4a', d: 'Corre, salta sobre las babosas y junta monedas hasta la bandera.', how: '← → caminar  ·  ↑ o OK saltar', x: 150, y: 470 },
+  { n: 'Bosque Saltarín', k: 'plat', th: 0, col: '#3e9c4a', d: 'Corre, salta sobre las babosas y junta monedas hasta la bandera.', how: '← → caminar  ·  ↑ o OK saltar (salta hacia adelante)', x: 150, y: 470 },
   { n: 'Torre de Acertijos', k: 'quiz', col: '#6c46c9', d: 'Responde 5 acertijos antes de que se acabe el tiempo.', how: 'Flechas para elegir  ·  OK para responder', x: 320, y: 300 },
   { n: 'Huerto de la Lluvia', k: 'catch', col: '#e0752e', d: 'Atrapa frutas y estrellas con la canasta. ¡Esquiva las piedras!', how: '← → mover la canasta', x: 500, y: 460 },
   { n: 'Cueva de la Memoria', k: 'mem', col: '#17808a', d: 'Da vuelta las cartas y encuentra todas las parejas.', how: 'Flechas para moverte  ·  OK para dar vuelta', x: 680, y: 290 },
   { n: 'Puente de los Números', k: 'math', col: '#2a72c9', d: 'Cada respuesta correcta pone una tabla del puente. ¡Crúzalo!', how: '← → elegir  ·  OK responder', x: 860, y: 460 },
   { n: 'Templo del Eco', k: 'simon', col: '#b8860b', d: 'Mira la secuencia de colores y repítela con las flechas.', how: 'Repite con  ↑  →  ↓  ←', x: 1030, y: 290 },
-  { n: 'Volcán Final', k: 'plat', th: 1, col: '#c23b22', d: 'El último desafío: cruza el volcán hasta la bandera.', how: '← → caminar  ·  ↑ o OK saltar', x: 1170, y: 460 },
+  { n: 'Volcán Final', k: 'plat', th: 1, col: '#c23b22', d: 'El último desafío: cruza el volcán hasta la bandera.', how: '← → caminar  ·  ↑ o OK saltar (salta hacia adelante)', x: 1170, y: 460 },
 ];
 const LV = ['Fácil · 6 a 8 años', 'Difícil · 9 años o más'];
 const MODES = ['Por turnos', 'Los dos a la vez', 'Un jugador'];
@@ -487,10 +487,14 @@ function Plat(pls, th) {
     if (!all) S.bad(); rescore();
   }
   function phys(p, In, dt) {
-    const tgt = ((In.right ? 1 : 0) - (In.left ? 1 : 0)) * (p.pl.lv ? 340 : 300);
+    /* salto hacia adelante: si se salta sin apretar ← →, el personaje avanza solo hacia donde mira
+       hasta que aterriza (así se cruzan los precipicios con el control remoto, que no aprieta dos botones a la vez) */
+    const dir = (In.right ? 1 : 0) - (In.left ? 1 : 0);
+    if (dir || p.on) p.auto = 0;
+    const tgt = (dir || p.auto || 0) * (p.pl.lv ? 340 : 300);
     p.vx += (tgt - p.vx) * Math.min(1, dt * 10); if (tgt) p.face = Math.sign(tgt);
     p.co -= dt; if (p.on) p.co = .12;
-    if ((In.pup || In.pok) && p.co > 0) { p.vy = -930; p.co = 0; p.on = 0; S.jump(); }
+    if ((In.pup || In.pok) && p.co > 0) { p.vy = -930; p.co = 0; p.on = 0; if (!dir) p.auto = p.face; S.jump(); }
     if (!(In.up || In.ok) && p.vy < 0) p.vy += 2600 * dt;
     p.vy = Math.min(p.vy + 2300 * dt, 1000);
     if (moveX(p, p.vx * dt)) p.vx = 0;
@@ -1528,7 +1532,7 @@ function start(d) {
   requestAnimationFrame(frame);
 }
 const hot = window.claude && window.claude.hot;
-window.__T = { get scene() { return scene; }, get paused() { return paused; } };
+window.__T = { G, go, startTurn, get scene() { return scene; }, get paused() { return paused; } };
 if (hot && hot.snapshot) hot.snapshot(() => ({ P: P.map(p => ({ name: p.name, ch: p.ch, lv: p.lv })), mode: G.mode, fs: G.finalShown, stage: G.stage, res: scene === 'title' || scene === 'setup' ? null : G.res }));
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
 })();
