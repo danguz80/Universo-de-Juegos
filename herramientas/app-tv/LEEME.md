@@ -47,11 +47,17 @@ cd ~/Downloads/Universo-de-Juegos-main/app-tv
 ~/tizen-studio/tools/ide/bin/tizen package -t wgt -s universo -- .
 ```
 
+Cámbiale el nombre al paquete: la instalación falla si el nombre del archivo tiene espacios.
+
 ```bash
-~/tizen-studio/tools/ide/bin/tizen install -n "Universo de Juegos.wgt" -- .
+mv "Universo de Juegos.wgt" universo.wgt
 ```
 
-La app aparece en **Apps** de la TV con el ícono de Universo de Juegos. Si el último comando dice que hay más de un dispositivo, agrega `-s 192.168.1.50:26101` antes del `--`.
+```bash
+~/tizen-studio/tools/ide/bin/tizen install -n universo.wgt -s 192.168.1.50:26101 -- .
+```
+
+La app aparece en **Apps** de la TV con el ícono de Universo de Juegos. En el último comando, `192.168.1.50` es la IP de la TV.
 
 ## Actualizar la app
 
