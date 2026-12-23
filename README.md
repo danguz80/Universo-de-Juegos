@@ -6,6 +6,8 @@ Juegos para jugar en familia en la TV o en el celular:
 - **Geografía, banderas y fútbol**: trivia con 12 temas.
 - **Trivia musical**: 12 temas de teoría musical y oído (notas, notación latina y americana, intervalos, escalas, acordes, acordes de acompañamiento, números romanos, ritmo, nota desafinada, adivinar la nota y más), con sonidos de piano.
 
+También tiene **Tutoriales** (botón bajo los juegos): un curso de teoría musical con diagnóstico, 5 niveles, 15 unidades y 60 lecciones, con pruebas, exámenes y práctica en piano (en pantalla, con el teclado del computador o con un controlador MIDI en Chrome o Edge).
+
 Se juega en: https://danguz80.github.io/Universo-de-Juegos/
 
 ## Archivos
@@ -23,6 +25,15 @@ cd herramientas && npm install && node build.js ../fuente ..
 El banco de preguntas de la trivia está en `fuente/preguntas.js`, con más de 100 preguntas por tema. Cada fila es `[dificultad (0 fácil, 1 difícil), pregunta, respuesta correcta, incorrecta, incorrecta, incorrecta]`. Después de editarlo, copia el archivo a la raíz (o vuelve a correr `build.js`).
 
 Una tarea programada agrega preguntas nuevas a las dos trivias una vez al mes.
+
+## Tutoriales
+
+- `fuente/tutoriales.html`: página y estilos.
+- `fuente/tut-core.js`: teoría, sonido, dibujos animados y generadores de preguntas y ejercicios.
+- `fuente/tut-datos.js`: contenido del curso (niveles, unidades, lecciones y preguntas escritas; la primera alternativa es la correcta).
+- `fuente/tut-app.js`: perfiles, diagnóstico, mapa, pruebas, piano MIDI y navegación.
+
+El avance se guarda en el navegador de cada aparato. Con «Llevar mi avance a otro lugar» se copia a otro mediante un código. La app de TV Samsung (`app-tv/`) todavía no incluye Tutoriales.
 
 ## Controles
 

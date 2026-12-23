@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Universo de Juegos</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Colección de juegos familiares para jugar en la TV con teclado o controles de juego, uno o dos jugadores. Incluye Expedición Isla Chispa (minijuegos, plataformas y acertijos), Geografía, banderas y fútbol (trivia de países, banderas, geografía, Mundiales, Copa América, Champions, Libertadores y fútbol chileno) y Trivia musical (notas, intervalos, escalas, acordes, cifrado, ritmo y oído con sonidos de piano).">
+<meta name="claude:search" content="Colección de juegos familiares para jugar en la TV con teclado o controles de juego, uno o dos jugadores. Incluye Expedición Isla Chispa (minijuegos, plataformas y acertijos), Geografía, banderas y fútbol (trivia de países, banderas, geografía, Mundiales, Copa América, Champions, Libertadores y fútbol chileno) y Trivia musical (notas, intervalos, escalas, acordes, cifrado, ritmo y oído con sonidos de piano). También tiene Tutoriales: un curso de teoría musical por niveles con lecciones animadas, pruebas y práctica en piano.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,7 @@ html,body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="Universo de Juegos. Usa las flechas para elegir un juego y Enter para entrar."></canvas>
+<canvas id="c" tabindex="0" aria-label="Universo de Juegos. Usa las flechas para elegir un juego o Tutoriales y Enter para entrar."></canvas>
 <script src="compat.js"></script>
 <script src="movil.js"></script>
 <script src="comun.js"></script>
@@ -57,7 +57,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     if (PORT) {
       var top = 236,
         gap = 26,
-        h = Math.min(360, (H - top - 90 - 2 * gap) / 3);
+        h = Math.min(360, (H - top - 190 - 2 * gap) / 3);
       return [40, top + i * (h + gap), W - 80, h];
     }
     return [(W - (3 * CW + 2 * GAP)) / 2 + i * (CW + GAP), Y0, CW, CH_];
@@ -72,10 +72,10 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     return [Math.random(), Math.random(), Math.random() * 2 + .6, Math.random() * 6];
   });
   function enter(i) {
-    if (i === 3) {
+    if (i > 2) {
       S.ok();
       leaving = .01;
-      target = 'control.html';
+      target = i === 3 ? 'tutoriales.html' : 'control.html';
       return;
     }
     var g = GAMES[i];
@@ -308,22 +308,25 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
         txt('Jugar', x + cw / 2, y + 396, 26, f || MOBILE() ? '#173b6c' : '#fff');
       }
     });
-    if (!MOBILE()) {
-      /* botón para probar el control: se elige con las flechas (→ desde el último juego, o ↓) y se abre con OK */
-      var fb = sel === 3,
-        bw = 330,
-        bx = W / 2 - bw / 2,
-        by = 622;
-      if (fb) box(bx - 6, by - 6, bw + 12, 56, 28, '#ffd23f');
-      box(bx, by, bw, 44, 22, fb ? '#fff4c2' : 'rgba(255,255,255,.14)', fb ? '#ffb703' : 'rgba(255,255,255,.4)', 3);
-      txt('Probar el control', W / 2, by + 23, 24, fb ? '#173b6c' : '#fff');
-      hit(bx, by, bw, 44, function () {
-        sel = 3;
-        enter(3);
+    /* botones bajo los juegos: Tutoriales y, en la TV, probar el control */
+    var boton = function boton(i, x, y, w, h, label, size, fill) {
+      var f = sel === i && !MOBILE();
+      if (f) box(x - 6, y - 6, w + 12, h + 12, h / 2 + 6, '#ffd23f');
+      box(x, y, w, h, h / 2, f ? '#fff4c2' : fill, f ? '#ffb703' : 'rgba(255,255,255,.5)', 3);
+      txt(label, x + w / 2, y + h / 2 + 1, size, f ? '#173b6c' : '#fff');
+      hit(x, y, w, h, function () {
+        sel = i;
+        enter(i);
       });
-      txt(sel === 3 ? 'OK: ver qué botones recibe la TV  ·  ← ↑ volver a los juegos' : '← → elegir juego  ·  OK o Enter para entrar', W / 2, 686, 22, '#ffd23f', 'center', null, 600);
+    };
+    if (PORT) boton(3, 40, H - 160, W - 80, 84, 'Tutoriales', 42, '#d1451f');else if (MOBILE()) boton(3, W / 2 - 210, 616, 420, 56, 'Tutoriales', 32, '#d1451f');else {
+      boton(3, W / 2 - 330, 618, 380, 50, 'Tutoriales', 30, '#d1451f');
+      boton(4, W / 2 + 80, 618, 250, 50, 'Probar el control', 22, 'rgba(255,255,255,.14)');
+    }
+    if (!MOBILE()) {
+      txt(sel === 4 ? 'OK: ver qué botones recibe la TV  ·  ↑ volver a los juegos' : sel === 3 ? 'OK: aprende teoría musical paso a paso  ·  ↑ volver a los juegos' : '← → elegir juego  ·  ↓ Tutoriales  ·  OK o Enter para entrar', W / 2, 687, 21, '#ffd23f', 'center', null, 600);
       txt('F: pantalla completa · M: sonido · ' + padsText(), W / 2, 708, 16, 'rgba(255,255,255,.7)');
-    } else txt('Para jugar en la TV, usa el teclado o un control', W / 2, H - 34, 22, 'rgba(255,255,255,.7)', 'center', null, 600);
+    } else txt('Para jugar en la TV, usa el teclado o un control', W / 2, PORT ? H - 34 : 697, 22, 'rgba(255,255,255,.7)', 'center', null, 600);
     partsTick(lastDt);
     if (leaving) {
       ctx.fillStyle = "rgba(13,8,38,".concat(Math.min(1, leaving * 2.5), ")");
@@ -345,19 +348,17 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       sel = sel === 3 ? lastSel : sel - 1;
       S.move();
     }
-    if (I.pright && sel < 3) {
-      if (sel < 2) sel++;else {
-        lastSel = sel;
-        sel = 3;
-      }
+    if (I.pright && sel < 4) {
+      if (sel === 2) lastSel = 2;
+      sel++;
       S.move();
     }
-    if (I.pdown && sel < 3 && !MOBILE()) {
+    if (I.pdown && sel < 3) {
       lastSel = sel;
       sel = 3;
       S.move();
     }
-    if (I.pup && sel === 3) {
+    if (I.pup && sel > 2) {
       sel = lastSel;
       S.move();
     }
